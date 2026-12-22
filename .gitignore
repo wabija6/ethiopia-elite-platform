@@ -55,3 +55,5 @@ desktop.ini
 
 # Generated documentation
 /site/
+
+/public/route-debug.php
