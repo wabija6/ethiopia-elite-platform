@@ -1,0 +1,447 @@
+/* ==========================================================
+   ETHIOPIA ÉLITE — EXPERIENCES (EDITORIAL SYSTEM)
+   ========================================================== */
+
+.experiences-page {
+    --exp-ink: #18201c;
+    --exp-muted: #5a625c;
+    --exp-rule: #dedad0;
+    --exp-surface: #f7f5ef;
+    --exp-paper: #ffffff;
+    --exp-forest: #142d26;
+    --exp-deep: #101b19;
+    --exp-gold: #b8924a;
+    --exp-gold-soft: #e2c992;
+
+    background: var(--exp-paper);
+    color: var(--exp-ink);
+    overflow-x: clip;
+}
+
+.experiences-page *,
+.experiences-page *::before,
+.experiences-page *::after {
+    box-sizing: border-box;
+}
+
+.experiences-page a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.experiences-page h1,
+.experiences-page h2,
+.experiences-page h3 {
+    margin: 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+}
+
+.experiences-page p,
+.experiences-page li,
+.experiences-page dt,
+.experiences-page dd,
+.experiences-page a,
+.experiences-page span {
+    font-family: "Montserrat", Arial, sans-serif;
+}
+
+.experiences-eyebrow {
+    margin: 0 0 14px;
+    color: var(--exp-gold-soft);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.experiences-eyebrow-dark {
+    color: #87672e;
+}
+
+/* Buttons & links */
+.exp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.exp-btn-primary {
+    background: var(--exp-gold);
+    border: 1px solid var(--exp-gold);
+    color: #121c18;
+}
+
+.exp-btn-primary:hover {
+    background: #cca963;
+    border-color: #cca963;
+}
+
+.exp-btn-ghost {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+}
+
+.exp-btn-ghost:hover {
+    border-color: rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.exp-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--exp-forest);
+    border-bottom: 1px solid var(--exp-gold);
+    padding-bottom: 3px;
+}
+
+.exp-inline-link:hover {
+    color: #7d5e27;
+}
+
+/* Hero */
+.experiences-hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: min(720px, 82svh);
+    padding: 120px clamp(24px, 7vw, 110px) 72px;
+    background: var(--exp-deep);
+    color: #ffffff;
+    isolation: isolate;
+}
+
+.experiences-hero-image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.experiences-hero-shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        180deg,
+        rgba(10, 18, 15, 0.25) 0%,
+        rgba(10, 18, 15, 0.78) 100%
+    );
+}
+
+.experiences-hero-content {
+    max-width: 680px;
+}
+
+.experiences-hero h1 {
+    font-size: clamp(52px, 8vw, 104px);
+    line-height: 0.96;
+}
+
+.experiences-hero h1 em {
+    font-style: italic;
+    color: var(--exp-gold-soft);
+}
+
+.experiences-hero-lead {
+    margin: 20px 0 28px;
+    max-width: 520px;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.experiences-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Intro */
+.experiences-intro {
+    padding: 84px clamp(24px, 7vw, 110px);
+    background: var(--exp-surface);
+    border-bottom: 1px solid var(--exp-rule);
+}
+
+.experiences-intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: end;
+}
+
+.experiences-intro h2 {
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.02;
+}
+
+.experiences-intro h2 em {
+    font-style: italic;
+    color: #87672e;
+}
+
+.experiences-intro-copy p {
+    margin: 0 0 20px;
+    color: var(--exp-muted);
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+/* Collection */
+.experience-collection {
+    padding: 88px clamp(24px, 7vw, 110px);
+}
+
+.experience-collection-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    padding-bottom: 28px;
+    margin-bottom: 44px;
+    border-bottom: 1px solid var(--exp-rule);
+}
+
+.experience-collection-header h2 {
+    font-size: clamp(36px, 4.6vw, 56px);
+    line-height: 1.02;
+}
+
+.experience-collection-header h2 em {
+    font-style: italic;
+    color: #87672e;
+}
+
+.experience-stats {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin: 0;
+}
+
+.experience-stats dt {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--exp-muted);
+}
+
+.experience-stats dd {
+    margin: 2px 0 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 32px;
+    line-height: 1;
+    color: var(--exp-forest);
+}
+
+.experience-destination-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+}
+
+.experience-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--exp-rule);
+    background: var(--exp-surface);
+}
+
+.experience-card-media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--exp-forest);
+}
+
+.experience-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.experience-card:hover .experience-card-media img {
+    transform: scale(1.03);
+}
+
+.experience-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 24px 26px 26px;
+}
+
+.experience-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7d5e27;
+}
+
+.experience-card h3 {
+    margin-top: 10px;
+    font-size: 32px;
+    line-height: 1.08;
+}
+
+.experience-card h3 a:hover {
+    color: var(--exp-forest);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.experience-card-summary {
+    margin: 12px 0 18px;
+    color: var(--exp-muted);
+    font-size: 13.5px;
+    line-height: 1.65;
+}
+
+.experience-card-activities {
+    margin: 0;
+    padding: 14px 0 0 18px;
+    border-top: 1px solid var(--exp-rule);
+    color: var(--exp-ink);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.experience-card-activities li + li {
+    margin-top: 8px;
+}
+
+.experience-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.experience-card-more {
+    font-size: 12px;
+    color: var(--exp-muted);
+}
+
+/* Standards */
+.experiences-standards {
+    padding: 88px clamp(24px, 7vw, 110px);
+    background: var(--exp-deep);
+    color: #ffffff;
+}
+
+.experiences-standards-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.experiences-standards-header h2 {
+    font-size: clamp(36px, 4.6vw, 56px);
+    line-height: 1.02;
+}
+
+.experiences-standards-header h2 em {
+    font-style: italic;
+    color: var(--exp-gold-soft);
+}
+
+.experiences-standards-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    margin: 44px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.experiences-standards-list li {
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.standard-num {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--exp-gold-soft);
+}
+
+.experiences-standards-list h3 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.experiences-standards-list p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 13.5px;
+    line-height: 1.65;
+}
+
+/* Closing */
+.experiences-closing {
+    padding: 88px clamp(24px, 7vw, 110px);
+    background: var(--exp-surface);
+    border-top: 1px solid var(--exp-rule);
+}
+
+.experiences-closing-inner {
+    max-width: 640px;
+}
+
+.experiences-closing h2 {
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1.04;
+}
+
+.experiences-closing h2 em {
+    font-style: italic;
+    color: #87672e;
+}
+
+.experiences-closing p {
+    margin: 16px 0 26px;
+    color: var(--exp-muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .experiences-intro-grid,
+    .experience-destination-grid,
+    .experiences-standards-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .experiences-page *,
+    .experiences-page *::before,
+    .experiences-page *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}

@@ -1,0 +1,402 @@
+:root {
+    --ui-bg: #f4f5f7;
+    --ui-card: #ffffff;
+    --ui-card-muted: #f9fafb;
+    --ui-border: #e2e8f0;
+    --ui-border-hover: #94a3b8;
+
+    /* High-contrast text palette */
+    --text-primary: #111827;     /* Headings, labels, active values */
+    --text-secondary: #374151;   /* Section intros, card descriptions, body copy */
+    --text-muted: #4b5563;       /* Helper text, file hints, captions */
+    --text-placeholder: #6b7280; /* Input & textarea placeholders */
+
+    /* Brand & state accents */
+    --brand-primary: #14532d;
+    --brand-primary-hover: #166534;
+    --brand-ring: rgba(20, 83, 45, 0.16);
+
+    --note-bg: #fffbeb;
+    --note-border: #fcd34d;
+    --note-title: #78350f;
+    --note-text: #451a03;
+
+    --error-bg: #fef2f2;
+    --error-border: #fca5a5;
+    --error-text: #7f1d1d;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+    --shadow-float: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+}
+
+/* Container */
+.destination-create-section {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding-bottom: 64px;
+    color: var(--text-primary);
+}
+
+/* Top Page Banner */
+.destination-create-heading {
+    background: var(--ui-card);
+    border: 1px solid var(--ui-border);
+    border-left: 4px solid var(--brand-primary);
+    border-radius: var(--radius-lg);
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-card);
+}
+
+.destination-create-heading h2 {
+    margin: 0 0 6px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+}
+
+.destination-create-heading p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-width: 70ch;
+}
+
+/* Error Summary */
+.destination-form-errors {
+    background: var(--error-bg);
+    border: 1px solid var(--error-border);
+    border-left: 4px solid #b91c1c;
+    border-radius: var(--radius-md);
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    color: var(--error-text);
+    box-shadow: var(--shadow-card);
+}
+
+.destination-form-errors strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #7f1d1d;
+}
+
+.destination-form-errors ul {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #7f1d1d;
+}
+
+/* Form Section Cards */
+.destination-form-section {
+    background: var(--ui-card);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--radius-lg);
+    padding: 26px 28px;
+    margin-top: 0;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow-card);
+}
+
+.destination-form-section h3 {
+    margin: 0 0 8px;
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+}
+
+.destination-form-section > p {
+    margin: 0 0 22px;
+    font-size: 0.925rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-width: 72ch;
+}
+
+/* Field Groups */
+.destination-form-group {
+    margin-bottom: 20px;
+}
+
+.destination-form-group:last-child {
+    margin-bottom: 0;
+}
+
+.destination-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Text Inputs, Textareas & Select */
+.destination-form-group input[type="text"],
+.destination-form-group textarea,
+.destination-form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--text-primary);
+    background-color: var(--ui-card);
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-sm);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.destination-form-group input[type="text"]::placeholder,
+.destination-form-group textarea::placeholder {
+    color: var(--text-placeholder);
+    opacity: 1;
+}
+
+.destination-form-group input[type="text"]:hover,
+.destination-form-group textarea:hover,
+.destination-form-group select:hover {
+    border-color: var(--ui-border-hover);
+}
+
+.destination-form-group input[type="text"]:focus,
+.destination-form-group textarea:focus,
+.destination-form-group select:focus {
+    outline: none;
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 3px var(--brand-ring);
+}
+
+.destination-form-group textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.destination-form-group small {
+    display: block;
+    margin-top: 7px;
+    font-size: 0.825rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+/* File Input & Button */
+.destination-form-group input[type="file"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    background-color: var(--ui-card-muted);
+    border: 1px dashed #94a3b8;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.destination-form-group input[type="file"]:hover {
+    border-color: var(--brand-primary);
+    background-color: #f0fdf4;
+    color: var(--text-primary);
+}
+
+.destination-form-group input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 8px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: var(--ui-card);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.destination-form-group input[type="file"]::file-selector-button:hover {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: #ffffff;
+}
+
+/* Upload Cards & Gallery Layout */
+.destination-upload-card {
+    margin-bottom: 18px;
+    padding: 20px;
+    background-color: var(--ui-card-muted);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--radius-md);
+}
+
+.destination-upload-card:last-child {
+    margin-bottom: 0;
+}
+
+.destination-upload-card h4 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.destination-upload-card p {
+    margin: 0 0 16px;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+
+@media (min-width: 860px) {
+    .destination-gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .destination-gallery-grid .destination-upload-card {
+        margin-bottom: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+}
+
+/* Image & Video Previews */
+.destination-upload-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.destination-upload-preview:empty {
+    display: none;
+}
+
+.destination-upload-preview img {
+    width: 116px;
+    height: 88px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--ui-border);
+}
+
+.destination-upload-preview video {
+    width: 220px;
+    max-width: 100%;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--ui-border);
+    background-color: #09090b;
+}
+
+/* Checklist Note */
+.destination-form-note {
+    padding: 16px 20px;
+    margin: 24px 0 0;
+    background-color: var(--note-bg);
+    border: 1px solid var(--note-border);
+    border-left: 4px solid #d97706;
+    border-radius: var(--radius-md);
+    color: var(--note-text);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.destination-form-note strong {
+    color: var(--note-title);
+    font-weight: 700;
+}
+
+/* Action Bar */
+.destination-form-actions {
+    position: sticky;
+    bottom: 16px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 16px 22px;
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-float);
+}
+
+.destination-cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-sm);
+    background-color: var(--ui-card);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.destination-cancel-button:hover {
+    background-color: var(--ui-card-muted);
+    border-color: var(--ui-border-hover);
+}
+
+.destination-save-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 24px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background-color: var(--brand-primary);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.925rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.destination-save-button:hover {
+    background-color: var(--brand-primary-hover);
+}
+
+/* Mobile Responsive */
+@media (max-width: 640px) {
+    .destination-create-heading,
+    .destination-form-section {
+        padding: 20px 16px;
+        border-radius: var(--radius-md);
+    }
+
+    .destination-upload-card {
+        padding: 15px;
+    }
+
+    .destination-form-actions {
+        position: static;
+        flex-direction: column-reverse;
+        padding: 14px;
+    }
+
+    .destination-form-actions > * {
+        width: 100%;
+        text-align: center;
+    }
+}

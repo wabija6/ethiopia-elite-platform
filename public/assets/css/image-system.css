@@ -1,0 +1,114 @@
+
+/* ==========================================================
+   ETHIOPIA ÉLITE — SHARED IMAGE SYSTEM
+   ========================================================== */
+
+:root {
+    --image-border: #d9c9a7;
+    --image-border-inner: #ffffff;
+    --image-background: #f7f5ef;
+    --image-radius: 3px;
+}
+
+/* Standard content image frame */
+
+.content-image-frame {
+    display: block;
+    padding: 5px;
+    overflow: hidden;
+    border: 1px solid var(--image-border);
+    border-radius: var(--image-radius);
+    background: var(--image-background);
+}
+
+.content-image-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 1px solid var(--image-border-inner);
+    transition: transform 0.5s ease;
+}
+
+.content-image-frame:hover img {
+    transform: scale(1.035);
+}
+
+/* Experience cards */
+
+.experience-card-media {
+    aspect-ratio: 16 / 9 !important;
+    max-height: 265px;
+    padding: 5px;
+    border: 1px solid var(--image-border);
+    border-radius: var(--image-radius);
+    background: var(--image-background);
+}
+
+.experience-card-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 1px solid var(--image-border-inner);
+}
+
+/* Journey cards */
+
+.journey-card-image {
+    aspect-ratio: 16 / 9 !important;
+    max-height: 265px;
+    padding: 5px;
+    border: 1px solid var(--image-border);
+    border-radius: var(--image-radius);
+    background: var(--image-background);
+}
+
+.journey-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 1px solid var(--image-border-inner);
+}
+
+/* Shared image hover effect */
+
+.experience-card-media img,
+.journey-card-image img {
+    transition: transform 0.5s ease;
+}
+
+.experience-card:hover .experience-card-media img,
+.journey-card:hover .journey-card-image img {
+    transform: scale(1.035);
+}
+
+/* Keep cinematic hero images untouched */
+
+.experiences-hero-image,
+.journeys-hero-image {
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+}
+
+/* Mobile image proportions */
+
+@media (max-width: 760px) {
+    .experience-card-media,
+    .journey-card-image {
+        aspect-ratio: 16 / 10 !important;
+        max-height: 220px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .content-image-frame img,
+    .experience-card-media img,
+    .journey-card-image img {
+        transition: none;
+    }
+}

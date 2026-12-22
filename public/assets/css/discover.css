@@ -1,0 +1,1282 @@
+
+/* =========================================================
+   ETHIOPIA ÉLITE — DISCOVER ETHIOPIA
+   Premium responsive destination discovery page
+   ========================================================= */
+
+.discover-page {
+    --discover-dark: #211c19;
+    --discover-burgundy: #762d35;
+    --discover-gold: #b89a65;
+    --discover-cream: #faf8f5;
+    --discover-muted: #77716b;
+    --discover-header-height: 90px;
+
+    background: var(--discover-cream);
+    color: var(--discover-dark);
+    overflow: hidden;
+}
+
+/* HERO
+========================================================= */
+
+.discover-hero {
+    position: relative;
+    height: calc(100vh - var(--discover-header-height));
+    height: calc(100svh - var(--discover-header-height));
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    background: #211c19;
+}
+
+/* Full-screen background video */
+
+.discover-hero-video,
+.discover-hero-image {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 48%;
+    animation: discoverHeroReveal 1.4s ease both;
+}
+
+/* Cinematic dark overlay */
+
+.discover-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(17, 14, 12, 0.82) 0%,
+            rgba(17, 14, 12, 0.59) 34%,
+            rgba(17, 14, 12, 0.20) 72%,
+            rgba(17, 14, 12, 0.12) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(17, 14, 12, 0.58) 0%,
+            transparent 42%,
+            rgba(17, 14, 12, 0.12) 100%
+        );
+}
+
+/* Decorative cinematic light */
+
+.discover-hero::marker {
+    content: none;
+}
+
+.discover-hero::before,
+.discover-hero::after {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    color: #f7e6c6;
+    font-family:
+        "Segoe Script",
+        "Brush Script MT",
+        "URW Chancery L",
+        cursive;
+    font-weight: 400;
+    text-shadow:
+        0 3px 18px rgba(0, 0, 0, 0.45),
+        0 0 35px rgba(0, 0, 0, 0.25);
+}
+
+/* Handwritten word rising from bottom-right */
+
+.discover-hero::before {
+    content: "Welcome";
+    right: 8%;
+    bottom: 12%;
+    font-size: clamp(65px, 10vw, 142px);
+    line-height: 1;
+    transform: rotate(-11deg);
+    opacity: 0.94;
+    white-space: nowrap;
+    animation: discoverWelcomeReveal 1.5s 0.3s ease both;
+}
+
+/* Handwritten phrase sweeping in from the left */
+
+.discover-hero::after {
+    content: "to the Land of Origins";
+    right: 7%;
+    bottom: 23%;
+    font-size: clamp(27px, 4.2vw, 55px);
+    line-height: 1.2;
+    transform: rotate(-7deg);
+    opacity: 0.91;
+    white-space: nowrap;
+    animation: discoverScriptReveal 1.5s 0.55s ease both;
+}
+
+/* Main hero content */
+
+.discover-hero-content {
+    position: relative;
+    z-index: 3;
+    width: min(1200px, calc(100% - 100px));
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+    color: #fff;
+    transform: translateY(-12px);
+}
+
+.discover-eyebrow {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: #e2c99d;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    line-height: 1.8;
+}
+
+.discover-hero-content h1 {
+    max-width: 650px;
+    margin: 0 0 23px;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(48px, 6.2vw, 82px);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -2px;
+}
+
+.discover-hero-content p {
+    max-width: 480px;
+    margin: 0 0 32px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.discover-hero-button,
+.discover-closing-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    min-height: 54px;
+    padding: 0 25px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    color: #fff;
+    background: rgba(255, 255, 255, 0.04);
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    backdrop-filter: blur(5px);
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.discover-hero-button:hover,
+.discover-closing-button:hover {
+    border-color: #fff;
+    background: #fff;
+    color: var(--discover-dark);
+    transform: translateY(-3px);
+}
+
+.discover-hero-button span,
+.discover-closing-button span {
+    font-size: 19px;
+    line-height: 1;
+}
+
+/* Hero bottom caption */
+
+.discover-hero-caption {
+    position: absolute;
+    z-index: 4;
+    right: max(50px, calc((100% - 1200px) / 2));
+    bottom: 27px;
+    left: max(50px, calc((100% - 1200px) / 2));
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+/* INTRODUCTION
+========================================================= */
+
+.discover-introduction {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 110px 30px 105px;
+}
+
+.discover-section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    color: var(--discover-burgundy);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.discover-section-label > span {
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--discover-gold);
+}
+
+.discover-introduction-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 90px;
+}
+
+.discover-introduction-grid h2 {
+    max-width: 580px;
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(39px, 5vw, 62px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+}
+
+.discover-introduction-grid h2 span {
+    display: block;
+    color: var(--discover-burgundy);
+    font-style: italic;
+}
+
+.discover-introduction-text p {
+    margin: 0 0 17px;
+    color: var(--discover-muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.discover-introduction-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* DESTINATIONS SECTION
+========================================================= */
+
+.discover-destinations {
+    padding: 100px max(30px, calc((100% - 1200px) / 2)) 115px;
+    background: #f1eee8;
+}
+
+.discover-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 35px;
+    margin-bottom: 55px;
+}
+
+.discover-section-heading h2 {
+    margin: 0 0 14px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(36px, 4.5vw, 54px);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.discover-section-heading > div:first-child > p {
+    max-width: 520px;
+    margin: 0;
+    color: var(--discover-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.discover-destination-count {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex-shrink: 0;
+    padding-bottom: 5px;
+}
+
+.discover-destination-count strong {
+    color: var(--discover-burgundy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 45px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.discover-destination-count span {
+    margin-top: 9px;
+    color: var(--discover-muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.discover-destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px 28px;
+}
+
+
+/* DESTINATION CARD — LUXURY EDITORIAL STYLE
+========================================================= */
+
+.discover-destination-card {
+    position: relative;
+    min-width: 0;
+    background: #fff;
+    overflow: hidden;
+    transition:
+        transform 0.45s ease,
+        box-shadow 0.45s ease;
+}
+
+.discover-destination-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 55px rgba(36, 29, 24, 0.14);
+}
+
+
+/* =========================================
+   CINEMATIC DESTINATION IMAGE EFFECTS
+========================================= */
+
+
+.discover-destination-image-link {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 340px;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    border-radius: 16px;
+    border: 1px solid rgba(218, 190, 139, 0.35);
+
+    background: #211b17;
+
+    box-shadow:
+        0 8px 24px rgba(20, 15, 10, 0.12),
+        0 2px 6px rgba(20, 15, 10, 0.06);
+
+    transition:
+        border-color 0.45s ease,
+        border-radius 0.45s ease,
+        box-shadow 0.45s ease,
+        transform 0.45s ease;
+}
+
+.discover-destination-card:hover .discover-destination-image-link {
+    border-color: rgba(218, 190, 139, 0.85);
+
+    box-shadow:
+        0 16px 38px rgba(20, 15, 10, 0.20),
+        0 0 0 3px rgba(218, 190, 139, 0.10);
+
+    transform: translateY(-3px);
+}
+
+
+.discover-destination-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transform: scale(1);
+    filter: brightness(0.94) saturate(0.92);
+
+    transition:
+        transform 1.1s cubic-bezier(0.2, 0.65, 0.3, 1),
+        filter 0.8s ease;
+}
+
+/* Cinematic image overlay */
+.discover-destination-image-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(12, 10, 8, 0.08) 0%,
+            transparent 35%,
+            rgba(12, 10, 8, 0.12) 60%,
+            rgba(12, 10, 8, 0.48) 100%
+        );
+
+    opacity: 0.85;
+    transition: opacity 0.7s ease;
+}
+
+/* Premium hover animation */
+.discover-destination-card:hover .discover-destination-image {
+    transform: scale(1.09);
+    filter: brightness(1.04) saturate(1.12);
+}
+
+.discover-destination-card:hover .discover-destination-image-link::after {
+    opacity: 1;
+}
+
+/* Keyboard accessibility */
+.discover-destination-image-link:focus-visible {
+    outline: 2px solid #d7b77c;
+    outline-offset: 5px;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .discover-destination-image,
+    .discover-destination-image-link::after {
+        transition: none;
+    }
+
+    .discover-destination-card:hover .discover-destination-image {
+        transform: none;
+    }
+}
+
+
+/* PREMIUM DESTINATION EMOJI BADGE */
+
+.discover-card-number {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    left: auto;
+    z-index: 3;
+
+    display: grid;
+    place-items: center;
+
+    width: 54px;
+    height: 54px;
+
+    border: 1.5px solid rgba(225, 195, 139, 0.95);
+    border-radius: 50%;
+
+    color: #fff;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.28),
+            rgba(255, 255, 255, 0.07)
+        );
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.25),
+        0 0 0 4px rgba(225, 195, 139, 0.12),
+        inset 0 1px 5px rgba(255, 255, 255, 0.3);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    font-size: 25px;
+    line-height: 1;
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease,
+        background 0.4s ease;
+}
+
+.discover-destination-card:hover .discover-card-number {
+    transform: scale(1.12) rotate(-8deg);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(184, 154, 101, 0.85),
+            rgba(118, 45, 53, 0.85)
+        );
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.35),
+        0 0 0 6px rgba(225, 195, 139, 0.18),
+        0 0 22px rgba(225, 195, 139, 0.35),
+        inset 0 1px 6px rgba(255, 255, 255, 0.35);
+}
+
+
+.discover-card-arrow {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 50%;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    font-size: 20px;
+    transition:
+        color 0.35s ease,
+        background 0.35s ease,
+        transform 0.35s ease;
+}
+
+.discover-destination-card:hover .discover-card-arrow {
+    color: var(--discover-dark);
+    background: #fff;
+    transform: rotate(45deg);
+}
+
+
+/* =========================================
+   PREMIUM DESTINATION CARD DETAILS
+========================================= */
+
+.discover-destination-details {
+    position: relative;
+    padding: 30px 26px 32px;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff 0%,
+        #fcfaf7 100%
+    );
+
+    border-bottom: 2px solid rgba(184, 154, 101, 0.25);
+
+    transition:
+        background 0.4s ease,
+        border-color 0.4s ease,
+        padding 0.4s ease;
+}
+
+/* Elegant gold accent on hover */
+
+.discover-destination-card:hover .discover-destination-details {
+    background: #fff;
+    border-color: var(--discover-gold);
+}
+
+/* Destination category */
+
+.discover-destination-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 15px;
+
+    color: var(--discover-burgundy);
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    line-height: 1.5;
+
+    text-transform: uppercase;
+}
+
+.discover-destination-category::before {
+    content: "";
+    display: inline-block;
+
+    width: 22px;
+    height: 1px;
+
+    background: var(--discover-gold);
+
+    transition:
+        width 0.4s ease,
+        background 0.4s ease;
+}
+
+.discover-destination-card:hover
+.discover-destination-category::before {
+    width: 34px;
+    background: var(--discover-burgundy);
+}
+
+/* Destination title */
+
+.discover-destination-details h3 {
+    margin: 0 0 15px;
+
+    color: var(--discover-dark);
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(25px, 2.2vw, 30px);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+
+    transition:
+        color 0.35s ease,
+        transform 0.35s ease;
+}
+
+.discover-destination-card:hover
+.discover-destination-details h3 {
+    color: var(--discover-burgundy);
+    transform: translateX(3px);
+}
+
+/* Destination description */
+
+.discover-destination-details p {
+    min-height: 78px;
+
+    margin: 0 0 25px;
+
+    color: #77716b;
+
+    font-size: 12.5px;
+    font-weight: 400;
+    line-height: 1.95;
+    letter-spacing: 0.1px;
+
+    transition: color 0.35s ease;
+}
+
+.discover-destination-card:hover
+.discover-destination-details p {
+    color: #625a53;
+}
+
+/* Refined discover link */
+
+.discover-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+
+    padding-bottom: 9px;
+
+    border-bottom: 1px solid rgba(184, 154, 101, 0.65);
+
+    color: var(--discover-dark);
+    text-decoration: none;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+
+    transition:
+        color 0.35s ease,
+        border-color 0.35s ease,
+        gap 0.35s ease;
+}
+
+.discover-card-link span {
+    font-size: 17px;
+    line-height: 1;
+
+    transition: transform 0.35s ease;
+}
+
+.discover-card-link:hover {
+    gap: 21px;
+    border-color: var(--discover-burgundy);
+    color: var(--discover-burgundy);
+}
+
+.discover-card-link:hover span {
+    transform: translateX(5px);
+}
+
+/* Keyboard accessibility */
+
+.discover-card-link:focus-visible {
+    outline: 2px solid var(--discover-gold);
+    outline-offset: 5px;
+}
+
+
+
+/* =========================================
+   PREMIUM DESTINATION CARD STRUCTURE
+========================================= */
+
+.discover-destination-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    height: 100%;
+
+    overflow: hidden;
+
+    background: #fff;
+    border: 1px solid rgba(184, 154, 101, 0.14);
+    border-radius: 18px;
+
+    box-shadow:
+        0 5px 18px rgba(36, 29, 24, 0.045),
+        0 1px 4px rgba(36, 29, 24, 0.035);
+
+    transition:
+        transform 0.45s ease,
+        box-shadow 0.45s ease,
+        border-color 0.45s ease;
+}
+
+.discover-destination-card:hover {
+    transform: translateY(-7px);
+
+    border-color: rgba(184, 154, 101, 0.55);
+
+    box-shadow:
+        0 22px 48px rgba(36, 29, 24, 0.13),
+        0 5px 14px rgba(36, 29, 24, 0.06);
+}
+
+
+.discover-destination-category {
+    display: inline-block;
+    margin-bottom: 13px;
+    color: var(--discover-burgundy);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.discover-destination-details h3 {
+    margin: 0 0 13px;
+    color: var(--discover-dark);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    font-weight: 400;
+    line-height: 1.2;
+    transition: color 0.3s ease;
+}
+
+.discover-destination-card:hover .discover-destination-details h3 {
+    color: var(--discover-burgundy);
+}
+
+.discover-destination-details p {
+    min-height: 78px;
+    margin: 0 0 24px;
+    color: var(--discover-muted);
+    font-size: 12px;
+    line-height: 1.95;
+}
+
+.discover-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #c7b9a4;
+    color: var(--discover-dark);
+    text-decoration: none;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    transition:
+        color 0.3s ease,
+        border-color 0.3s ease,
+        gap 0.3s ease;
+}
+
+.discover-card-link span {
+    font-size: 17px;
+    transition: transform 0.3s ease;
+}
+
+.discover-card-link:hover {
+    gap: 20px;
+    border-color: var(--discover-burgundy);
+    color: var(--discover-burgundy);
+}
+
+.discover-card-link:hover span {
+    transform: translateX(4px);
+}
+
+
+/* CLOSING FEATURE
+========================================================= */
+
+.discover-closing {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 440px;
+    padding: 85px 30px;
+    overflow: hidden;
+    color: #fff;
+    background:
+        linear-gradient(
+            rgba(31, 24, 21, 0.82),
+            rgba(31, 24, 21, 0.82)
+        ),
+        url("/assets/images/simien-mountains.jpg") center 45% / cover no-repeat;
+    text-align: center;
+}
+
+.discover-closing-content {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+}
+
+.discover-closing-content h2 {
+    margin: 0 0 20px;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.discover-closing-content p {
+    margin: 0 0 32px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.discover-closing-button {
+    min-width: 190px;
+}
+
+/* ANIMATIONS
+========================================================= */
+
+@keyframes discoverHeroReveal {
+    from {
+        opacity: 0.55;
+        transform: scale(1.045);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes discoverWelcomeReveal {
+    from {
+        opacity: 0;
+        transform: translate(45px, 35px) rotate(-11deg);
+    }
+
+    to {
+        opacity: 0.94;
+        transform: translate(0, 0) rotate(-11deg);
+    }
+}
+
+@keyframes discoverScriptReveal {
+    from {
+        opacity: 0;
+        transform: translateX(-55px) rotate(-7deg);
+    }
+
+    to {
+        opacity: 0.91;
+        transform: translateX(0) rotate(-7deg);
+    }
+}
+
+/* TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .discover-page {
+        --discover-header-height: 82px;
+    }
+
+    .discover-hero-content {
+        width: calc(100% - 70px);
+    }
+
+    .discover-hero::before {
+        right: 5%;
+        bottom: 13%;
+        font-size: clamp(65px, 11vw, 110px);
+    }
+
+    .discover-hero::after {
+        right: 5%;
+        bottom: 23%;
+        font-size: clamp(25px, 4.5vw, 42px);
+    }
+
+    .discover-introduction-grid {
+        gap: 45px;
+    }
+
+    .discover-destination-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 35px 22px;
+    }
+
+    .discover-destination-image-link {
+        height: 270px;
+    }
+}
+
+/* MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .discover-page {
+        --discover-header-height: 76px;
+    }
+
+    .discover-hero {
+        align-items: center;
+    }
+
+    .discover-hero-video,
+    .discover-hero-image {
+        object-position: 57% center;
+    }
+
+    .discover-hero-overlay {
+        background:
+            linear-gradient(
+                90deg,
+                rgba(17, 14, 12, 0.78),
+                rgba(17, 14, 12, 0.40)
+            ),
+            linear-gradient(
+                0deg,
+                rgba(17, 14, 12, 0.66),
+                transparent 75%
+            );
+    }
+
+    .discover-hero-content {
+        width: calc(100% - 44px);
+        margin: 0 auto;
+        padding: 0;
+        transform: translateY(-20px);
+    }
+
+    .discover-eyebrow {
+        margin-bottom: 17px;
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .discover-hero-content h1 {
+        max-width: 450px;
+        margin-bottom: 18px;
+        font-size: clamp(42px, 10vw, 58px);
+        letter-spacing: -1.5px;
+    }
+
+    .discover-hero-content p {
+        max-width: 390px;
+        margin-bottom: 25px;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .discover-hero-button {
+        min-height: 49px;
+        padding: 0 17px;
+        gap: 17px;
+        font-size: 9px;
+    }
+
+    .discover-hero::before {
+        right: 5%;
+        bottom: 12%;
+        font-size: clamp(58px, 15vw, 88px);
+    }
+
+    .discover-hero::after {
+        right: 5%;
+        bottom: 22%;
+        font-size: clamp(22px, 5.5vw, 32px);
+    }
+
+    .discover-hero-caption {
+        right: 22px;
+        bottom: 17px;
+        left: 22px;
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .discover-introduction {
+        padding: 75px 23px;
+    }
+
+    .discover-section-label {
+        font-size: 9px;
+        letter-spacing: 1.6px;
+    }
+
+    .discover-introduction-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .discover-introduction-grid h2 {
+        font-size: 43px;
+    }
+
+    .discover-introduction-text p {
+        font-size: 13px;
+    }
+
+    .discover-destinations {
+        padding: 75px 20px 85px;
+    }
+
+    .discover-section-heading {
+        align-items: flex-start;
+        margin-bottom: 35px;
+        gap: 15px;
+    }
+
+    .discover-section-heading h2 {
+        font-size: 37px;
+    }
+
+    .discover-section-heading > div:first-child > p {
+        font-size: 12px;
+    }
+
+    .discover-destination-count strong {
+        font-size: 34px;
+    }
+
+    .discover-destination-count span {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .discover-destination-grid {
+        grid-template-columns: 1fr;
+        gap: 27px;
+    }
+
+    .discover-destination-image-link {
+        height: clamp(220px, 65vw, 330px);
+    }
+
+    .discover-destination-details {
+        padding: 23px 21px 25px;
+    }
+
+    .discover-destination-details h3 {
+        font-size: 25px;
+    }
+
+    .discover-destination-details p {
+        min-height: 0;
+        font-size: 12px;
+    }
+
+    .discover-closing {
+        min-height: 390px;
+        padding: 70px 23px;
+    }
+
+    .discover-closing-content h2 {
+        font-size: 39px;
+    }
+
+    .discover-closing-content p {
+        font-size: 12px;
+    }
+}
+
+/* SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .discover-page {
+        --discover-header-height: 72px;
+    }
+
+    .discover-hero-content {
+        width: calc(100% - 34px);
+    }
+
+    .discover-hero-content h1 {
+        font-size: 39px;
+    }
+
+
+/* Large gold handwritten Welcome */
+
+.discover-hero::before {
+    content: "Welcome";
+    right: 8%;
+    bottom: 15%;
+    color: #e7bd70;
+    font-size: clamp(100px, 14vw, 190px);
+    line-height: 1;
+    transform: rotate(-11deg);
+    opacity: 0.98;
+    white-space: nowrap;
+    animation: discoverWelcomeReveal 1.5s 0.3s ease both;
+}
+
+/* Smaller handwritten subtitle with clear spacing */
+
+.discover-hero::after {
+    content: "to the Land of Origins";
+    right: 10%;
+    bottom: 9%;
+    color: #fff4df;
+    font-size: clamp(30px, 4vw, 52px);
+    line-height: 1.2;
+    transform: rotate(-5deg);
+    opacity: 0.96;
+    white-space: nowrap;
+    animation: discoverScriptReveal 1.5s 0.55s ease both;
+}
+
+
+    .discover-hero-caption {
+        right: 17px;
+        left: 17px;
+        font-size: 6px;
+    }
+
+    .discover-section-heading h2 {
+        font-size: 32px;
+    }
+
+    .discover-destination-count strong {
+        font-size: 29px;
+    }
+}
+
+
+/* TABLET — inside @media (max-width: 1000px) */
+
+.discover-hero::before {
+    right: 5%;
+    bottom: 16%;
+    font-size: clamp(95px, 14vw, 145px);
+}
+
+.discover-hero::after {
+    right: 7%;
+    bottom: 8%;
+    font-size: clamp(27px, 4.5vw, 40px);
+}
+
+/* MOBILE — inside @media (max-width: 650px) */
+
+.discover-hero::before {
+    right: 4%;
+    bottom: 15%;
+    font-size: clamp(75px, 17vw, 110px);
+}
+
+.discover-hero::after {
+    right: 5%;
+    bottom: 7%;
+    font-size: clamp(23px, 5.5vw, 32px);
+}
+
+/* REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .discover-page *,
+    .discover-page *::before,
+    .discover-page *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================================
+   DISCOVER — EQUAL HEIGHT DESTINATION CARDS
+   Keeps all card content and action links aligned
+   ========================================================= */
+
+.discover-destination-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+}
+
+.discover-destination-image-link {
+    flex: 0 0 auto;
+}
+
+.discover-destination-details {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.discover-destination-details p {
+    flex: 1 1 auto;
+    min-height: 78px;
+}
+
+.discover-card-link {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+/* Mobile layout */
+@media (max-width: 767px) {
+    .discover-destination-card {
+        height: 100%;
+    }
+
+    .discover-destination-details p {
+        min-height: 0;
+    }
+}
+
+/* Accessibility: respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .discover-destination-card,
+    .discover-destination-details,
+    .discover-card-link {
+        transition: none !important;
+    }
+}

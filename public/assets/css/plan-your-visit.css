@@ -1,0 +1,875 @@
+
+/* =========================================================
+   ETHIOPIA ÉLITE — PLAN YOUR VISIT
+   Luxury travel guide experience
+   ========================================================= */
+
+:root {
+    --visit-gold: #c9a45c;
+    --visit-gold-light: #e7d2a1;
+    --visit-dark: #151a16;
+    --visit-cream: #f8f6f0;
+    --visit-white: #ffffff;
+    --visit-muted: #77766f;
+    --visit-border: rgba(35, 39, 32, 0.12);
+    --visit-serif: "Cormorant Garamond", "Bodoni MT", Georgia, serif;
+    --visit-sans: "Montserrat", "Segoe UI", Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.visit-hero {
+    min-height: 690px;
+    height: min(790px, 88vh);
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--visit-dark);
+    color: var(--visit-white);
+}
+
+.visit-hero-image,
+.visit-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.visit-hero-image {
+    background-image: url("/assets/images/hero-ethiopia3.jpg");
+    background-size: cover;
+    background-position: center 48%;
+    transform: scale(1.04);
+    animation: visitHeroReveal 1.6s ease-out both;
+}
+
+.visit-hero-overlay {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(9, 16, 12, 0.86) 0%,
+            rgba(9, 16, 12, 0.60) 48%,
+            rgba(9, 16, 12, 0.12) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(9, 16, 12, 0.48),
+            transparent 40%
+        );
+}
+
+.visit-hero-content {
+    width: min(1180px, calc(100% - 100px));
+    margin: 0 auto;
+    padding: 100px 0 90px;
+    animation: visitContentReveal 1.1s 0.2s both;
+}
+
+.visit-eyebrow {
+    display: inline-block;
+    color: var(--visit-gold);
+    font-family: var(--visit-sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    line-height: 1.8;
+}
+
+.visit-hero h1 {
+    max-width: 800px;
+    margin: 25px 0;
+    color: var(--visit-white);
+    font-family: var(--visit-serif);
+    font-size: clamp(60px, 8vw, 108px);
+    font-weight: 500;
+    line-height: 0.94;
+    letter-spacing: -2px;
+}
+
+.visit-hero h1 span,
+.visit-intro-content h2 span,
+.visit-season-content h2 span,
+.visit-safety-heading h2 span,
+.visit-culture-content h2 span {
+    color: var(--visit-gold-light);
+    font-style: italic;
+}
+
+.visit-hero-content > p {
+    max-width: 490px;
+    margin: 0 0 35px;
+    color: rgba(255, 255, 255, 0.84);
+    font-family: var(--visit-sans);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.visit-primary-button {
+    min-height: 54px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 0 25px;
+    background: var(--visit-gold);
+    border: 1px solid var(--visit-gold);
+    color: #171a15;
+    text-decoration: none;
+    font-family: var(--visit-sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: background 0.3s ease, color 0.3s ease,
+        transform 0.3s ease, border-color 0.3s ease;
+}
+
+.visit-primary-button:hover {
+    background: transparent;
+    border-color: var(--visit-gold-light);
+    color: var(--visit-gold-light);
+    transform: translateY(-3px);
+}
+
+.visit-primary-button span {
+    font-size: 16px;
+}
+
+.visit-hero-bottom {
+    position: absolute;
+    right: 5%;
+    bottom: 30px;
+    left: 5%;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    color: rgba(255, 255, 255, 0.72);
+    font-family: var(--visit-sans);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.visit-introduction {
+    display: grid;
+    grid-template-columns: 0.65fr 1.35fr;
+    gap: 50px;
+    padding: 125px max(7%, calc((100% - 1180px) / 2));
+    background: var(--visit-cream);
+}
+
+.visit-section-index {
+    color: var(--visit-gold);
+    font-family: var(--visit-sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.visit-intro-content {
+    max-width: 750px;
+}
+
+.visit-intro-content h2,
+.visit-section-heading h2,
+.visit-season-content h2,
+.visit-transport-heading h2,
+.visit-safety-heading h2,
+.visit-culture-content h2 {
+    margin: 16px 0 24px;
+    color: var(--visit-dark);
+    font-family: var(--visit-serif);
+    font-size: clamp(42px, 5vw, 66px);
+    font-weight: 500;
+    line-height: 1.02;
+}
+
+.visit-intro-content h2 span {
+    color: var(--visit-gold);
+}
+
+.visit-intro-content p,
+.visit-season-content > p,
+.visit-transport-heading > p,
+.visit-safety-heading > p,
+.visit-culture-content p {
+    color: var(--visit-muted);
+    font-family: var(--visit-sans);
+    font-size: 13px;
+    line-height: 2.1;
+}
+
+.visit-intro-content p + p {
+    margin-top: 14px;
+}
+
+.visit-essentials {
+    padding: 115px max(6%, calc((100% - 1250px) / 2));
+    background: var(--visit-white);
+}
+
+.visit-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 35px;
+    margin-bottom: 55px;
+}
+
+.visit-section-heading h2 {
+    margin-bottom: 0;
+}
+
+.visit-section-heading > p {
+    max-width: 280px;
+    color: var(--visit-muted);
+    font-family: var(--visit-sans);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.visit-essential-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--visit-border);
+    border: 1px solid var(--visit-border);
+}
+
+.visit-essential-card {
+    min-height: 285px;
+    padding: 30px;
+    background: var(--visit-white);
+    transition: background 0.35s ease, transform 0.35s ease;
+}
+
+.visit-essential-card:hover {
+    position: relative;
+    z-index: 1;
+    background: var(--visit-cream);
+    transform: translateY(-5px);
+}
+
+.visit-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.visit-card-number {
+    color: var(--visit-gold);
+    font-family: var(--visit-sans);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.visit-card-icon {
+    color: var(--visit-gold);
+    font-size: 28px;
+}
+
+.visit-essential-card h3,
+.visit-transport-card h3 {
+    margin: 0 0 14px;
+    color: var(--visit-dark);
+    font-family: var(--visit-serif);
+    font-size: 29px;
+    font-weight: 600;
+}
+
+.visit-essential-card p,
+.visit-transport-card p {
+    min-height: 65px;
+    margin: 0 0 22px;
+    color: var(--visit-muted);
+    font-family: var(--visit-sans);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.visit-essential-card a,
+.visit-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #92713a;
+    font-family: var(--visit-sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-decoration: none;
+}
+
+.visit-essential-card a span,
+.visit-text-link span {
+    transition: transform 0.3s ease;
+}
+
+.visit-essential-card a:hover span,
+.visit-text-link:hover span {
+    transform: translate(4px, -4px);
+}
+
+.visit-seasons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--visit-cream);
+}
+
+.visit-season-image {
+    min-height: 780px;
+    position: relative;
+    overflow: hidden;
+}
+
+.visit-season-image img,
+.visit-culture-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.visit-season-image:hover img,
+.visit-culture-image:hover img {
+    transform: scale(1.04);
+}
+
+.visit-season-image-caption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 35px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+    color: white;
+    font-family: var(--visit-sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.visit-season-content {
+    padding: 100px clamp(35px, 7vw, 105px);
+}
+
+.visit-season-content h2 span {
+    color: var(--visit-gold);
+}
+
+.visit-season-list {
+    margin-top: 35px;
+}
+
+.visit-season-item {
+    padding: 22px 0;
+    border-top: 1px solid var(--visit-border);
+}
+
+.visit-season-period {
+    color: var(--visit-gold);
+    font-family: var(--visit-sans);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.visit-season-item h3 {
+    margin: 8px 0;
+    color: var(--visit-dark);
+    font-family: var(--visit-serif);
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.visit-season-item p {
+    margin: 0;
+    color: var(--visit-muted);
+    font-family: var(--visit-sans);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.visit-transport {
+    padding: 115px max(6%, calc((100% - 1250px) / 2));
+    background: var(--visit-white);
+}
+
+.visit-transport-heading {
+    max-width: 700px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.visit-transport-heading h2 {
+    margin-bottom: 18px;
+}
+
+.visit-transport-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.visit-transport-card {
+    padding: 40px 30px;
+    border: 1px solid var(--visit-border);
+    background: var(--visit-cream);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.visit-transport-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(20, 25, 20, 0.08);
+}
+
+.visit-transport-icon {
+    display: inline-flex;
+    width: 52px;
+    height: 52px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+    border: 1px solid rgba(201, 164, 92, 0.45);
+    border-radius: 50%;
+    color: var(--visit-gold);
+    font-size: 22px;
+}
+
+.visit-safety {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 75px;
+    padding: 120px max(7%, calc((100% - 1180px) / 2));
+    background: var(--visit-dark);
+}
+
+.visit-safety-heading h2 {
+    color: var(--visit-white);
+}
+
+.visit-safety-heading h2 span {
+    color: var(--visit-gold-light);
+    font-style: italic;
+}
+
+.visit-safety-heading > p {
+    color: rgba(255, 255, 255, 0.66);
+}
+
+.visit-tips-list {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.visit-tip {
+    display: grid;
+    grid-template-columns: 45px 1fr 20px;
+    gap: 20px;
+    align-items: start;
+    padding: 25px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.visit-tip-number {
+    color: var(--visit-gold);
+    font-family: var(--visit-sans);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.visit-tip h3 {
+    margin: 0 0 8px;
+    color: var(--visit-white);
+    font-family: var(--visit-serif);
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.visit-tip p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.62);
+    font-family: var(--visit-sans);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.visit-tip-arrow {
+    color: var(--visit-gold);
+    font-size: 17px;
+}
+
+.visit-culture {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 600px;
+    background: var(--visit-cream);
+}
+
+.visit-culture-image {
+    overflow: hidden;
+    min-height: 600px;
+}
+
+.visit-culture-content {
+    align-self: center;
+    padding: 85px clamp(35px, 7vw, 100px);
+}
+
+.visit-culture-content h2 span {
+    color: var(--visit-gold);
+}
+
+.visit-text-link {
+    margin-top: 18px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--visit-gold);
+}
+
+.visit-cta {
+    min-height: 530px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 90px 25px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--visit-dark);
+    color: var(--visit-white);
+    text-align: center;
+}
+
+.visit-cta::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(rgba(12, 19, 14, 0.83), rgba(12, 19, 14, 0.83)),
+        url("/assets/images/hero-ethiopia.jpg") center / cover;
+    content: "";
+}
+
+.visit-cta-content {
+    max-width: 750px;
+}
+
+.visit-cta h2 {
+    margin: 22px 0;
+    color: var(--visit-white);
+    font-family: var(--visit-serif);
+    font-size: clamp(48px, 6vw, 76px);
+    font-weight: 500;
+    line-height: 1;
+}
+
+.visit-cta-content > p {
+    max-width: 540px;
+    margin: 0 auto 30px;
+    color: rgba(255, 255, 255, 0.74);
+    font-family: var(--visit-sans);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.visit-cta-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.visit-secondary-button {
+    min-height: 54px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 25px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    color: white;
+    text-decoration: none;
+    font-family: var(--visit-sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.visit-secondary-button:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--visit-gold);
+}
+
+@keyframes visitHeroReveal {
+    from {
+        opacity: 0.6;
+        transform: scale(1.1);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.04);
+    }
+}
+
+@keyframes visitContentReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+    .visit-hero {
+        min-height: 620px;
+        height: 78vh;
+    }
+
+    .visit-hero-content {
+        width: calc(100% - 70px);
+    }
+
+    .visit-introduction {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 85px 7%;
+    }
+
+    .visit-essential-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .visit-seasons {
+        grid-template-columns: 1fr;
+    }
+
+    .visit-season-image {
+        min-height: 460px;
+    }
+
+    .visit-season-content {
+        padding: 80px 7%;
+    }
+
+    .visit-transport-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .visit-transport-card p {
+        min-height: auto;
+    }
+
+    .visit-safety {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding: 90px 7%;
+    }
+
+    .visit-culture {
+        grid-template-columns: 1fr;
+    }
+
+    .visit-culture-image {
+        min-height: 460px;
+    }
+
+    .visit-culture-content {
+        padding: 75px 7%;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+    .visit-hero {
+        min-height: 620px;
+        height: 82svh;
+        max-height: 780px;
+    }
+
+    .visit-hero-image {
+        background-position: 58% center;
+    }
+
+    .visit-hero-overlay {
+        background:
+            linear-gradient(
+                90deg,
+                rgba(9, 16, 12, 0.82),
+                rgba(9, 16, 12, 0.32)
+            ),
+            linear-gradient(
+                0deg,
+                rgba(9, 16, 12, 0.50),
+                transparent 70%
+            );
+    }
+
+    .visit-hero-content {
+        width: calc(100% - 42px);
+        padding: 80px 0;
+    }
+
+    .visit-hero h1 {
+        font-size: clamp(49px, 13vw, 70px);
+        letter-spacing: -1px;
+    }
+
+    .visit-hero-content > p {
+        max-width: 330px;
+        font-size: 12px;
+    }
+
+    .visit-hero-bottom {
+        right: 21px;
+        bottom: 22px;
+        left: 21px;
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .visit-introduction {
+        padding: 75px 23px;
+    }
+
+    .visit-intro-content h2,
+    .visit-section-heading h2,
+    .visit-season-content h2,
+    .visit-transport-heading h2,
+    .visit-safety-heading h2,
+    .visit-culture-content h2 {
+        font-size: 43px;
+    }
+
+    .visit-essentials {
+        padding: 75px 20px;
+    }
+
+    .visit-section-heading {
+        display: block;
+        margin-bottom: 35px;
+    }
+
+    .visit-section-heading > p {
+        margin-top: 20px;
+    }
+
+    .visit-essential-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .visit-essential-card {
+        min-height: auto;
+        padding: 27px;
+    }
+
+    .visit-card-top {
+        margin-bottom: 22px;
+    }
+
+    .visit-essential-card p {
+        min-height: auto;
+    }
+
+    .visit-season-image {
+        min-height: 330px;
+    }
+
+    .visit-season-content {
+        padding: 70px 24px;
+    }
+
+    .visit-transport {
+        padding: 75px 20px;
+    }
+
+    .visit-transport-heading {
+        margin-bottom: 35px;
+    }
+
+    .visit-transport-card {
+        padding: 30px 25px;
+    }
+
+    .visit-safety {
+        padding: 75px 23px;
+    }
+
+    .visit-tip {
+        grid-template-columns: 28px 1fr 15px;
+        gap: 12px;
+    }
+
+    .visit-tip h3 {
+        font-size: 23px;
+    }
+
+    .visit-culture-image {
+        min-height: 330px;
+    }
+
+    .visit-culture-content {
+        padding: 70px 24px;
+    }
+
+    .visit-cta {
+        min-height: 480px;
+        padding: 75px 22px;
+    }
+
+    .visit-cta h2 {
+        font-size: 49px;
+    }
+
+    .visit-cta-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .visit-primary-button,
+    .visit-secondary-button {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .visit-hero-image,
+    .visit-hero-content {
+        animation: none;
+    }
+
+    .visit-essential-card,
+    .visit-transport-card,
+    .visit-season-image img,
+    .visit-culture-image img,
+    .visit-primary-button,
+    .visit-secondary-button {
+        transition: none;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}

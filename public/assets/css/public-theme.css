@@ -1,0 +1,206 @@
+
+/* =========================================================
+   ETHIOPIA ÉLITE
+   SHARED PUBLIC DESIGN SYSTEM
+   Forest Green • Warm Ivory • Ethiopian Gold
+   ========================================================= */
+
+:root {
+    /* Primary brand palette */
+    --elite-forest: #173D32;
+    --elite-forest-deep: #102C25;
+    --elite-forest-light: #285747;
+
+    /* Signature accent */
+    --elite-gold: #C6A15B;
+    --elite-gold-light: #E3C98D;
+    --elite-gold-dark: #A9823F;
+
+    /* Background palette */
+    --elite-ivory: #F7F2E8;
+    --elite-cream: #FBF9F4;
+    --elite-white: #FFFFFF;
+    --elite-surface: #F0E9DC;
+
+    /* Typography */
+    --elite-charcoal: #242923;
+    --elite-text: #343A34;
+    --elite-muted: #74776F;
+    --elite-text-light: #FFFFFF;
+
+    /* Borders and shadows */
+    --elite-border: rgba(36, 41, 35, 0.12);
+    --elite-border-gold: rgba(198, 161, 91, 0.35);
+
+    --elite-shadow:
+        0 18px 55px rgba(23, 61, 50, 0.10);
+
+    --elite-shadow-strong:
+        0 24px 70px rgba(16, 44, 37, 0.18);
+
+    /* Typography system */
+    --elite-font-heading:
+        "Cormorant Garamond", "Playfair Display", Georgia, serif;
+
+    --elite-font-body:
+        "Montserrat", "Segoe UI", Arial, sans-serif;
+
+    --elite-body-size: 16px;
+    --elite-body-line: 1.75;
+
+    /* Layout */
+    --elite-container: 1280px;
+    --elite-section-space: clamp(64px, 8vw, 112px);
+
+    /* Shape and movement */
+    --elite-radius-small: 8px;
+    --elite-radius-medium: 16px;
+    --elite-radius-large: 26px;
+    --elite-radius-pill: 999px;
+
+    --elite-transition:
+        300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================================
+   GLOBAL BASE STYLES
+   ========================================================= */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    background-color: var(--elite-ivory);
+    color: var(--elite-charcoal);
+    font-family: var(--elite-font-body);
+    font-size: var(--elite-body-size);
+    line-height: var(--elite-body-line);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Consistent text rendering */
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+}
+
+img,
+video {
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+/* Accessible keyboard navigation */
+
+:focus-visible {
+    outline: 3px solid var(--elite-gold);
+    outline-offset: 4px;
+}
+
+/* Brand selection color */
+
+::selection {
+    background: var(--elite-forest);
+    color: var(--elite-white);
+}
+
+/* Consistent horizontal rules */
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--elite-border);
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* =========================================================
+   LEGACY PAGE COLOR COMPATIBILITY
+   Connect existing page palettes to the shared brand
+   ========================================================= */
+
+:root {
+    /* Navigation compatibility */
+    --elite-burgundy: var(--elite-forest);
+    --elite-burgundy-dark: var(--elite-forest-deep);
+
+    /* Homepage compatibility */
+    --home-gold: var(--elite-gold);
+    --home-gold-light: var(--elite-gold-light);
+    --home-dark: var(--elite-forest-deep);
+    --home-cream: var(--elite-ivory);
+    --home-muted: var(--elite-muted);
+    --home-white: var(--elite-white);
+
+    /* Plan Your Visit compatibility */
+    --visit-gold: var(--elite-gold);
+    --visit-gold-light: var(--elite-gold-light);
+    --visit-dark: var(--elite-forest-deep);
+    --visit-cream: var(--elite-ivory);
+    --visit-white: var(--elite-white);
+    --visit-muted: var(--elite-muted);
+
+    /* Destination detail compatibility */
+    --bg-page: var(--elite-ivory);
+    --bg-surface: var(--elite-white);
+    --bg-subtle: var(--elite-surface);
+    --bg-stone: #E9E0D0;
+    --bg-dark: var(--elite-forest-deep);
+    --bg-dark-elevated: var(--elite-forest);
+
+    --text-primary: var(--elite-charcoal);
+    --text-secondary: var(--elite-text);
+    --text-muted: var(--elite-muted);
+
+    --accent-ochre: var(--elite-forest);
+    --accent-ochre-hover: var(--elite-forest-deep);
+    --accent-gold: var(--elite-gold);
+    --accent-gold-soft: var(--elite-gold-light);
+}
+
+/* Improve public navigation readability */
+.site-header {
+    color: var(--elite-charcoal);
+}
+
+.nav-link {
+    font-size: 14px;
+}
+
+/* Improve the default reading experience */
+body {
+    font-size: 16px;
+    line-height: 1.75;
+}

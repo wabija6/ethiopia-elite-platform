@@ -1,0 +1,256 @@
+
+/* =========================================================
+   ETHIOPIA ÉLITE — EDIT DESTINATION
+   Premium Admin Form Styling
+   ========================================================= */
+
+.admin-main {
+    min-width: 0;
+}
+
+.admin-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 30px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #e7e9e5;
+}
+
+.admin-page-header h1 {
+    margin: 8px 0;
+    color: #173c30;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(27px, 3vw, 36px);
+    font-weight: 600;
+    letter-spacing: -.5px;
+}
+
+.admin-page-header p {
+    margin: 0;
+    color: #78847d;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.admin-page-header > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 43px;
+    padding: 0 17px;
+    border: 1px solid #dce5df;
+    border-radius: 7px;
+    background: #fff;
+    color: #244b3c;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.admin-page-header > a:hover {
+    border-color: #b99661;
+    background: #faf8f3;
+    color: #946d37;
+}
+
+.admin-content-card {
+    width: 100%;
+    max-width: 950px;
+    padding: clamp(22px, 4vw, 42px);
+    border: 1px solid #e8ebe6;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 30px rgba(24, 49, 38, .045);
+}
+
+.admin-destination-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
+}
+
+.admin-destination-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.admin-destination-form label {
+    color: #244334;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .2px;
+}
+
+.admin-destination-form input[type="text"],
+.admin-destination-form select,
+.admin-destination-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 49px;
+    padding: 13px 15px;
+    border: 1px solid #dce3dd;
+    border-radius: 7px;
+    outline: none;
+    background: #fcfdfb;
+    color: #25382e;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.admin-destination-form textarea {
+    min-height: 190px;
+    resize: vertical;
+}
+
+.admin-destination-form input:hover,
+.admin-destination-form select:hover,
+.admin-destination-form textarea:hover {
+    border-color: #b8c9bd;
+}
+
+.admin-destination-form input:focus,
+.admin-destination-form select:focus,
+.admin-destination-form textarea:focus {
+    border-color: #a77b42;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(167, 123, 66, .12);
+}
+
+.admin-destination-form input::placeholder,
+.admin-destination-form textarea::placeholder {
+    color: #a0aaa3;
+}
+
+.admin-destination-form select {
+    cursor: pointer;
+}
+
+.admin-destination-form .form-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+    padding-top: 25px;
+    border-top: 1px solid #edf0eb;
+}
+
+.admin-button-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 49px;
+    padding: 0 27px;
+    border: 1px solid #a77b42;
+    border-radius: 7px;
+    background: #a77b42;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.admin-button-primary:hover {
+    transform: translateY(-1px);
+    border-color: #876031;
+    background: #876031;
+}
+
+.admin-destination-form .form-actions > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 47px;
+    padding: 0 22px;
+    border: 1px solid #dce4de;
+    border-radius: 7px;
+    background: #fff;
+    color: #53645a;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.admin-destination-form .form-actions > a:hover {
+    background: #f3f6f3;
+    color: #214735;
+}
+
+.admin-alert {
+    margin-bottom: 22px;
+    padding: 15px 19px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.admin-alert p {
+    margin: 4px 0;
+}
+
+.admin-alert-error {
+    border: 1px solid #edcccc;
+    background: #fff3f2;
+    color: #a3332e;
+}
+
+.admin-destination-form button:focus-visible,
+.admin-destination-form a:focus-visible,
+.admin-page-header > a:focus-visible {
+    outline: 3px solid rgba(167, 123, 66, .35);
+    outline-offset: 3px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .admin-content-card {
+        max-width: 100%;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .admin-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 17px;
+    }
+
+    .admin-page-header > a {
+        width: 100%;
+    }
+
+    .admin-content-card {
+        padding: 21px 17px;
+        border-radius: 9px;
+    }
+
+    .admin-destination-form {
+        gap: 21px;
+    }
+
+    .admin-destination-form textarea {
+        min-height: 160px;
+    }
+
+    .admin-destination-form .form-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .admin-button-primary,
+    .admin-destination-form .form-actions > a {
+        width: 100%;
+    }
+}

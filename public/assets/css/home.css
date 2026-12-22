@@ -1,0 +1,1608 @@
+
+/* =========================================================
+   ETHIOPIA ÉLITE
+   EDITORIAL LUXURY HOMEPAGE
+   ========================================================= */
+
+:root {
+    --elite-ink: #171b18;
+    --elite-forest: #1d3029;
+    --elite-forest-deep: #101d18;
+    --elite-paper: #f5f2eb;
+    --elite-paper-dark: #eae5da;
+    --elite-white: #fffefa;
+    --elite-bronze: #ad8750;
+    --elite-bronze-light: #d5bd91;
+    --elite-muted: #77766e;
+    --elite-line: rgba(35, 43, 36, 0.17);
+
+    --elite-serif: "Cormorant Garamond", "Bodoni MT", Georgia, serif;
+    --elite-sans: "Montserrat", "Segoe UI", Arial, sans-serif;
+
+    --elite-container: 1320px;
+}
+
+/* =========================================================
+   GLOBAL HOMEPAGE FOUNDATION
+   ========================================================= */
+
+.elite-home-container {
+    width: min(var(--elite-container), calc(100% - 100px));
+    margin-inline: auto;
+}
+
+.elite-home-hero,
+.elite-home-intro,
+.elite-home-destinations,
+.elite-home-experience,
+.elite-home-heritage,
+.elite-home-final {
+    position: relative;
+    width: 100%;
+}
+
+.elite-home-hero a:focus-visible,
+.elite-home-intro a:focus-visible,
+.elite-home-destinations a:focus-visible,
+.elite-home-experience a:focus-visible,
+.elite-home-heritage a:focus-visible,
+.elite-home-final a:focus-visible {
+    outline: 2px solid var(--elite-bronze);
+    outline-offset: 5px;
+}
+
+.elite-home-overline {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    color: var(--elite-bronze);
+    font-family: var(--elite-sans);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    line-height: 1.8;
+}
+
+.elite-home-overline::before {
+    content: "";
+    width: 29px;
+    height: 1px;
+    background: currentColor;
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   01 — CINEMATIC HERO
+   ========================================================= */
+
+.elite-home-hero {
+    min-height: 790px;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    isolation: isolate;
+    overflow: hidden;
+    background: #17221c;
+    color: var(--elite-white);
+}
+
+.elite-home-hero-video {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.025);
+    animation: eliteHeroVideo 35s ease-in-out infinite alternate;
+}
+
+.elite-home-hero-shade {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(12, 20, 16, 0.83) 0%,
+            rgba(12, 20, 16, 0.68) 38%,
+            rgba(12, 20, 16, 0.24) 72%,
+            rgba(12, 20, 16, 0.30) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(10, 17, 13, 0.66) 0%,
+            transparent 32%,
+            rgba(10, 17, 13, 0.12) 100%
+        );
+}
+
+.elite-home-hero-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    width: min(var(--elite-container), calc(100% - 140px));
+    margin-inline: auto;
+    padding: 130px 0 155px;
+}
+
+.elite-home-hero-copy {
+    width: min(760px, 75%);
+    animation: eliteContentReveal 1.3s cubic-bezier(.2, .75, .25, 1) both;
+}
+
+.elite-home-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 29px;
+    color: var(--elite-bronze-light);
+    font-family: var(--elite-sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.elite-home-kicker::before {
+    content: "";
+    width: 42px;
+    height: 1px;
+    background: var(--elite-bronze-light);
+}
+
+.elite-home-hero-copy h1 {
+    margin: 0;
+    color: var(--elite-white);
+    font-family: var(--elite-serif);
+    font-size: clamp(76px, 9.3vw, 138px);
+    font-weight: 400;
+    letter-spacing: -3px;
+    line-height: .84;
+    text-wrap: balance;
+}
+
+.elite-home-hero-copy h1 em {
+    display: inline-block;
+    margin-top: 13px;
+    color: var(--elite-bronze-light);
+    font-weight: 400;
+}
+
+.elite-home-hero-copy > p {
+    max-width: 470px;
+    margin: 35px 0 33px;
+    color: rgba(255, 255, 255, .82);
+    font-family: var(--elite-sans);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 2.05;
+    letter-spacing: .2px;
+}
+
+.elite-home-hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+/* Hero side statement */
+
+.elite-home-hero-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    align-self: center;
+    margin-top: 110px;
+    color: rgba(255, 255, 255, .76);
+    font-family: var(--elite-sans);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 2.4px;
+    line-height: 1.8;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+}
+
+.elite-home-hero-side-line {
+    display: block;
+    width: 1px;
+    height: 75px;
+    margin-bottom: 12px;
+    background: var(--elite-bronze-light);
+}
+
+/* Hero bottom information */
+
+.elite-home-hero-footer {
+    position: absolute;
+    right: 70px;
+    bottom: 32px;
+    left: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 17px;
+    border-top: 1px solid rgba(255, 255, 255, .25);
+    color: rgba(255, 255, 255, .72);
+    font-family: var(--elite-sans);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.elite-home-hero-footer > span:first-child {
+    color: var(--elite-bronze-light);
+}
+
+.elite-home-hero-scroll {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.elite-home-hero-scroll span {
+    color: var(--elite-bronze-light);
+    font-size: 17px;
+    animation: eliteScroll 1.8s ease-in-out infinite;
+}
+
+/* =========================================================
+   BUTTONS AND EDITORIAL LINKS
+   ========================================================= */
+
+.elite-home-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    min-height: 56px;
+    padding: 0 24px;
+    border: 1px solid var(--elite-bronze);
+    background: var(--elite-bronze);
+    color: #171914;
+    font-family: var(--elite-sans);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition:
+        background .3s ease,
+        color .3s ease,
+        border-color .3s ease,
+        transform .3s ease;
+}
+
+.elite-home-button:hover {
+    transform: translateY(-3px);
+    border-color: var(--elite-bronze-light);
+    background: var(--elite-bronze-light);
+    color: var(--elite-ink);
+}
+
+.elite-home-button span,
+.elite-home-text-button span,
+.elite-home-editorial-link span,
+.elite-home-heritage-link span {
+    font-size: 17px;
+    transition: transform .3s ease;
+}
+
+.elite-home-button:hover span,
+.elite-home-text-button:hover span,
+.elite-home-editorial-link:hover span,
+.elite-home-heritage-link:hover span {
+    transform: translate(3px, -3px);
+}
+
+.elite-home-text-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    color: var(--elite-white);
+    font-family: var(--elite-sans);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color .3s ease;
+}
+
+.elite-home-text-button:hover {
+    color: var(--elite-bronze-light);
+}
+
+.elite-home-editorial-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--elite-bronze);
+    color: var(--elite-forest);
+    font-family: var(--elite-sans);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.elite-home-button-dark {
+    border-color: var(--elite-forest);
+    background: var(--elite-forest);
+    color: var(--elite-white);
+}
+
+.elite-home-button-dark:hover {
+    border-color: var(--elite-bronze);
+    background: var(--elite-bronze);
+    color: var(--elite-ink);
+}
+
+/* =========================================================
+   02 — WELCOME MESSAGE
+   Existing home.js functionality preserved
+   ========================================================= */
+
+.home-welcome-toast {
+    position: absolute;
+    top: 50%;
+    right: max(7%, calc((100% - 1320px) / 2));
+    z-index: 5;
+    width: min(330px, 29vw);
+    padding: 20px 22px 17px;
+    border: 1px solid rgba(213, 189, 145, .42);
+    border-left: 2px solid var(--elite-bronze-light);
+    background: rgba(16, 29, 23, .82);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, .23);
+    color: var(--elite-white);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    opacity: 0;
+    transform: translate(15px, calc(-50% + 12px));
+    transition:
+        opacity .45s ease,
+        transform .5s cubic-bezier(.2, .75, .25, 1);
+}
+
+.home-welcome-toast[hidden] {
+    display: none;
+}
+
+.home-welcome-toast.is-visible {
+    opacity: 1;
+    transform: translate(0, -50%);
+}
+
+.home-welcome-toast-header,
+.home-welcome-toast-badge,
+.home-welcome-toast-footer {
+    display: flex;
+    align-items: center;
+}
+
+.home-welcome-toast-header,
+.home-welcome-toast-footer {
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.home-welcome-toast-badge {
+    gap: 9px;
+}
+
+.home-welcome-toast-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--elite-bronze-light);
+    box-shadow: 0 0 10px rgba(213, 189, 145, .7);
+}
+
+.home-welcome-toast-tag {
+    color: var(--elite-bronze-light);
+    font-family: var(--elite-sans);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.home-welcome-toast-close {
+    display: grid;
+    width: 25px;
+    height: 25px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .2);
+    background: transparent;
+    color: #fff;
+    font-size: 17px;
+    cursor: pointer;
+    transition: background .25s ease, border-color .25s ease;
+}
+
+.home-welcome-toast-close:hover {
+    border-color: var(--elite-bronze-light);
+    background: rgba(213, 189, 145, .15);
+}
+
+.home-welcome-toast-text {
+    margin: 15px 0;
+    color: rgba(255, 255, 255, .94);
+    font-family: var(--elite-serif);
+    font-size: 25px;
+    font-style: italic;
+    line-height: 1.2;
+}
+
+.home-welcome-toast-footer {
+    padding-top: 11px;
+    border-top: 1px solid rgba(255, 255, 255, .16);
+}
+
+.home-welcome-toast-counter {
+    color: var(--elite-bronze-light);
+    font-family: var(--elite-sans);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.home-welcome-toast-dots {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.home-welcome-toast-dot-item {
+    width: 11px;
+    height: 2px;
+    background: rgba(255, 255, 255, .3);
+    transition: width .3s ease, background .3s ease;
+}
+
+.home-welcome-toast-dot-item.is-active {
+    width: 20px;
+    background: var(--elite-bronze-light);
+}
+
+/* =========================================================
+   03 — INTRODUCTION
+   ========================================================= */
+
+.elite-home-intro {
+    padding: 125px 0 105px;
+    background: var(--elite-paper);
+}
+
+.elite-home-intro-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding-bottom: 23px;
+    border-bottom: 1px solid var(--elite-line);
+}
+
+.elite-home-index {
+    color: var(--elite-muted);
+    font-family: var(--elite-sans);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.elite-home-intro-content {
+    display: grid;
+    grid-template-columns: 1.35fr .65fr;
+    align-items: end;
+    gap: 90px;
+    padding: 75px 0 90px;
+}
+
+.elite-home-intro-content h2,
+.elite-home-section-heading h2,
+.elite-home-experience-copy h2,
+.elite-home-heritage-content h2,
+.elite-home-final h2 {
+    margin: 0;
+    font-family: var(--elite-serif);
+    font-size: clamp(54px, 6.5vw, 88px);
+    font-weight: 400;
+    letter-spacing: -1.7px;
+    line-height: .98;
+}
+
+.elite-home-intro-content h2 {
+    color: var(--elite-ink);
+}
+
+.elite-home-intro-content h2 em,
+.elite-home-section-heading h2 em,
+.elite-home-experience-copy h2 em {
+    color: var(--elite-bronze);
+    font-weight: 400;
+}
+
+.elite-home-intro-description {
+    padding-bottom: 5px;
+}
+
+.elite-home-intro-description p {
+    margin: 0 0 26px;
+    color: var(--elite-muted);
+    font-family: var(--elite-sans);
+    font-size: 12px;
+    line-height: 2.1;
+}
+
+.elite-home-intro-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--elite-line);
+}
+
+.elite-home-intro-bottom span {
+    color: #79766d;
+    font-family: var(--elite-sans);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* =========================================================
+   04 — DESTINATIONS
+   Asymmetric editorial image composition
+   ========================================================= */
+
+.elite-home-destinations {
+    padding: 125px 0 115px;
+    background: var(--elite-white);
+}
+
+.elite-home-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 55px;
+    margin-bottom: 60px;
+}
+
+.elite-home-section-heading h2 {
+    margin-top: 23px;
+    color: var(--elite-ink);
+}
+
+.elite-home-section-heading > p {
+    max-width: 360px;
+    margin: 0 0 7px;
+    color: var(--elite-muted);
+    font-family: var(--elite-sans);
+    font-size: 12px;
+    line-height: 2.1;
+}
+
+.elite-home-destination-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: 255px;
+    gap: 17px;
+}
+
+.elite-home-destination-card {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: #dedbd2;
+}
+
+.elite-home-destination-card:first-child {
+    grid-column: span 7;
+    grid-row: span 2;
+}
+
+.elite-home-destination-card:not(:first-child) {
+    grid-column: span 5;
+}
+
+.elite-home-destination-link {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    color: #fff;
+    text-decoration: none;
+}
+
+.elite-home-destination-link img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s cubic-bezier(.2, .65, .25, 1);
+}
+
+.elite-home-destination-card:hover img {
+    transform: scale(1.055);
+}
+
+.elite-home-destination-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(10, 20, 15, .03) 5%,
+        rgba(10, 20, 15, .08) 35%,
+        rgba(10, 20, 15, .82) 100%
+    );
+    transition: background .4s ease;
+}
+
+.elite-home-destination-card:hover .elite-home-destination-overlay {
+    background: linear-gradient(
+        180deg,
+        rgba(10, 20, 15, .05) 0%,
+        rgba(10, 20, 15, .18) 28%,
+        rgba(10, 20, 15, .91) 100%
+    );
+}
+
+.elite-home-destination-number {
+    position: absolute;
+    top: 23px;
+    left: 25px;
+    color: rgba(255, 255, 255, .85);
+    font-family: var(--elite-serif);
+    font-size: 20px;
+    font-style: italic;
+}
+
+.elite-home-destination-content {
+    position: absolute;
+    right: 30px;
+    bottom: 28px;
+    left: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.elite-home-destination-category {
+    margin-bottom: 8px;
+    color: var(--elite-bronze-light);
+    font-family: var(--elite-sans);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.elite-home-destination-name {
+    color: #fff;
+    font-family: var(--elite-serif);
+    font-size: clamp(30px, 3.5vw, 48px);
+    font-weight: 500;
+    line-height: 1;
+}
+
+.elite-home-destination-card:first-child .elite-home-destination-name {
+    font-size: clamp(48px, 5.5vw, 76px);
+}
+
+.elite-home-destination-description {
+    display: -webkit-box;
+    max-width: 480px;
+    overflow: hidden;
+    margin-top: 12px;
+    color: rgba(255, 255, 255, .84);
+    font-family: var(--elite-sans);
+    font-size: 11px;
+    line-height: 1.8;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.elite-home-destination-explore {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 19px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, .5);
+    color: #fff;
+    font-family: var(--elite-sans);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.elite-home-destination-explore span {
+    color: var(--elite-bronze-light);
+    font-size: 16px;
+    transition: transform .3s ease;
+}
+
+.elite-home-destination-card:hover .elite-home-destination-explore span {
+    transform: translate(4px, -4px);
+}
+
+.elite-home-destinations-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-top: 35px;
+    padding-top: 23px;
+    border-top: 1px solid var(--elite-line);
+}
+
+.elite-home-destinations-footer > span {
+    color: var(--elite-muted);
+    font-family: var(--elite-sans);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.elite-home-empty {
+    padding: 55px 30px;
+    background: var(--elite-paper);
+    color: var(--elite-muted);
+    font-family: var(--elite-sans);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* =========================================================
+   05 — EXPERIENCES
+   Split composition
+   ========================================================= */
+
+.elite-home-experience {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    min-height: 690px;
+    background: var(--elite-paper);
+}
+
+.elite-home-experience-image {
+    position: relative;
+    min-height: 690px;
+    overflow: hidden;
+    background: #d9d4c8;
+}
+
+.elite-home-experience-image::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(
+        90deg,
+        transparent 65%,
+        rgba(16, 29, 23, .12)
+    );
+    pointer-events: none;
+}
+
+.elite-home-experience-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.1s ease;
+}
+
+.elite-home-experience:hover .elite-home-experience-image img {
+    transform: scale(1.035);
+}
+
+.elite-home-experience-copy {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 100px clamp(45px, 8vw, 125px);
+}
+
+.elite-home-experience-copy h2 {
+    margin-top: 27px;
+    color: var(--elite-ink);
+}
+
+.elite-home-experience-copy > p {
+    max-width: 430px;
+    margin: 28px 0 32px;
+    color: var(--elite-muted);
+    font-family: var(--elite-sans);
+    font-size: 12px;
+    line-height: 2.1;
+}
+
+.elite-home-experience-number {
+    position: absolute;
+    right: 50px;
+    bottom: 35px;
+    color: #99958a;
+    font-family: var(--elite-sans);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* =========================================================
+   06 — HERITAGE
+   ========================================================= */
+
+.elite-home-heritage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 680px;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 110px 30px;
+    background: var(--elite-forest-deep);
+    color: #fff;
+    text-align: center;
+}
+
+.elite-home-heritage-image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+        url("/assets/images/hero-ethiopia2.jpg")
+        center 48% / cover no-repeat;
+    transform: scale(1.025);
+}
+
+.elite-home-heritage::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: "";
+    background:
+        linear-gradient(
+            90deg,
+            rgba(12, 25, 18, .75),
+            rgba(12, 25, 18, .58),
+            rgba(12, 25, 18, .75)
+        ),
+        linear-gradient(
+            0deg,
+            rgba(9, 19, 14, .65),
+            transparent 70%
+        );
+}
+
+.elite-home-heritage-content {
+    width: min(850px, 100%);
+    margin-inline: auto;
+}
+
+.elite-home-heritage-content .elite-home-overline {
+    color: var(--elite-bronze-light);
+}
+
+.elite-home-heritage-content .elite-home-overline::before {
+    background: var(--elite-bronze-light);
+}
+
+.elite-home-heritage-content h2 {
+    margin-top: 30px;
+    color: #fff;
+    font-size: clamp(58px, 7vw, 92px);
+}
+
+.elite-home-heritage-content h2 em {
+    color: var(--elite-bronze-light);
+    font-weight: 400;
+}
+
+.elite-home-heritage-content p {
+    max-width: 590px;
+    margin: 28px auto 30px;
+    color: rgba(255, 255, 255, .82);
+    font-family: var(--elite-sans);
+    font-size: 12px;
+    line-height: 2.1;
+}
+
+.elite-home-heritage-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--elite-bronze-light);
+    color: #fff;
+    font-family: var(--elite-sans);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.elite-home-heritage-link span {
+    color: var(--elite-bronze-light);
+}
+
+.elite-home-heritage-caption {
+    position: absolute;
+    right: 35px;
+    bottom: 30px;
+    color: rgba(255, 255, 255, .65);
+    font-family: var(--elite-sans);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+/* =========================================================
+   07 — FINAL INVITATION
+   ========================================================= */
+
+.elite-home-final {
+    overflow: hidden;
+    padding: 125px 0 105px;
+    background: var(--elite-paper);
+    text-align: center;
+}
+
+.elite-home-final .elite-home-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.elite-home-final h2 {
+    margin-top: 27px;
+    color: var(--elite-ink);
+    font-size: clamp(62px, 7.5vw, 100px);
+}
+
+.elite-home-final h2 em {
+    color: var(--elite-bronze);
+    font-weight: 400;
+}
+
+.elite-home-final p {
+    max-width: 540px;
+    margin: 27px auto 30px;
+    color: var(--elite-muted);
+    font-family: var(--elite-sans);
+    font-size: 12px;
+    line-height: 2.1;
+}
+
+.elite-home-final-signature {
+    display: block;
+    width: 100%;
+    margin-top: 100px;
+    padding-top: 22px;
+    border-top: 1px solid var(--elite-line);
+    color: #8b887e;
+    font-family: var(--elite-sans);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes eliteHeroVideo {
+    from {
+        transform: scale(1.025);
+    }
+
+    to {
+        transform: scale(1.09);
+    }
+}
+
+@keyframes eliteContentReveal {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+        filter: blur(3px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes eliteScroll {
+    0%, 100% {
+        opacity: .55;
+        transform: translateY(-2px);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(5px);
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — LARGE TABLETS
+   ========================================================= */
+
+@media (max-width: 1100px) {
+    .elite-home-container {
+        width: calc(100% - 70px);
+    }
+
+    .elite-home-hero-inner {
+        width: calc(100% - 90px);
+    }
+
+    .elite-home-hero-copy {
+        width: 78%;
+    }
+
+    .elite-home-hero-copy h1 {
+        font-size: clamp(76px, 10vw, 112px);
+    }
+
+    .home-welcome-toast {
+        right: 5%;
+        top: auto;
+        bottom: 105px;
+        width: min(310px, 34vw);
+        transform: translateY(12px);
+    }
+
+    .home-welcome-toast.is-visible {
+        transform: translateY(0);
+    }
+
+    .elite-home-intro-content {
+        gap: 45px;
+    }
+
+    .elite-home-experience-copy {
+        padding-inline: 55px;
+    }
+
+    .elite-home-destination-grid {
+        grid-auto-rows: 220px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — TABLETS
+   ========================================================= */
+
+@media (max-width: 800px) {
+    .elite-home-hero {
+        min-height: 820px;
+        min-height: 100svh;
+    }
+
+    .elite-home-hero-inner {
+        width: calc(100% - 70px);
+        padding: 140px 0 170px;
+    }
+
+    .elite-home-hero-copy {
+        width: 90%;
+    }
+
+    .elite-home-hero-copy h1 {
+        font-size: clamp(68px, 11vw, 100px);
+    }
+
+    .elite-home-hero-side {
+        display: none;
+    }
+
+    .elite-home-hero-footer {
+        right: 35px;
+        left: 35px;
+    }
+
+    .elite-home-intro {
+        padding: 90px 0 75px;
+    }
+
+    .elite-home-intro-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 55px 0 65px;
+    }
+
+    .elite-home-intro-content h2,
+    .elite-home-section-heading h2 {
+        font-size: clamp(55px, 9vw, 75px);
+    }
+
+    .elite-home-intro-description {
+        max-width: 540px;
+        padding-left: 20%;
+    }
+
+    .elite-home-destinations {
+        padding: 90px 0;
+    }
+
+    .elite-home-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .elite-home-section-heading > p {
+        max-width: 540px;
+    }
+
+    .elite-home-destination-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 290px;
+        gap: 13px;
+    }
+
+    .elite-home-destination-card:first-child {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+
+    .elite-home-destination-card:not(:first-child) {
+        grid-column: span 1;
+    }
+
+    .elite-home-destination-card:first-child .elite-home-destination-name {
+        font-size: 55px;
+    }
+
+    .elite-home-destination-content {
+        right: 22px;
+        bottom: 22px;
+        left: 22px;
+    }
+
+    .elite-home-experience {
+        grid-template-columns: 1fr 1fr;
+        min-height: 580px;
+    }
+
+    .elite-home-experience-image {
+        min-height: 580px;
+    }
+
+    .elite-home-experience-copy {
+        padding: 65px 35px;
+    }
+
+    .elite-home-experience-copy h2 {
+        font-size: 58px;
+    }
+
+    .elite-home-experience-number {
+        right: 25px;
+        bottom: 25px;
+    }
+
+    .elite-home-heritage {
+        min-height: 600px;
+    }
+
+    .elite-home-final {
+        padding: 95px 0 80px;
+    }
+
+    .elite-home-final-signature {
+        margin-top: 75px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+    .elite-home-container {
+        width: calc(100% - 40px);
+    }
+
+    .elite-home-overline {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .elite-home-hero {
+        min-height: 760px;
+        min-height: 100svh;
+        align-items: center;
+    }
+
+    .elite-home-hero-video {
+        object-position: 56% center;
+    }
+
+    .elite-home-hero-shade {
+        background:
+            linear-gradient(
+                90deg,
+                rgba(10, 19, 14, .74),
+                rgba(10, 19, 14, .62)
+            ),
+            linear-gradient(
+                0deg,
+                rgba(10, 19, 14, .72),
+                transparent 75%
+            );
+    }
+
+    .elite-home-hero-inner {
+        width: calc(100% - 42px);
+        padding: 125px 0 150px;
+    }
+
+    .elite-home-hero-copy {
+        width: 100%;
+    }
+
+    .elite-home-kicker {
+        margin-bottom: 24px;
+        font-size: 8px;
+        letter-spacing: 2.8px;
+    }
+
+    .elite-home-kicker::before {
+        width: 25px;
+    }
+
+    .elite-home-hero-copy h1 {
+        font-size: clamp(62px, 14vw, 85px);
+        letter-spacing: -1.8px;
+        line-height: .9;
+    }
+
+    .elite-home-hero-copy h1 em {
+        margin-top: 9px;
+    }
+
+    .elite-home-hero-copy > p {
+        max-width: 420px;
+        margin: 27px 0 25px;
+        font-size: 11px;
+        line-height: 1.95;
+    }
+
+    .elite-home-hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 21px;
+    }
+
+    .elite-home-button {
+        min-height: 50px;
+        padding-inline: 18px;
+        font-size: 8px;
+        letter-spacing: 1.2px;
+    }
+
+    .elite-home-text-button {
+        font-size: 8px;
+    }
+
+    .elite-home-hero-footer {
+        right: 20px;
+        bottom: 22px;
+        left: 20px;
+        gap: 10px;
+        padding-top: 12px;
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .elite-home-hero-footer > span:last-child {
+        display: none;
+    }
+
+    .elite-home-hero-scroll {
+        gap: 7px;
+    }
+
+    .home-welcome-toast {
+        position: relative;
+        top: auto;
+        right: auto;
+        bottom: auto;
+        width: 100%;
+        margin: 0 0 25px;
+        padding: 14px 16px;
+        transform: translateY(10px);
+    }
+
+    .home-welcome-toast.is-visible {
+        transform: translateY(0);
+    }
+
+    .home-welcome-toast-text {
+        margin: 11px 0;
+        font-size: 21px;
+    }
+
+    .elite-home-intro {
+        padding: 75px 0 65px;
+    }
+
+    .elite-home-intro-top {
+        align-items: flex-start;
+    }
+
+    .elite-home-index {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .elite-home-intro-content {
+        gap: 25px;
+        padding: 48px 0 55px;
+    }
+
+    .elite-home-intro-content h2,
+    .elite-home-section-heading h2 {
+        font-size: clamp(45px, 11vw, 63px);
+        letter-spacing: -1px;
+    }
+
+    .elite-home-intro-description {
+        padding-left: 0;
+    }
+
+    .elite-home-intro-description p {
+        font-size: 11px;
+        line-height: 2;
+    }
+
+    .elite-home-intro-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .elite-home-intro-bottom span {
+        font-size: 7px;
+    }
+
+    .elite-home-destinations {
+        padding: 75px 0;
+    }
+
+    .elite-home-section-heading {
+        gap: 18px;
+        margin-bottom: 30px;
+    }
+
+    .elite-home-section-heading h2 {
+        margin-top: 17px;
+    }
+
+    .elite-home-section-heading > p {
+        font-size: 11px;
+        line-height: 1.95;
+    }
+
+    .elite-home-destination-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 330px;
+        gap: 13px;
+    }
+
+    .elite-home-destination-card:first-child,
+    .elite-home-destination-card:not(:first-child) {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+
+    .elite-home-destination-card:first-child .elite-home-destination-name {
+        font-size: 47px;
+    }
+
+    .elite-home-destination-name {
+        font-size: 36px;
+    }
+
+    .elite-home-destination-number {
+        top: 18px;
+        left: 19px;
+        font-size: 17px;
+    }
+
+    .elite-home-destination-content {
+        right: 20px;
+        bottom: 20px;
+        left: 20px;
+    }
+
+    .elite-home-destination-description {
+        font-size: 10px;
+    }
+
+    .elite-home-destination-explore {
+        margin-top: 13px;
+        font-size: 7px;
+    }
+
+    .elite-home-destinations-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+        margin-top: 25px;
+    }
+
+    .elite-home-destinations-footer > span {
+        font-size: 7px;
+        line-height: 1.7;
+    }
+
+    .elite-home-experience {
+        grid-template-columns: 1fr;
+    }
+
+    .elite-home-experience-image {
+        min-height: 380px;
+        height: 380px;
+    }
+
+    .elite-home-experience-copy {
+        min-height: 440px;
+        padding: 70px 30px 95px;
+    }
+
+    .elite-home-experience-copy h2 {
+        margin-top: 20px;
+        font-size: 62px;
+    }
+
+    .elite-home-experience-copy > p {
+        margin: 23px 0 25px;
+        font-size: 11px;
+        line-height: 2;
+    }
+
+    .elite-home-experience-number {
+        right: 25px;
+        bottom: 24px;
+        font-size: 7px;
+    }
+
+    .elite-home-heritage {
+        min-height: 560px;
+        padding: 85px 22px;
+    }
+
+    .elite-home-heritage-content h2 {
+        margin-top: 23px;
+        font-size: clamp(49px, 12vw, 68px);
+        letter-spacing: -1px;
+    }
+
+    .elite-home-heritage-content p {
+        margin: 23px auto 26px;
+        font-size: 11px;
+        line-height: 2;
+    }
+
+    .elite-home-heritage-caption {
+        right: 15px;
+        bottom: 17px;
+        font-size: 6px;
+        letter-spacing: 1.3px;
+    }
+
+    .elite-home-final {
+        padding: 80px 0 65px;
+    }
+
+    .elite-home-final h2 {
+        margin-top: 22px;
+        font-size: clamp(51px, 12vw, 70px);
+        letter-spacing: -1px;
+    }
+
+    .elite-home-final p {
+        margin: 22px auto 25px;
+        font-size: 11px;
+        line-height: 2;
+    }
+
+    .elite-home-final-signature {
+        margin-top: 65px;
+        padding-top: 18px;
+        font-size: 7px;
+        letter-spacing: 3px;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 380px) {
+    .elite-home-container {
+        width: calc(100% - 32px);
+    }
+
+    .elite-home-hero-inner {
+        width: calc(100% - 34px);
+    }
+
+    .elite-home-hero-copy h1 {
+        font-size: 58px;
+    }
+
+    .elite-home-hero-copy > p {
+        font-size: 10px;
+    }
+
+    .elite-home-hero-footer {
+        font-size: 6px;
+    }
+
+    .elite-home-intro-content h2,
+    .elite-home-section-heading h2 {
+        font-size: 43px;
+    }
+
+    .elite-home-destination-grid {
+        grid-auto-rows: 300px;
+    }
+
+    .elite-home-destination-card:first-child .elite-home-destination-name {
+        font-size: 41px;
+    }
+
+    .elite-home-experience-copy h2 {
+        font-size: 55px;
+    }
+
+    .elite-home-heritage-content h2,
+    .elite-home-final h2 {
+        font-size: 48px;
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY — REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .elite-home-hero-video,
+    .elite-home-hero-scroll span,
+    .elite-home-hero-copy {
+        animation: none !important;
+    }
+
+    .elite-home-hero-video {
+        transform: none;
+    }
+
+    .home-welcome-toast,
+    .elite-home-destination-link img,
+    .elite-home-button,
+    .elite-home-text-button span,
+    .elite-home-editorial-link span,
+    .elite-home-heritage-link span,
+    .elite-home-experience-image img {
+        transition: none !important;
+    }
+}

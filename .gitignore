@@ -1,0 +1,57 @@
+# ETHIOPIA ELITE - GitHub Repository
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Private and runtime storage
+/storage/app/private/
+/storage/logs/
+/storage/cache/
+/storage/sessions/
+/storage/temporary/
+/storage/backups/
+
+# User uploads
+/public/uploads/
+
+# Large media files - host separately
+/public/assets/videos/
+
+# Local-only files
+/_cleanup_quarantine/
+/media-inventory.txt
+
+# Temporary and backup files
+*.backup
+*.bak
+*.old
+*.tmp
+*.temp
+*.swp
+*~
+
+# Logs
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.idea/
+.vscode/
+
+# Testing output
+.phpunit.cache/
+.phpunit.result.cache
+/coverage/
+
+# Generated documentation
+/site/

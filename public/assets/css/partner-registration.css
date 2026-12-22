@@ -1,0 +1,339 @@
+
+/* =========================================
+   ETHIOPIA ÉLITE
+   Partner Registration Page
+========================================= */
+
+.partner-register-page {
+    width: 100%;
+    min-height: 80vh;
+    padding: 75px 20px 100px;
+    background: #faf8f5;
+}
+
+.partner-register-container {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+/* Heading */
+
+.partner-register-heading {
+    max-width: 720px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.partner-register-eyebrow {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: #a17b43;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.partner-register-heading h1 {
+    margin: 0 0 18px;
+    color: #20251f;
+    font-family: Georgia, serif;
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 500;
+    line-height: 1.15;
+}
+
+.partner-register-heading p {
+    margin: 0;
+    color: #70736d;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Form container */
+
+.partner-register-form {
+    padding: 45px;
+    background: #ffffff;
+    border: 1px solid #eae6df;
+    border-radius: 12px;
+    box-shadow: 0 12px 45px rgba(32, 37, 31, 0.05);
+}
+
+.partner-form-section {
+    margin-bottom: 42px;
+    padding-bottom: 35px;
+    border-bottom: 1px solid #eeeae4;
+}
+
+.partner-form-section:last-of-type {
+    margin-bottom: 25px;
+}
+
+.partner-form-section h2 {
+    margin: 0 0 10px;
+    color: #263329;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.partner-form-section > p {
+    margin: 0 0 25px;
+    color: #777b75;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Grid */
+
+.partner-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.partner-form-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 9px;
+}
+
+.partner-form-full {
+    grid-column: 1 / -1;
+}
+
+/* Labels */
+
+.partner-form-field label {
+    color: #333b34;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Inputs */
+
+.partner-form-field input,
+.partner-form-field select,
+.partner-form-field textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 14px 15px;
+    color: #29332c;
+    background: #fdfcfb;
+    border: 1px solid #deded7;
+    border-radius: 6px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.partner-form-field input,
+.partner-form-field select {
+    min-height: 49px;
+}
+
+.partner-form-field textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.partner-form-field input:focus,
+.partner-form-field select:focus,
+.partner-form-field textarea:focus {
+    background: #ffffff;
+    border-color: #a17b43;
+    box-shadow: 0 0 0 3px rgba(161, 123, 67, 0.12);
+}
+
+.partner-form-field input::placeholder,
+.partner-form-field textarea::placeholder {
+    color: #a3a49e;
+}
+
+.partner-form-field small {
+    color: #85877f;
+    font-size: 12px;
+}
+
+/* Error message */
+
+.partner-register-error {
+    margin-bottom: 25px;
+    padding: 17px 20px;
+    color: #8c2929;
+    background: #fff0ef;
+    border: 1px solid #f0ceca;
+    border-radius: 7px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Notice */
+
+.partner-register-notice {
+    margin: 25px 0;
+    padding: 18px 20px;
+    color: #666c63;
+    background: #f8f6f1;
+    border-left: 3px solid #a17b43;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Submit button */
+
+.partner-register-submit {
+    display: block;
+    width: 100%;
+    min-height: 55px;
+    padding: 15px 24px;
+    color: #ffffff;
+    background: #263b2e;
+    border: 1px solid #263b2e;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.partner-register-submit:hover {
+    background: #a17b43;
+    border-color: #a17b43;
+}
+
+.partner-register-submit:focus-visible {
+    outline: 3px solid rgba(161, 123, 67, 0.35);
+    outline-offset: 3px;
+}
+
+/* Login link */
+
+.partner-register-login {
+    margin: 25px 0 0;
+    color: #777b75;
+    text-align: center;
+    font-size: 14px;
+}
+
+.partner-register-login a {
+    color: #98713c;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.partner-register-login a:hover {
+    text-decoration: underline;
+}
+
+/* Successful application */
+
+.partner-register-success {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 45px;
+    background: #ffffff;
+    border: 1px solid #dce8dd;
+    border-radius: 12px;
+    box-shadow: 0 12px 45px rgba(32, 37, 31, 0.05);
+}
+
+.partner-register-success h2 {
+    margin: 0 0 20px;
+    color: #263b2e;
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: 500;
+}
+
+.partner-register-success p {
+    margin: 12px 0;
+    color: #626b62;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+    .partner-register-page {
+        padding: 55px 18px 75px;
+    }
+
+    .partner-register-form {
+        padding: 30px;
+    }
+
+    .partner-register-heading {
+        margin-bottom: 38px;
+    }
+
+    .partner-form-grid {
+        gap: 20px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 540px) {
+    .partner-register-page {
+        padding: 40px 14px 60px;
+    }
+
+    .partner-register-heading h1 {
+        font-size: 35px;
+    }
+
+    .partner-register-heading p {
+        font-size: 14px;
+    }
+
+    .partner-register-form {
+        padding: 23px 17px;
+        border-radius: 9px;
+    }
+
+    .partner-form-grid {
+        grid-template-columns: 1fr;
+        gap: 19px;
+    }
+
+    .partner-form-full {
+        grid-column: auto;
+    }
+
+    .partner-form-section {
+        margin-bottom: 30px;
+        padding-bottom: 27px;
+    }
+
+    .partner-form-section h2 {
+        font-size: 22px;
+    }
+
+    .partner-form-field input,
+    .partner-form-field select,
+    .partner-form-field textarea {
+        font-size: 16px;
+    }
+
+    .partner-register-success {
+        padding: 28px 20px;
+    }
+
+    .partner-register-success h2 {
+        font-size: 25px;
+    }
+}
