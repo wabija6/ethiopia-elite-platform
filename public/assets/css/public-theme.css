@@ -204,3 +204,50 @@ body {
     font-size: 16px;
     line-height: 1.75;
 }
+
+
+/* =========================================================
+   ETHIOPIA ÉLITE — FULL VIEWPORT & CLEAN SCROLLING
+   Hide scrollbar visually while preserving page scrolling
+   ========================================================= */
+
+/* Prevent unwanted horizontal overflow */
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Hide vertical scrollbar — Firefox */
+html {
+    scrollbar-width: none;
+}
+
+/* Hide scrollbars — Chrome, Edge and Safari */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+/* Preserve normal scrolling */
+body {
+    overflow-y: auto;
+    -ms-overflow-style: none;
+}
+
+/* Prevent media from exceeding the viewport */
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+/* Avoid accidental horizontal page expansion */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}

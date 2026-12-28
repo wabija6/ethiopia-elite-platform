@@ -338,6 +338,103 @@ unset(
             background: #822020;
         }
 
+        .application-review-intro {
+            color: #657184;
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 0 0 18px;
+        }
+
+        .review-readiness {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            border: 1px solid #e8ebef;
+            border-radius: 8px;
+            background: #fafbfc;
+            color: #465266;
+            font-size: 13px;
+        }
+
+        .application-review-form {
+            display: grid;
+            gap: 15px;
+        }
+
+        .application-review-form label {
+            display: block;
+            color: #465266;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .application-review-form textarea {
+            display: block;
+            width: 100%;
+            min-height: 95px;
+            padding: 12px;
+            border: 1px solid #dce1e8;
+            border-radius: 7px;
+            resize: vertical;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .application-review-form textarea:focus {
+            outline: none;
+            border-color: #b58a45;
+            box-shadow: 0 0 0 3px rgba(181, 138, 69, .12);
+        }
+
+        .application-review-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 5px;
+        }
+
+        .decision-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 42px;
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .decision-approve { background: #18713e; }
+        .decision-approve:hover { background: #10572f; }
+        .decision-information { background: #6744a5; }
+        .decision-information:hover { background: #503481; }
+        .decision-reject { background: #a52c2c; }
+        .decision-reject:hover { background: #822020; }
+
+        .decision-button:focus-visible {
+            outline: 3px solid rgba(181, 138, 69, .45);
+            outline-offset: 2px;
+        }
+
+        .final-status-note {
+            padding: 15px 17px;
+            border: 1px solid #e8ebef;
+            border-radius: 8px;
+            background: #fafbfc;
+            color: #465266;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
         .warning {
             background: #fff8e8;
             border: 1px solid #f0dfb7;
@@ -643,6 +740,145 @@ unset(
 
     </section>
 
+    <?php if (in_array($status, ['submitted', 'under_review', 'needs_information'], true)): ?>
+
+        <?php
+        $verifiedDocumentCount = count(array_filter(
+            $documents,
+            static fn (array $document): bool =>
+                (string) ($document['verification_status'] ?? 'pending') === 'verified'
+        ));
+        $totalDocumentCount = count($documents);
+        ?>
+
+        <section class="section">
+
+            <div class="section-header">
+                <h2>Application Decision</h2>
+            </div>
+
+            <div class="section-content">
+
+                <p class="application-review-intro">
+                    Review the submitted business information and verification documents before making a decision.
+                    Approval activates the partner account and grants access to the partner portal.
+                </p>
+
+                <div class="review-readiness">
+                    <span><strong>Verified documents:</strong> <?= $verifiedDocumentCount ?> of <?= $totalDocumentCount ?></span>
+                    <span>All uploaded documents must be verified before approval.</span>
+                </div>
+
+                <?php if ($csrfToken !== '' && !empty($application['id'])): ?>
+
+                    <form
+                        method="POST"
+                        action="/admin/partners/application/review"
+                        class="application-review-form"
+                        id="partner-application-review-form"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="<?= $e($csrfToken) ?>"
+                        >
+
+                        <input
+                            type="hidden"
+                            name="application_id"
+                            value="<?= (int) $application['id'] ?>"
+                        >
+
+                        <div>
+                            <label for="application-administrator-notes">Administrator Notes</label>
+                            <textarea
+                                id="application-administrator-notes"
+                                name="administrator_notes"
+                                maxlength="5000"
+                                placeholder="Record your assessment, verification findings, or instructions for the applicant..."
+                            ><?= $e($application['administrator_notes'] ?? '') ?></textarea>
+                        </div>
+
+                        <div>
+                            <label for="application-rejection-reason">Rejection Reason</label>
+                            <textarea
+                                id="application-rejection-reason"
+                                name="rejection_reason"
+                                maxlength="5000"
+                                placeholder="Required only when rejecting the application. Explain the reason clearly..."
+                            ><?= $e($application['rejection_reason'] ?? '') ?></textarea>
+                        </div>
+
+                        <div class="application-review-actions">
+
+                            <button
+                                type="submit"
+                                name="status"
+                                value="approved"
+                                class="decision-button decision-approve"
+                                onclick="return confirm('Approve this partner application? The partner account will be activated.');"
+                            >
+                                Approve Application
+                            </button>
+
+                            <button
+                                type="submit"
+                                name="status"
+                                value="needs_information"
+                                class="decision-button decision-information"
+                                onclick="return confirm('Request additional information from this applicant?');"
+                            >
+                                Request More Information
+                            </button>
+
+                            <button
+                                type="submit"
+                                name="status"
+                                value="rejected"
+                                class="decision-button decision-reject"
+                                onclick="return confirm('Reject this partner application? A rejection reason is required.');"
+                            >
+                                Reject Application
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                <?php else: ?>
+
+                    <div class="final-status-note">
+                        The review form is unavailable because the application or security token is missing. Refresh the page and try again.
+                    </div>
+
+                <?php endif; ?>
+
+                <div class="warning" style="margin-top: 18px;">
+                    The system independently checks application status and document verification during approval.
+                    A decision cannot bypass those checks, even if the approval button is selected.
+                </div>
+
+            </div>
+
+        </section>
+
+    <?php else: ?>
+
+        <section class="section">
+            <div class="section-header">
+                <h2>Application Decision</h2>
+            </div>
+            <div class="section-content">
+                <div class="final-status-note">
+                    This application is currently <strong><?= $e($statusLabel) ?></strong>.
+                    Application decisions are closed for this status. The review history below remains available.
+                </div>
+            </div>
+        </section>
+
+    <?php endif; ?>
+
     <section class="section">
 
         <div class="section-header">
@@ -868,7 +1104,7 @@ unset(
     <section class="section">
 
         <div class="section-header">
-            <h2>Document Review History</h2>
+            <h2>Application &amp; Document Review History</h2>
         </div>
 
         <div class="section-content">
@@ -893,7 +1129,6 @@ unset(
                             'review_started' => 'Review Started',
                             'information_requested' => 'Information Requested',
                             'document_verified' => 'Document Verified',
-                            'document_rejected' => 'Document Rejected',
                             'document_rejected' => 'Document Rejected',
                             'approved' => 'Application Approved',
                             'rejected' => 'Application Rejected',

@@ -10,7 +10,8 @@ final class Request
         private string $method,
         private string $path,
         private array $query = [],
-        private array $body = []
+        private array $body = [],
+        private array $uploadedFiles = []
     ) {
     }
 
@@ -56,7 +57,8 @@ final class Request
             $method,
             $path,
             $_GET,
-            $_POST
+            $_POST,
+            $_FILES
         );
     }
 
@@ -70,18 +72,40 @@ final class Request
         return $this->path;
     }
 
-    public function query(string $key, mixed $default = null): mixed
-    {
+    public function query(
+        string $key,
+        mixed $default = null
+    ): mixed {
         return $this->query[$key] ?? $default;
     }
 
-    public function input(string $key, mixed $default = null): mixed
-    {
+    public function input(
+        string $key,
+        mixed $default = null
+    ): mixed {
         return $this->body[$key] ?? $default;
     }
 
     public function all(): array
     {
         return array_merge($this->query, $this->body);
+    }
+
+    /**
+     * Retrieve one uploaded file.
+     */
+    public function file(string $key): ?array
+    {
+        $file = $this->uploadedFiles[$key] ?? null;
+
+        return is_array($file) ? $file : null;
+    }
+
+    /**
+     * Retrieve all uploaded files.
+     */
+    public function files(): array
+    {
+        return $this->uploadedFiles;
     }
 }

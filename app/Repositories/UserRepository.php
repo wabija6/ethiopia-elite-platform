@@ -12,10 +12,12 @@ final class UserRepository
 {
     private PDO $pdo;
 
+    /**
+     * Only supported platform roles.
+     */
     private const ROLES = [
         'admin',
         'customer',
-        'partner',
     ];
 
     private const STATUSES = [
@@ -40,7 +42,9 @@ final class UserRepository
              LIMIT 1'
         );
 
-        $statement->execute(['email' => $email]);
+        $statement->execute([
+            'email' => $email,
+        ]);
 
         $user = $statement->fetch(PDO::FETCH_ASSOC);
 
@@ -60,7 +64,9 @@ final class UserRepository
              LIMIT 1'
         );
 
-        $statement->execute(['id' => $userId]);
+        $statement->execute([
+            'id' => $userId,
+        ]);
 
         $user = $statement->fetch(PDO::FETCH_ASSOC);
 
@@ -169,42 +175,42 @@ final class UserRepository
         return $statement->rowCount() > 0;
     }
 
-public function recordFailedLogin(
-    int $userId,
-    int $maxAttempts = 5,
-    int $lockMinutes = 15
-): bool {
-    if ($userId < 1) {
-        return false;
+    public function recordFailedLogin(
+        int $userId,
+        int $maxAttempts = 5,
+        int $lockMinutes = 15
+    ): bool {
+        if ($userId < 1) {
+            return false;
+        }
+
+        $maxAttempts = max(1, min($maxAttempts, 20));
+        $lockMinutes = max(1, min($lockMinutes, 1440));
+
+        $statement = $this->pdo->prepare(
+            'UPDATE users
+             SET
+                failed_login_attempts = failed_login_attempts + 1,
+                locked_until = CASE
+                    WHEN failed_login_attempts + 1 >= :max_attempts
+                    THEN DATE_ADD(
+                        CURRENT_TIMESTAMP,
+                        INTERVAL ' . $lockMinutes . ' MINUTE
+                    )
+                    ELSE locked_until
+                END
+             WHERE id = :id
+               AND status = :status'
+        );
+
+        $statement->execute([
+            'max_attempts' => $maxAttempts,
+            'id' => $userId,
+            'status' => 'active',
+        ]);
+
+        return $statement->rowCount() > 0;
     }
-
-    $maxAttempts = max(1, min($maxAttempts, 20));
-    $lockMinutes = max(1, min($lockMinutes, 1440));
-
-    $statement = $this->pdo->prepare(
-        'UPDATE users
-         SET
-            failed_login_attempts = failed_login_attempts + 1,
-            locked_until = CASE
-                WHEN failed_login_attempts + 1 >= :max_attempts
-                THEN DATE_ADD(
-                    CURRENT_TIMESTAMP,
-                    INTERVAL ' . $lockMinutes . ' MINUTE
-                )
-                ELSE locked_until
-            END
-         WHERE id = :id
-           AND status = :status'
-    );
-
-    $statement->execute([
-        'max_attempts' => $maxAttempts,
-        'id' => $userId,
-        'status' => 'active',
-    ]);
-
-    return $statement->rowCount() > 0;
-}
 
     public function recordSuccessfulLogin(int $userId): bool
     {
@@ -227,7 +233,22 @@ public function recordFailedLogin(
             'status' => 'active',
         ]);
 
-        return $statement->rowCount() > 0;
+        // MySQL may report zero changed rows when the values
+        // already match, so verify that the account is active.
+        $check = $this->pdo->prepare(
+            'SELECT id
+             FROM users
+             WHERE id = :id
+               AND status = :status
+             LIMIT 1'
+        );
+
+        $check->execute([
+            'id' => $userId,
+            'status' => 'active',
+        ]);
+
+        return $check->fetchColumn() !== false;
     }
 
     public function isLocked(array $user): bool
@@ -263,7 +284,9 @@ public function recordFailedLogin(
                AND locked_until <= CURRENT_TIMESTAMP'
         );
 
-        $statement->execute(['id' => $userId]);
+        $statement->execute([
+            'id' => $userId,
+        ]);
 
         return $statement->rowCount() > 0;
     }

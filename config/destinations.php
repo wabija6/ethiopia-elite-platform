@@ -1011,6 +1011,75 @@ return [
         ],
     ],
 
+        'fichee-chambalaalla' => [
+        'name' => 'Fichee-Chambalaalla',
+        'category' => 'Culture & Festivals',
+
+        'description' => 'Discover Fichee-Chambalaalla, the Sidama New Year celebration and an extraordinary expression of Ethiopia’s cultural heritage. Experience the traditions, music, dancing, colorful cultural clothing, community gatherings and ceremonial practices that welcome the beginning of a new year among the Sidama people.',
+
+        'image' => 'Fichee-Chambalaalla1.jpg',
+
+        'gallery' => [
+            'Fichee-Chambalaalla1.jpg',
+            'Fichee-Chambalaalla2.jpg',
+            'Fichee-Chambalaalla3.jpg',
+            'Fichee-Chambalaalla4.jpg',
+            'Fichee-Chambalaalla5.jpg',
+            'Fichee-Chambalaalla6.jpg',
+            'Fichee-Chambalaalla7.jpg',
+            'Fichee-Chambalaalla8.jpg',
+            'Fichee-Chambalaalla9.jpg',
+            'Fichee-Chambalaalla10.jpg',
+            'Fichee-Chambalaalla11.jpg',
+            'Fichee-Chambalaalla12.jpg',
+            'Fichee-Chambalaalla13.jpg',
+        ],
+
+        'gallery_categories' => [
+            'culture' => [
+                'title' => 'Sidama Culture & Fichee-Chambalaalla',
+                'description' => 'Explore the cultural traditions, ceremonies, music, clothing and celebrations of the Sidama New Year.',
+                'images' => [
+                    'Fichee-Chambalaalla1.jpg',
+                    'Fichee-Chambalaalla2.jpg',
+                    'Fichee-Chambalaalla3.jpg',
+                    'Fichee-Chambalaalla4.jpg',
+                    'Fichee-Chambalaalla5.jpg',
+                    'Fichee-Chambalaalla6.jpg',
+                    'Fichee-Chambalaalla7.jpg',
+                    'Fichee-Chambalaalla8.jpg',
+                    'Fichee-Chambalaalla9.jpg',
+                    'Fichee-Chambalaalla10.jpg',
+                    'Fichee-Chambalaalla11.jpg',
+                    'Fichee-Chambalaalla12.jpg',
+                    'Fichee-Chambalaalla13.jpg',
+                ],
+            ],
+
+            'accommodation' => [
+                'title' => 'Hotels & Accommodation',
+                'description' => 'Discover accommodation options for visitors exploring Sidama and attending Fichee-Chambalaalla.',
+                'images' => [],
+            ],
+        ],
+
+        'highlights' => [
+            'Sidama New Year celebration',
+            'Traditional Sidama music and dancing',
+            'Colorful cultural clothing and ceremonies',
+            'Traditional food and community gatherings',
+            'Sidama cultural heritage and traditions',
+        ],
+
+        'experiences' => [
+            'Discover the history and meaning of Fichee-Chambalaalla',
+            'Experience traditional Sidama music and cultural performances',
+            'Explore Sidama cuisine and traditional food',
+            'Learn about Sidama customs and cultural heritage',
+            'Experience the New Year celebration with local communities',
+        ],
+    ],
+
 
     'entoto' => [
         'name' => 'Mount Entoto',
@@ -1596,6 +1665,8 @@ return [
             'Experience the natural beauty of the Ethiopian Rift Valley',
         ],
     ],
+
+
 
 
 ];

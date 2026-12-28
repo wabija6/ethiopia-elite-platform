@@ -1280,3 +1280,281 @@
         transition: none !important;
     }
 }
+
+/* =========================================================
+   ETHIOPIA ÉLITE — DESTINATION CARD RATING & PRICE
+   Premium metadata strip
+   ========================================================= */
+
+.discover-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    min-height: 65px;
+    padding: 13px 25px;
+
+    background: #f8f5ef;
+    border-top: 1px solid rgba(184, 154, 101, 0.18);
+    border-bottom: 1px solid rgba(184, 154, 101, 0.18);
+
+    transition:
+        background 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.discover-destination-card:hover .discover-card-meta {
+    background: #fffdf9;
+    border-color: rgba(184, 154, 101, 0.4);
+}
+
+/* Rating */
+
+.discover-card-rating {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    min-width: 0;
+
+    color: var(--discover-dark);
+    font-size: 12px;
+}
+
+.discover-rating-star {
+    color: #b58b42;
+    font-size: 17px;
+    line-height: 1;
+}
+
+.discover-card-rating strong {
+    color: var(--discover-dark);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.discover-rating-count {
+    color: var(--discover-muted);
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.discover-rating-unrated {
+    color: #817970;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+}
+
+/* Price */
+
+.discover-card-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+
+    flex-shrink: 0;
+    padding-left: 12px;
+    border-left: 1px solid rgba(184, 154, 101, 0.35);
+}
+
+.discover-card-price span {
+    color: #92816b;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+.discover-card-price strong {
+    color: var(--discover-burgundy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+/* Smooth card interaction */
+
+.discover-card-meta > div {
+    transition: transform 0.35s ease;
+}
+
+.discover-destination-card:hover .discover-card-rating {
+    transform: translateX(2px);
+}
+
+.discover-destination-card:hover .discover-card-price {
+    transform: translateX(-2px);
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+
+    .discover-card-meta {
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+
+    .discover-card-meta {
+        min-height: 61px;
+        padding: 12px 20px;
+        gap: 8px;
+    }
+
+    .discover-card-rating {
+        gap: 5px;
+    }
+
+    .discover-rating-count {
+        font-size: 9px;
+    }
+
+    .discover-card-price strong {
+        font-size: 14px;
+    }
+
+}
+
+/* Small mobile */
+
+@media (max-width: 380px) {
+
+    .discover-card-meta {
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+
+    .discover-card-rating {
+        font-size: 11px;
+    }
+
+    .discover-card-price {
+        padding-left: 9px;
+    }
+
+    .discover-card-price strong {
+        font-size: 13px;
+    }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .discover-card-meta,
+    .discover-card-meta > div {
+        transition: none !important;
+    }
+}
+
+/* =========================================================
+   DISCOVER DESTINATION CARD — BOOK NOW BUTTON
+   ========================================================= */
+
+.discover-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin-top: auto;
+}
+
+.discover-card-actions .discover-card-link {
+    align-self: center;
+    margin-top: 0;
+    flex-shrink: 0;
+}
+
+.discover-book-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-height: 43px;
+    padding: 0 17px;
+
+    border: 1px solid #b89a65;
+    border-radius: 5px;
+
+    background: linear-gradient(135deg, #c9a45c, #a98243);
+    color: #211c19;
+
+    text-decoration: none;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+
+    box-shadow: 0 4px 12px rgba(133, 99, 48, 0.15);
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.discover-book-button span {
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.discover-book-button:hover {
+    background: #211c19;
+    border-color: #211c19;
+    color: #e5cc91;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(33, 28, 25, 0.2);
+}
+
+.discover-book-button:hover span {
+    transform: translateX(4px);
+}
+
+.discover-book-button:focus-visible {
+    outline: 2px solid #b89a65;
+    outline-offset: 4px;
+}
+
+@media (max-width: 380px) {
+    .discover-card-actions {
+        gap: 7px;
+    }
+
+    .discover-card-actions .discover-card-link {
+        gap: 7px;
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .discover-book-button {
+        padding: 0 11px;
+        font-size: 8px;
+    }
+}
+
+.discover-category-icon {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 5px;
+    vertical-align: -2px;
+    object-fit: contain;
+    filter: brightness(0) saturate(100%)
+        invert(68%) sepia(31%) saturate(550%)
+        hue-rotate(5deg) brightness(92%);
+}

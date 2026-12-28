@@ -41,13 +41,15 @@ final class DestinationRepository
 
             $destinationSlugsById[$id] = $slug;
 
-            $destinations[$slug] = [
-                'name' => (string) $row['name'],
-                'category' => (string) $row['category'],
-                'description' => (string) $row['description'],
-                'image' => (string) $row['image'],
-                'gallery' => [],
-            ];
+        $destinations[$slug] = [
+            'id' => $id,
+            'slug' => $slug,
+            'name' => (string) $row['name'],
+            'category' => (string) $row['category'],
+            'description' => (string) $row['description'],
+            'image' => (string) $row['image'],
+            'gallery' => [],
+        ];
         }
 
         $galleryStatement = $this->pdo->query(
@@ -64,6 +66,74 @@ final class DestinationRepository
                 $destinations[$slug]['gallery'][] =
                     (string) $row['image_path'];
             }
+        }
+
+        /*
+         * APPROVED DESTINATION TOUR PRICES
+         *
+         * Only published, approved tours/packages and their
+         * currently valid approved prices are displayed.
+         *
+         * When a destination has multiple approved prices,
+         * use its lowest available starting price.
+         */
+
+$priceStatement = $this->pdo->query(
+    "SELECT
+        s.destination_id,
+        sp.amount,
+        sp.currency,
+        sp.pricing_unit
+     FROM services s
+     INNER JOIN service_prices sp
+        ON sp.service_id = s.id
+     WHERE s.destination_id IS NOT NULL
+       AND s.status = 'approved'
+       AND s.service_type IN ('tour', 'package')
+       AND sp.status = 'approved'
+       AND sp.valid_from <= CURDATE()
+       AND (
+            sp.valid_until IS NULL
+            OR sp.valid_until >= CURDATE()
+       )
+     ORDER BY
+        s.destination_id ASC,
+        sp.amount ASC,
+        sp.id ASC"
+);
+        $destinationsWithPrices = [];
+
+        foreach ($priceStatement->fetchAll(PDO::FETCH_ASSOC) as $priceRow) {
+            $destinationId = (int) $priceRow['destination_id'];
+
+            if (
+                !isset($destinationSlugsById[$destinationId]) ||
+                isset($destinationsWithPrices[$destinationId])
+            ) {
+                continue;
+            }
+
+            $slug = $destinationSlugsById[$destinationId];
+
+            $pricingUnit = (string) $priceRow['pricing_unit'];
+
+            $unitLabels = [
+                'per_person' => 'person',
+                'per_group' => 'group',
+                'per_day' => 'day',
+                'per_night' => 'night',
+            ];
+
+            $destinations[$slug]['starting_price'] =
+                (float) $priceRow['amount'];
+
+            $destinations[$slug]['currency'] =
+                strtoupper((string) $priceRow['currency']);
+
+            $destinations[$slug]['price_unit'] =
+                $unitLabels[$pricingUnit] ?? $pricingUnit;
+
+            $destinationsWithPrices[$destinationId] = true;
         }
 
         return $destinations;
@@ -681,6 +751,8 @@ public function getAllWithExperiences(): array
         );
 
         return [
+            'id' => $destinationId,
+            'slug' => (string) $destination['slug'],
             'name' => (string) $destination['name'],
             'category' => (string) $destination['category'],
             'description' => (string) $destination['description'],

@@ -33,7 +33,7 @@ final class DashboardController
 
         $admin = $user;
 
-        // Load real destination statistics.
+        // Destination management statistics.
         $counts = $this->destinations->getAdminCounts();
 
         ob_start();

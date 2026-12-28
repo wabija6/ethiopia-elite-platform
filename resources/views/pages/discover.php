@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 /**
@@ -9,13 +10,15 @@ $escape = static function (string $value): string {
     return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
 };
 
-$destinationEmojis = [
-    '🏛️', '⛰️', '🏞️', '🏰', '🌋', '🦁',
-    '🌊', '🏜️', '⛪', '🌿', '🦅', '💧',
-    '🌄', '🛕', '🐪', '🌺', '🏕️', '🌍',
+$destinationIndex = 0;
+
+$currencySymbols = [
+    'USD' => '$',
+    'EUR' => '€',
+    'GBP' => '£',
+    'ETB' => 'ETB ',
 ];
 
-$destinationIndex = 0;
 ?>
 
 <section class="discover-page">
@@ -58,7 +61,10 @@ $destinationIndex = 0;
                 discover the many wonders of Ethiopia.
             </p>
 
-            <a href="#featured-destinations" class="discover-hero-button">
+            <a
+                href="#featured-destinations"
+                class="discover-hero-button"
+            >
                 EXPLORE DESTINATIONS
                 <span aria-hidden="true">→</span>
             </a>
@@ -71,6 +77,7 @@ $destinationIndex = 0;
         </div>
 
     </section>
+
 
     <!-- INTRODUCTION -->
     <section class="discover-introduction">
@@ -107,6 +114,7 @@ $destinationIndex = 0;
 
     </section>
 
+
     <!-- DESTINATIONS -->
     <section
         class="discover-destinations"
@@ -116,6 +124,7 @@ $destinationIndex = 0;
         <div class="discover-section-heading">
 
             <div>
+
                 <div class="discover-section-label">
                     <span></span>
                     EXPLORE ETHIOPIA
@@ -127,36 +136,100 @@ $destinationIndex = 0;
                     Explore remarkable places across Ethiopia,
                     each with its own character and story.
                 </p>
+
             </div>
 
             <div class="discover-destination-count">
-                <strong><?= count($destinations) ?></strong>
+
+                <strong>
+                    <?= count($destinations) ?>
+                </strong>
+
                 <span>DESTINATIONS</span>
+
             </div>
 
         </div>
+
 
         <div class="discover-destination-grid">
 
             <?php foreach ($destinations as $slug => $destination): ?>
 
                 <?php
+
                     $name = (string) ($destination['name'] ?? '');
                     $category = (string) ($destination['category'] ?? '');
                     $description = (string) ($destination['description'] ?? '');
                     $image = (string) ($destination['image'] ?? '');
 
-                    $emoji = $destinationEmojis[
-                        $destinationIndex % count($destinationEmojis)
-                    ];
-
                     $destinationIndex++;
+
+                    $destinationNumber = str_pad(
+                        (string) $destinationIndex,
+                        2,
+                        '0',
+                        STR_PAD_LEFT
+                    );
+
+                    /*
+                     * PUBLIC RATINGS
+                     *
+                     * Display only approved review information
+                     * supplied by the destination repository.
+                     */
+
+                    $ratingAverage = is_numeric(
+                        $destination['rating_average'] ?? null
+                    )
+                        ? (float) $destination['rating_average']
+                        : 0.0;
+
+                    $reviewCount = is_numeric(
+                        $destination['review_count'] ?? null
+                    )
+                        ? max(0, (int) $destination['review_count'])
+                        : 0;
+
+                    $hasRating = $ratingAverage > 0 && $reviewCount > 0;
+
+                    /*
+                     * PUBLISHED STARTING PRICE
+                     *
+                     * Do not display estimated or invented prices.
+                     */
+
+                    $startingPrice = is_numeric(
+                        $destination['starting_price'] ?? null
+                    )
+                        ? (float) $destination['starting_price']
+                        : 0.0;
+
+                    $currency = strtoupper(
+                        (string) ($destination['currency'] ?? 'USD')
+                    );
+
+                    $priceUnit = trim(
+                        (string) ($destination['price_unit'] ?? '')
+                    );
+
+                    $currencySymbol = $currencySymbols[$currency]
+                        ?? $currency . ' ';
+
+                    $hasPrice = $startingPrice > 0;
+
+                    $destinationUrl = '/discover/' . rawurlencode(
+                        (string) $slug
+                    );
+
                 ?>
+
 
                 <article class="discover-destination-card">
 
+                    <!-- DESTINATION IMAGE -->
                     <a
-                        href="/discover/<?= rawurlencode((string) $slug) ?>"
+                        href="<?= $escape($destinationUrl) ?>"
                         class="discover-destination-image-link"
                         aria-label="Explore <?= $escape($name) ?>"
                     >
@@ -171,31 +244,134 @@ $destinationIndex = 0;
                         <span
                             class="discover-card-number"
                             aria-hidden="true"
-                        ><?= $emoji ?></span>
+                        >
+                            <?= $destinationNumber ?>
+                        </span>
 
-                        <span class="discover-card-arrow" aria-hidden="true">
+                        <span
+                            class="discover-card-arrow"
+                            aria-hidden="true"
+                        >
                             ↗
                         </span>
 
                     </a>
 
+
+                    <!-- RATING AND PRICE -->
+                    <div class="discover-card-meta">
+
+                        <div class="discover-card-rating">
+
+                            <?php if ($hasRating): ?>
+
+                                <span
+                                    class="discover-rating-star"
+                                    aria-hidden="true"
+                                >★</span>
+
+                                <strong>
+                                    <?= number_format($ratingAverage, 1) ?>
+                                </strong>
+
+                                <span class="discover-rating-count">
+                                    (<?= number_format($reviewCount) ?>
+                                    <?= $reviewCount === 1
+                                        ? 'review'
+                                        : 'reviews' ?>)
+                                </span>
+
+                            <?php else: ?>
+
+                                <span class="discover-rating-unavailable">
+                                    Not yet rated
+                                </span>
+
+                            <?php endif; ?>
+
+                        </div>
+
+
+                        <div class="discover-card-price">
+
+                            <?php if ($hasPrice): ?>
+
+                                <span class="discover-price-label">
+                                    From
+                                </span>
+
+                                <strong>
+                                    <?= $escape($currencySymbol) ?><?= number_format($startingPrice, 2) ?>
+                                </strong>
+
+                                <?php if ($priceUnit !== ''): ?>
+
+                                    <span class="discover-price-unit">
+                                        / <?= $escape($priceUnit) ?>
+                                    </span>
+
+                                <?php endif; ?>
+
+                            <?php else: ?>
+
+                                <span class="discover-price-on-request">
+                                    Price on request
+                                </span>
+
+                            <?php endif; ?>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DESTINATION INFORMATION -->
                     <div class="discover-destination-details">
 
                         <span class="discover-destination-category">
+
+                            <img
+                                src="/assets/images/icons/map-pin.svg"
+                                alt=""
+                                class="discover-category-icon"
+                                aria-hidden="true"
+                            >
+
                             <?= $escape($category) ?>
+
                         </span>
 
-                        <h3><?= $escape($name) ?></h3>
 
-                        <p><?= $escape($description) ?></p>
+                        <h3>
+                            <?= $escape($name) ?>
+                        </h3>
 
-                        <a
-                            href="/discover/<?= rawurlencode((string) $slug) ?>"
-                            class="discover-card-link"
-                        >
-                            DISCOVER MORE
-                            <span aria-hidden="true">→</span>
-                        </a>
+
+                        <p>
+                            <?= $escape($description) ?>
+                        </p>
+
+
+                        <!-- DESTINATION ACTIONS -->
+                        <div class="discover-card-actions">
+
+                            <a
+                                href="<?= $escape($destinationUrl) ?>"
+                                class="discover-card-link"
+                            >
+                                DISCOVER MORE
+                                <span aria-hidden="true">↗</span>
+                            </a>
+
+
+                            <a
+                                href="<?= $escape($destinationUrl) ?>#destination-booking"
+                                class="discover-book-button"
+                            >
+                                BOOK NOW
+                            </a>
+
+                        </div>
 
                     </div>
 
@@ -206,6 +382,7 @@ $destinationIndex = 0;
         </div>
 
     </section>
+
 
     <!-- CLOSING FEATURE -->
     <section class="discover-closing">
@@ -225,7 +402,10 @@ $destinationIndex = 0;
                 experience the extraordinary.
             </p>
 
-            <a href="/plan-your-visit" class="discover-closing-button">
+            <a
+                href="/plan-your-visit"
+                class="discover-closing-button"
+            >
                 PLAN YOUR VISIT
                 <span aria-hidden="true">→</span>
             </a>

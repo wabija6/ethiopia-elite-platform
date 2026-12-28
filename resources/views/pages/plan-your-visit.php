@@ -3,389 +3,552 @@
 declare(strict_types=1);
 
 /**
- * ETHIOPIA ÉLITE — Plan Your Visit
+ * ETHIOPIA ÉLITE
+ * Plan Your Visit — Luxury Editorial Redesign
+ *
+ * All styling is scoped to .visit-page.
+ * No shared CSS, JavaScript, header or footer changes.
  */
 
 $escape = static function ($value): string {
-    return htmlspecialchars(
-        (string) $value,
-        ENT_QUOTES,
-        'UTF-8'
-    );
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 };
 
-$travelEssentials = [
+$essentials = [
     [
         'number' => '01',
-        'icon' => '✦',
+        'icon' => 'globe%20(1).svg',
         'title' => 'Visa & Entry',
-        'description' => 'Prepare your travel documents and check the latest entry requirements before departure.',
+        'description' => 'Prepare your travel documents and review the latest entry requirements before departure.',
         'link' => 'https://www.evisa.gov.et/',
-        'linkText' => 'Official eVisa portal',
+        'label' => 'Official eVisa portal',
+        'external' => true,
     ],
     [
         'number' => '02',
-        'icon' => '◷',
-        'title' => 'Best Time to Visit',
-        'description' => 'Explore Ethiopia throughout the year, considering regional climates and seasonal conditions.',
-        'link' => '#seasons',
-        'linkText' => 'Explore seasons',
+        'icon' => 'calendar-days.svg',
+        'title' => 'When to Visit',
+        'description' => 'Discover how regional climates and seasonal conditions can shape your journey.',
+        'link' => '#visit-seasons',
+        'label' => 'Explore the seasons',
+        'external' => false,
     ],
     [
         'number' => '03',
-        'icon' => '⌖',
+        'icon' => 'map-pin.svg',
         'title' => 'Getting Around',
-        'description' => 'Discover domestic flights, road travel and transportation options between destinations.',
-        'link' => '#transport',
-        'linkText' => 'Travel information',
+        'description' => 'Explore domestic flights, road journeys and local transportation.',
+        'link' => '#visit-transport',
+        'label' => 'Transportation guide',
+        'external' => false,
     ],
     [
         'number' => '04',
-        'icon' => '⌂',
-        'title' => 'Where to Stay',
-        'description' => 'Find accommodation ranging from distinguished city hotels to unique countryside lodges.',
-        'link' => '/stay',
-        'linkText' => 'Explore accommodation',
+        'icon' => 'phone-log.svg',
+        'title' => 'Health & Safety',
+        'description' => 'Prepare with appropriate travel insurance, health advice and local guidance.',
+        'link' => '#visit-safety',
+        'label' => 'Travel prepared',
+        'external' => false,
     ],
     [
         'number' => '05',
-        'icon' => '♡',
-        'title' => 'Health & Safety',
-        'description' => 'Prepare thoughtfully with appropriate travel insurance, health advice and local guidance.',
-        'link' => '#safety',
-        'linkText' => 'Travel responsibly',
+        'icon' => 'globe%20(1).svg',
+        'title' => 'Culture & Etiquette',
+        'description' => 'Discover local customs, traditions and ways to travel respectfully.',
+        'link' => '#visit-culture',
+        'label' => 'Discover the culture',
+        'external' => false,
     ],
     [
         'number' => '06',
-        'icon' => '◎',
-        'title' => 'Culture & Etiquette',
-        'description' => 'Learn about local customs, traditions, cultural heritage and respectful travel.',
-        'link' => '#culture',
-        'linkText' => 'Discover Ethiopian culture',
+        'icon' => 'map%20(1).svg',
+        'title' => 'Plan Your Journey',
+        'description' => 'Find extraordinary destinations and experiences for your Ethiopian adventure.',
+        'link' => '/discover',
+        'label' => 'Explore destinations',
+        'external' => false,
     ],
 ];
 
 $seasons = [
     [
-        'period' => 'OCTOBER – JANUARY',
-        'title' => 'The Clear Season',
-        'description' => 'Often rewarding for sightseeing, landscapes and cultural exploration in many parts of the country.',
-        'class' => 'season-clear',
+        'number' => '01',
+        'period' => 'OCTOBER — JANUARY',
+        'title' => 'Clear skies & discovery',
+        'description' => 'Often rewarding for sightseeing, cultural exploration and discovering landscapes in many regions.',
+        'class' => 'clear',
     ],
     [
-        'period' => 'FEBRUARY – MAY',
-        'title' => 'The Green Season Begins',
-        'description' => 'A period of changing landscapes, warmer days and opportunities to experience regional traditions.',
-        'class' => 'season-green',
+        'number' => '02',
+        'period' => 'FEBRUARY — MAY',
+        'title' => 'Changing landscapes',
+        'description' => 'A period of changing conditions, warmer days and opportunities to experience regional traditions.',
+        'class' => 'green',
     ],
     [
-        'period' => 'JUNE – SEPTEMBER',
-        'title' => 'The Main Rainy Season',
-        'description' => 'Many highland areas receive substantial rainfall. Conditions vary considerably by region.',
-        'class' => 'season-rain',
+        'number' => '03',
+        'period' => 'JUNE — SEPTEMBER',
+        'title' => 'The rainy season',
+        'description' => 'Many highland areas receive substantial rainfall. Conditions differ considerably across Ethiopia.',
+        'class' => 'rain',
     ],
 ];
 
-$travelTips = [
+$transport = [
     [
-        'title' => 'Plan for altitude',
+        'number' => '01',
+        'icon' => 'googlemaps.svg',
+        'title' => 'Domestic flights',
+        'description' => 'Consider domestic air connections for longer distances between major destinations. Check airline schedules, availability and baggage requirements.',
+        'tag' => 'For longer journeys',
+    ],
+    [
+        'number' => '02',
+        'icon' => 'map.svg',
+        'title' => 'Road journeys',
+        'description' => 'Discover changing landscapes and communities along the way. Check road conditions, travel times and local guidance before departure.',
+        'tag' => 'For scenic exploration',
+    ],
+    [
+        'number' => '03',
+        'icon' => 'map-pin.svg',
+        'title' => 'Local transport',
+        'description' => 'Taxis, ride services and local transportation can help you reach attractions and everyday destinations in towns and cities.',
+        'tag' => 'For getting around',
+    ],
+];
+
+$tips = [
+    [
+        'title' => 'Allow time for altitude',
         'description' => 'Some Ethiopian destinations are located at high elevations. Allow time to acclimatize and avoid rushing strenuous activities.',
     ],
     [
         'title' => 'Respect local traditions',
-        'description' => 'Dress appropriately when visiting religious sites and always ask permission before photographing people.',
+        'description' => 'Dress appropriately when visiting religious sites and ask permission before photographing people.',
     ],
     [
         'title' => 'Check regional conditions',
-        'description' => 'Travel conditions can change. Check current official travel advisories and local guidance before visiting each region.',
+        'description' => 'Travel conditions can change. Review current official travel advisories and local guidance before visiting each region.',
     ],
     [
-        'title' => 'Prepare your essentials',
+        'title' => 'Keep essentials accessible',
         'description' => 'Carry identification, suitable clothing, necessary medication, travel insurance details and emergency contacts.',
     ],
 ];
 
 ?>
 
-<section class="visit-hero">
-    <div class="visit-hero-image"></div>
-    <div class="visit-hero-overlay"></div>
+<link
+    rel="stylesheet"
+    href="/assets/css/plan-your-visit.css?v=2"
+>
 
-    <div class="visit-hero-content">
-        <span class="visit-eyebrow">YOUR JOURNEY STARTS HERE</span>
+<main class="visit-page">
 
-        <h1>
-            Plan Your Visit.<br>
-            <span>Discover Ethiopia.</span>
-        </h1>
+    <!-- HERO -->
+    <section class="vp-hero">
 
-        <p>
-            Everything you need to prepare for an extraordinary
-            journey through the Land of Origins.
-        </p>
+        <div class="vp-hero-copy">
 
-        <a href="#travel-essentials" class="visit-primary-button">
-            Explore Travel Guide
-            <span aria-hidden="true">↗</span>
-        </a>
-    </div>
+            <span class="vp-eyebrow">
+                YOUR JOURNEY BEGINS HERE
+            </span>
 
-    <div class="visit-hero-bottom">
-        <span>PREPARE · EXPLORE · EXPERIENCE</span>
-        <span>ETHIOPIA ÉLITE</span>
-    </div>
-</section>
+            <h1>
+                Discover<br>
+                <span>Ethiopia.</span>
+            </h1>
 
-<section class="visit-introduction">
-    <div class="visit-intro-label">
-        <span class="visit-section-index">01 / INTRODUCTION</span>
-    </div>
+            <p>
+                Ancient wonders. Extraordinary landscapes.
+                Remarkable cultures. Prepare for a journey
+                through one of the world's most fascinating destinations.
+            </p>
 
-    <div class="visit-intro-content">
-        <span class="visit-eyebrow">A JOURNEY WORTH PREPARING FOR</span>
+            <div class="vp-hero-actions">
 
-        <h2>
-            More than a destination.<br>
-            <span>A world waiting to be discovered.</span>
-        </h2>
+                <a href="/discover" class="vp-button">
+                    EXPLORE DESTINATIONS
+                </a>
 
-        <p>
-            From ancient civilizations and extraordinary landscapes
-            to vibrant cities and remarkable traditions, Ethiopia
-            offers experiences unlike anywhere else.
-        </p>
+                <a href="#visit-guide" class="vp-hero-secondary">
+                    START PLANNING
+                </a>
 
-        <p>
-            Use this guide to prepare for your journey, understand
-            essential travel information and make the most of
-            your time exploring Ethiopia.
-        </p>
-    </div>
-</section>
+            </div>
 
-<section class="visit-essentials" id="travel-essentials">
-    <div class="visit-section-heading">
-        <div>
-            <span class="visit-eyebrow">TRAVEL WITH CONFIDENCE</span>
-            <h2>Your travel essentials.</h2>
         </div>
 
-        <p>
-            Thoughtful preparation makes every journey
-            more rewarding.
-        </p>
-    </div>
+        <div class="vp-hero-visual">
 
-    <div class="visit-essential-grid">
-        <?php foreach ($travelEssentials as $item): ?>
-            <article class="visit-essential-card">
+            <img
+                src="/assets/images/hero-ethiopia1.jpg"
+                alt="The remarkable landscapes of Ethiopia"
+                fetchpriority="high"
+            >
 
-                <div class="visit-card-top">
-                    <span class="visit-card-number">
+            <div class="vp-hero-stamp">
+                <strong>13+</strong>
+                <span>MONTHS OF<br>ETHIOPIAN SUNSHINE</span>
+            </div>
+
+        </div>
+
+        <div class="vp-hero-bottom">
+            <span>PREPARE · EXPLORE · EXPERIENCE</span>
+            <span>ETHIOPIA ÉLITE — TRAVEL GUIDE</span>
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+    <section class="vp-intro">
+
+        <div class="vp-intro-index">
+            01 / THE EXPERIENCE
+        </div>
+
+        <div class="vp-intro-copy">
+
+            <span class="vp-eyebrow">A DIFFERENT KIND OF JOURNEY</span>
+
+            <h2>
+                A country of<br>
+                <em>extraordinary stories.</em>
+            </h2>
+
+            <p>
+                Ethiopia is a destination of remarkable contrasts.
+                From ancient civilizations and historic cities to
+                dramatic mountains, beautiful lakes and vibrant
+                cultural traditions, every region has its own story.
+            </p>
+
+            <p>
+                Use this guide to prepare thoughtfully, discover
+                essential travel information and make more of
+                every moment along the way.
+            </p>
+
+        </div>
+
+        <div class="vp-intro-aside">
+
+            <strong>Travel with intention.</strong>
+
+            <span>
+                Explore responsibly, connect with local communities
+                and experience the richness of Ethiopia.
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- TRAVEL PLANNING GUIDE -->
+    <section class="vp-guide" id="visit-guide">
+
+        <div class="vp-section-heading">
+
+            <div>
+                <span class="vp-eyebrow">BEFORE YOU DEPART</span>
+                <h2>Prepare for your journey.</h2>
+            </div>
+
+            <p>
+                Six important considerations to help you
+                plan a smoother and more rewarding visit.
+            </p>
+
+        </div>
+
+        <div class="vp-guide-grid">
+
+            <?php foreach ($essentials as $item): ?>
+
+                <article class="vp-guide-card">
+
+                <div class="vp-guide-top">
+
+                    <img
+                        src="/assets/images/icons/<?= $escape($item['icon']) ?>"
+                        alt=""
+                        class="vp-guide-icon"
+                        loading="lazy"
+                    >
+
+                    <span class="vp-guide-number">
                         <?= $escape($item['number']) ?>
                     </span>
 
-                    <span class="visit-card-icon" aria-hidden="true">
-                        <?= $escape($item['icon']) ?>
-                    </span>
                 </div>
 
-                <h3><?= $escape($item['title']) ?></h3>
+                    <h3><?= $escape($item['title']) ?></h3>
 
-                <p><?= $escape($item['description']) ?></p>
+                    <p><?= $escape($item['description']) ?></p>
 
-                <a
-                    href="<?= $escape($item['link']) ?>"
-                    <?= str_starts_with($item['link'], 'https://')
-                        ? 'target="_blank" rel="noopener noreferrer"'
-                        : '' ?>
-                >
-                    <?= $escape($item['linkText']) ?>
-                    <span aria-hidden="true">↗</span>
-                </a>
+                    <a
+                        href="<?= $escape($item['link']) ?>"
+                        <?= $item['external']
+                            ? 'target="_blank" rel="noopener noreferrer"'
+                            : '' ?>
+                    >
+                        <?= $escape($item['label']) ?>
+                        <span aria-hidden="true">↗</span>
+                    </a>
 
-            </article>
-        <?php endforeach; ?>
-    </div>
-</section>
-
-<section class="visit-seasons" id="seasons">
-    <div class="visit-season-image">
-        <img
-            src="/assets/images/hero-ethiopia1.jpg"
-            alt="Ethiopian landscape during a beautiful travel season"
-            loading="lazy"
-        >
-        <div class="visit-season-image-caption">
-            <span>THE BEAUTY OF EVERY SEASON</span>
-        </div>
-    </div>
-
-    <div class="visit-season-content">
-        <span class="visit-eyebrow">WHEN TO TRAVEL</span>
-
-        <h2>
-            Ethiopia through<br>
-            <span>the seasons.</span>
-        </h2>
-
-        <p>
-            Ethiopia has diverse climates influenced by altitude,
-            geography and regional weather patterns. Your ideal
-            travel season depends on where you want to go.
-        </p>
-
-        <div class="visit-season-list">
-            <?php foreach ($seasons as $season): ?>
-                <article class="visit-season-item">
-                    <span class="visit-season-period">
-                        <?= $escape($season['period']) ?>
-                    </span>
-
-                    <h3><?= $escape($season['title']) ?></h3>
-
-                    <p><?= $escape($season['description']) ?></p>
                 </article>
+
             <?php endforeach; ?>
+
         </div>
-    </div>
-</section>
 
-<section class="visit-transport" id="transport">
-    <div class="visit-transport-heading">
-        <span class="visit-eyebrow">EXPLORE WITH FREEDOM</span>
-        <h2>Getting around Ethiopia.</h2>
-        <p>
-            Every region offers a different journey.
-            Choose transportation that suits your destination,
-            schedule and travel style.
-        </p>
-    </div>
+    </section>
 
-    <div class="visit-transport-grid">
 
-        <article class="visit-transport-card">
-            <span class="visit-transport-icon">✈</span>
-            <h3>Domestic Flights</h3>
-            <p>
-                Consider domestic air connections for longer
-                distances between major destinations.
-                Check schedules, availability and baggage rules
-                with airlines.
+    <!-- SEASONS -->
+    <section class="vp-seasons" id="visit-seasons">
+
+        <div class="vp-season-photo">
+
+            <img
+                src="/assets/images/hero-ethiopia1.jpg"
+                alt="Ethiopian highland landscape"
+                loading="lazy"
+            >
+
+            <div class="vp-season-photo-caption">
+                EVERY SEASON HAS A STORY
+            </div>
+
+        </div>
+
+        <div class="vp-season-content">
+
+            <span class="vp-eyebrow">FIND YOUR MOMENT</span>
+
+            <h2>
+                Ethiopia<br>
+                <em>through the seasons.</em>
+            </h2>
+
+            <p class="vp-season-intro">
+                Ethiopia's climate varies with altitude, geography
+                and region. Your ideal travel period depends on
+                the destinations and experiences you have in mind.
             </p>
-        </article>
 
-        <article class="visit-transport-card">
-            <span class="visit-transport-icon">↗</span>
-            <h3>Road Journeys</h3>
+            <div class="vp-season-list">
+
+                <?php foreach ($seasons as $season): ?>
+
+                    <article class="vp-season-item">
+
+                        <span class="vp-season-number">
+                            <?= $escape($season['number']) ?>
+                        </span>
+
+                        <div>
+
+                            <span>
+                                <?= $escape($season['period']) ?>
+                            </span>
+
+                            <h3>
+                                <?= $escape($season['title']) ?>
+                            </h3>
+
+                            <p>
+                                <?= $escape($season['description']) ?>
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                <?php endforeach; ?>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TRANSPORT -->
+    <section class="vp-transport" id="visit-transport">
+
+        <div class="vp-transport-intro">
+
+            <span class="vp-eyebrow">THE JOURNEY BETWEEN DESTINATIONS</span>
+
+            <h2>Find your way around.</h2>
+
             <p>
-                Road travel offers opportunities to discover
-                landscapes and communities along the way.
-                Check road conditions and journey times before departure.
+                From convenient air connections to scenic road journeys,
+                choose transportation that suits your destinations,
+                schedule and travel style.
             </p>
-        </article>
 
-        <article class="visit-transport-card">
-            <span class="visit-transport-icon">⌖</span>
-            <h3>Local Transport</h3>
-            <p>
-                In towns and cities, taxis, ride services and
-                local transportation can help you reach nearby
-                attractions and everyday destinations.
-            </p>
-        </article>
+        </div>
 
-    </div>
-</section>
+        <div class="vp-transport-grid">
 
-<section class="visit-safety" id="safety">
-    <div class="visit-safety-heading">
-        <span class="visit-eyebrow">TRAVEL WELL · TRAVEL RESPONSIBLY</span>
-        <h2>Travel prepared.<br><span>Experience more.</span></h2>
-        <p>
-            A little preparation goes a long way.
-            Keep these practical considerations in mind
-            before and throughout your journey.
-        </p>
-    </div>
+            <?php foreach ($transport as $item): ?>
 
-    <div class="visit-tips-list">
-        <?php foreach ($travelTips as $index => $tip): ?>
-            <article class="visit-tip">
-                <span class="visit-tip-number">
-                    <?= $escape(str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT)) ?>
+                <article class="vp-transport-card">
+
+                <span class="vp-transport-icon" aria-hidden="true">
+                    <img
+                        src="/assets/images/icons/<?= $escape($item['icon']) ?>"
+                        alt=""
+                        loading="lazy"
+                    >
                 </span>
 
-                <div>
-                    <h3><?= $escape($tip['title']) ?></h3>
-                    <p><?= $escape($tip['description']) ?></p>
-                </div>
+                    <h3><?= $escape($item['title']) ?></h3>
 
-                <span class="visit-tip-arrow" aria-hidden="true">↗</span>
-            </article>
-        <?php endforeach; ?>
-    </div>
-</section>
+                    <p><?= $escape($item['description']) ?></p>
 
-<section class="visit-culture" id="culture">
-    <div class="visit-culture-image">
-        <img
-            src="/assets/images/hero-ethiopia2.jpg"
-            alt="Ethiopian cultural heritage and traditional architecture"
-            loading="lazy"
-        >
-    </div>
+                    <span class="vp-transport-tag">
+                        <?= $escape($item['tag']) ?>
+                    </span>
 
-    <div class="visit-culture-content">
-        <span class="visit-eyebrow">BEYOND THE ORDINARY</span>
+                </article>
 
-        <h2>
-            Discover the heart<br>
-            <span>of Ethiopian culture.</span>
-        </h2>
+            <?php endforeach; ?>
 
-        <p>
-            Ethiopia's cultural heritage is expressed through
-            its languages, music, cuisine, craftsmanship,
-            architecture and diverse traditions.
-        </p>
-
-        <p>
-            Approach every encounter with curiosity and respect.
-            Learn from local communities and support responsible
-            tourism experiences.
-        </p>
-
-        <a href="/experiences" class="visit-text-link">
-            Discover Ethiopian experiences
-            <span aria-hidden="true">↗</span>
-        </a>
-    </div>
-</section>
-
-<section class="visit-cta">
-    <div class="visit-cta-content">
-        <span class="visit-eyebrow">YOUR ETHIOPIAN STORY AWAITS</span>
-
-        <h2>
-            The extraordinary<br>
-            is closer than you think.
-        </h2>
-
-        <p>
-            Start exploring destinations, discover remarkable
-            experiences and create a journey worth remembering.
-        </p>
-
-        <div class="visit-cta-actions">
-            <a href="/discover" class="visit-primary-button">
-                Discover Ethiopia
-                <span aria-hidden="true">↗</span>
-            </a>
-
-            <a href="/journeys" class="visit-secondary-button">
-                Explore Journeys
-            </a>
         </div>
-    </div>
-</section>
+
+    </section>
+
+
+    <!-- CULTURE -->
+    <section class="vp-culture" id="visit-culture">
+
+        <div class="vp-culture-image">
+
+            <img
+                src="/assets/images/hero-ethiopia2.jpg"
+                alt="Ethiopian cultural heritage"
+                loading="lazy"
+            >
+
+        </div>
+
+        <div class="vp-culture-copy">
+
+            <span class="vp-eyebrow">THE SOUL OF ETHIOPIA</span>
+
+            <h2>
+                Discover the<br>
+                <em>heart of a culture.</em>
+            </h2>
+
+            <p>
+                Ethiopia's heritage lives through its languages,
+                music, cuisine, craftsmanship, architecture and
+                diverse traditions.
+            </p>
+
+            <p>
+                Approach every encounter with curiosity and respect.
+                Learn from local communities, appreciate their
+                traditions and support responsible tourism.
+            </p>
+
+            <a href="/experiences" class="vp-culture-link">
+                DISCOVER ETHIOPIAN EXPERIENCES
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- SAFETY AND PRACTICAL ADVICE -->
+    <section class="vp-safety" id="visit-safety">
+
+        <div class="vp-safety-heading">
+
+            <span class="vp-eyebrow">THOUGHTFUL TRAVEL</span>
+
+            <h2>
+                Travel prepared.<br>
+                <em>Experience more.</em>
+            </h2>
+
+            <p>
+                A little preparation makes a meaningful difference.
+                Keep these practical considerations in mind
+                before and throughout your journey.
+            </p>
+
+        </div>
+
+        <div class="vp-tips">
+
+            <?php foreach ($tips as $index => $tip): ?>
+
+                <article class="vp-tip">
+
+                    <span class="vp-tip-number">
+                        <?= $escape(str_pad(
+                            (string) ($index + 1),
+                            2,
+                            '0',
+                            STR_PAD_LEFT
+                        )) ?>
+                    </span>
+
+                    <div>
+
+                        <h3><?= $escape($tip['title']) ?></h3>
+
+                        <p><?= $escape($tip['description']) ?></p>
+
+                    </div>
+
+
+                </article>
+
+            <?php endforeach; ?>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL CALL TO ACTION -->
+    <section class="vp-final">
+
+        <div class="vp-final-content">
+
+            <span class="vp-eyebrow">
+                YOUR ETHIOPIAN STORY STARTS HERE
+            </span>
+
+            <h2>
+                The extraordinary<br>
+                <em>awaits you.</em>
+            </h2>
+
+            <p>
+                Discover remarkable destinations, explore
+                unforgettable experiences and start creating
+                a journey worth remembering.
+            </p>
+
+            <a href="/discover" class="vp-button">
+                DISCOVER ETHIOPIA
+            </a>
+
+        </div>
+
+    </section>
+
+</main>

@@ -13,6 +13,8 @@ $escape = static function (string $value): string {
 };
 
 $csrfToken = Csrf::token();
+$isEmbedded = isset($_GET['embedded'])
+    && $_GET['embedded'] === '1';
 
 $totalDestinations = (int) ($counts['total'] ?? 0);
 $publishedDestinations = (int) ($counts['published'] ?? 0);
@@ -186,9 +188,54 @@ $buildPageUrl = static function (
                 min-width: 145px;
             }
         }
+
+        /* =========================================================
+   DESTINATIONS — DASHBOARD EMBEDDED MODE
+   Use the dashboard's existing sidebar and top navigation.
+   ========================================================= */
+
+body.admin-embedded {
+    min-width: 320px;
+    background: #f4f6f2;
+}
+
+body.admin-embedded .admin-dashboard {
+    display: block;
+    min-height: 0;
+}
+
+body.admin-embedded .admin-sidebar,
+body.admin-embedded .admin-topbar,
+body.admin-embedded .admin-footer {
+    display: none !important;
+}
+
+body.admin-embedded .admin-main {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+}
+
+body.admin-embedded .destination-management-content {
+    width: min(100%, 1420px);
+    margin: 0 auto;
+    padding: 28px clamp(18px, 3vw, 40px) 40px;
+}
+
+body.admin-embedded .destination-back-link {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    body.admin-embedded .destination-management-content {
+        padding: 18px 14px 28px;
+    }
+}
     </style>
 </head>
-<body>
+<body class="<?= $isEmbedded ? 'admin-embedded' : '' ?>">
 
 <div class="admin-dashboard">
 

@@ -181,7 +181,42 @@ $escape = static function (string $value): string {
         </div>
 
 
-        <!-- PARTNERS AND SUPPORT -->
+        <!-- CONTACT -->
+        <div class="footer-navigation footer-contact">
+
+            <h3>CONTACT</h3>
+
+            <a href="mailto:wabijabesa127@gmail.com">
+                <img
+                    src="/assets/images/icons/mail.svg"
+                    alt=""
+                    class="footer-link-icon"
+                >
+                <span>wabijabesa127@gmail.com</span>
+            </a>
+
+            <a href="tel:+251942501020">
+                <img
+                    src="/assets/images/icons/phone-log.svg"
+                    alt=""
+                    class="footer-link-icon"
+                >
+                <span>+251 942 501 020</span>
+            </a>
+
+            <a href="/contact">
+                <img
+                    src="/assets/images/icons/map-pin.svg"
+                    alt=""
+                    class="footer-link-icon"
+                >
+                <span>Addis Ababa, Ethiopia</span>
+            </a>
+
+        </div>
+
+
+        <!-- PARTNERS -->
         <div class="footer-navigation">
 
             <h3>PARTNERS</h3>
@@ -193,6 +228,78 @@ $escape = static function (string $value): string {
         </div>
 
     </div>
+
+
+
+    <!-- SOCIAL MEDIA -->
+    <div class="footer-social-section">
+
+        <span class="footer-social-label">
+            FOLLOW ETHIOPIA ÉLITE
+        </span>
+
+        <div class="footer-social-links">
+
+            <a
+                href="https://www.instagram.com/wabijfite"
+                class="footer-social-item"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                title="Instagram"
+            >
+                <img
+                    src="/assets/images/icons/instagram.svg"
+                    alt=""
+                >
+            </a>
+
+            <a
+                href="https://www.linkedin.com/in/wabi-jabesa-905b3a35b/"
+                class="footer-social-item"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+            >
+                <img
+                    src="/assets/images/icons/globe%20(1).svg"
+                    alt=""
+                >
+            </a>
+
+            <a
+                href="https://www.tiktok.com/@wabi_13"
+                class="footer-social-item"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok"
+                title="TikTok"
+            >
+                <img
+                    src="/assets/images/icons/tiktok.svg"
+                    alt=""
+                >
+            </a>
+
+            <a
+                href="https://t.me/jesus_loves_you_sm"
+                class="footer-social-item"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Telegram"
+                title="Telegram"
+            >
+                <img
+                    src="/assets/images/icons/telegram.svg"
+                    alt=""
+                >
+            </a>
+
+        </div>
+
+    </div>
+
 
 
     <!-- FOOTER BOTTOM -->

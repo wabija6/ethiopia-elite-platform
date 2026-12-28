@@ -4,43 +4,55 @@ declare(strict_types=1);
 
 /**
  * ETHIOPIA ÉLITE
- * Editorial Luxury Travel Homepage
+ * Homepage — Cinematic Editorial Experience
  */
 
 $escape = static function ($value): string {
-    return htmlspecialchars(
-        (string) $value,
-        ENT_QUOTES,
-        'UTF-8'
-    );
+    return htmlspecialchars((string) ($value ?? ''), ENT_QUOTES, 'UTF-8');
 };
 
 /*
 |--------------------------------------------------------------------------
 | Destination data
 |--------------------------------------------------------------------------
-| DestinationRepository returns destinations indexed by their slugs.
-| Preserve those keys so destination links use /discover/{slug}.
 */
 
-$destinationItems = [];
+$destinationItems = isset($destinations) && is_array($destinations)
+    ? $destinations
+    : [];
 
-if (isset($destinations) && is_array($destinations)) {
-    $destinationItems = $destinations;
-}
+$getDestinationName = static function (array $destination): string {
+    return (string) (
+        $destination['name']
+        ?? $destination['title']
+        ?? 'Discover Ethiopia'
+    );
+};
 
-$featuredDestinations = array_slice(
-    $destinationItems,
-    0,
-    6,
-    true
-);
+$getDestinationLocation = static function (array $destination): string {
+    return (string) (
+        $destination['region']
+        ?? $destination['location']
+        ?? $destination['category']
+        ?? 'Ethiopia'
+    );
+};
 
-/*
-|--------------------------------------------------------------------------
-| Destination image helper
-|--------------------------------------------------------------------------
-*/
+$getDestinationSlug = static function ($key, array $destination): string {
+    return (string) (
+        $destination['slug']
+        ?? (is_string($key) ? $key : '')
+    );
+};
+
+$getDestinationDescription = static function (array $destination): string {
+    return (string) (
+        $destination['description']
+        ?? $destination['short_description']
+        ?? $destination['summary']
+        ?? 'Discover the remarkable landscapes, culture and heritage of Ethiopia.'
+    );
+};
 
 $getDestinationImage = static function (array $destination): string {
     $image = trim((string) ($destination['image'] ?? ''));
@@ -49,22 +61,63 @@ $getDestinationImage = static function (array $destination): string {
         return '/assets/images/hero-ethiopia.jpg';
     }
 
-    $filename = basename(str_replace('\\', '/', $image));
-
-    if (
-        $filename === ''
-        || $filename === '.'
-        || $filename === '..'
-    ) {
-        return '/assets/images/hero-ethiopia.jpg';
+    // Preserve an existing absolute URL if the project uses one.
+    if (preg_match('~^https?://~i', $image)) {
+        return $image;
     }
 
-    return '/assets/images/' . rawurlencode($filename);
+    // Keep local destination images inside the public images directory.
+    $image = basename(str_replace('\\', '/', $image));
+
+    return '/assets/images/' . rawurlencode($image);
 };
 
 /*
 |--------------------------------------------------------------------------
-| Page assets
+| Prepare featured destinations and slideshow
+|--------------------------------------------------------------------------
+*/
+
+$destinationEntries = [];
+
+foreach ($destinationItems as $key => $destination) {
+    if (!is_array($destination)) {
+        continue;
+    }
+
+    $slug = $getDestinationSlug($key, $destination);
+
+    if ($slug === '') {
+        continue;
+    }
+
+    $destinationEntries[] = [
+        'slug' => $slug,
+        'name' => $getDestinationName($destination),
+        'location' => $getDestinationLocation($destination),
+        'description' => $getDestinationDescription($destination),
+        'image' => $getDestinationImage($destination),
+        'category' => (string) ($destination['category'] ?? 'Destination'),
+    ];
+}
+
+$slideshowDestinations = array_slice($destinationEntries, 0, 15);
+$featuredDestinations = array_slice($destinationEntries, 0, 6);
+
+if ($slideshowDestinations === []) {
+    $slideshowDestinations[] = [
+        'slug' => '',
+        'name' => 'Discover Ethiopia',
+        'location' => 'The Land of Origins',
+        'description' => 'A land of extraordinary landscapes, ancient civilizations and unforgettable experiences.',
+        'image' => '/assets/images/hero-ethiopia.jpg',
+        'category' => 'Explore Ethiopia',
+    ];
+}
+
+/*
+|--------------------------------------------------------------------------
+| Homepage asset configuration
 |--------------------------------------------------------------------------
 */
 
@@ -73,498 +126,415 @@ $pageScript = '/assets/js/home.js';
 
 ?>
 
-<!-- =====================================================
-     HERO — CINEMATIC EDITORIAL INTRODUCTION
-====================================================== -->
+<div class="elite-home">
 
-<section class="elite-home-hero">
+    <!-- =====================================================
+         HERO — CINEMATIC DESTINATION EXPERIENCE
+    ====================================================== -->
 
-    <video
-        class="elite-home-hero-video"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="auto"
-        poster="/assets/images/hero-ethiopia.jpg"
-        aria-hidden="true"
-        tabindex="-1"
-    >
-        <source
-            src="/assets/videos/addis_ababa1.mp4"
-            type="video/mp4"
-        >
-    </video>
+    <section class="elite-home-hero" id="elite-home-hero" aria-label="Discover Ethiopia">
 
-    <div class="elite-home-hero-shade"></div>
+        <div class="elite-home-slideshow" id="elite-home-slideshow">
 
-    <div class="elite-home-hero-inner">
-
-        <div class="elite-home-hero-copy">
-
-            <span class="elite-home-kicker">
-                THE LAND OF ORIGINS
-            </span>
-
-            <h1>
-                Some places<br>
-                <em>stay with you.</em>
-            </h1>
-
-            <p>
-                Discover a country of extraordinary landscapes,
-                ancient civilizations and living traditions.
-                Experience Ethiopia beyond the expected.
-            </p>
-
-            <div class="elite-home-hero-actions">
-
-                <a href="/discover" class="elite-home-button">
-                    Discover Ethiopia
-                    <span aria-hidden="true">↗</span>
-                </a>
-
-                <a href="/experiences" class="elite-home-text-button">
-                    Explore experiences
-                    <span aria-hidden="true">→</span>
-                </a>
-
-            </div>
-
-        </div>
-
-        <div class="elite-home-hero-side">
-
-            <span class="elite-home-hero-side-line"></span>
-
-            <span>AN EXTRAORDINARY COUNTRY</span>
-
-            <span>WAITING TO BE DISCOVERED</span>
-
-        </div>
-
-    </div>
-
-    <div class="elite-home-hero-footer">
-
-        <span>ETHIOPIA ÉLITE</span>
-
-        <span class="elite-home-hero-scroll">
-            SCROLL TO EXPLORE
-            <span aria-hidden="true">↓</span>
-        </span>
-
-        <span>09°00′ N &nbsp; 38°45′ E</span>
-
-    </div>
-
-    <!-- Existing welcome message functionality retained -->
-
-    <aside
-        id="home-welcome-toast"
-        class="home-welcome-toast"
-        role="status"
-        aria-live="polite"
-        aria-label="Ethiopia Élite welcome message"
-        hidden
-    >
-
-        <div class="home-welcome-toast-header">
-
-            <span class="home-welcome-toast-badge">
-
-                <span
-                    class="home-welcome-toast-dot"
-                    aria-hidden="true"
-                ></span>
-
-                <span
-                    id="home-welcome-toast-tag"
-                    class="home-welcome-toast-tag"
+            <?php foreach ($slideshowDestinations as $index => $destination): ?>
+                <div
+                    class="elite-home-slide <?= $index === 0 ? 'is-active' : '' ?>"
+                    data-home-slide
+                    data-slide-index="<?= (int) $index ?>"
+                    aria-hidden="<?= $index === 0 ? 'false' : 'true' ?>"
                 >
-                    SELAM · ADDIS ABABA
+                    <img
+                        src="<?= $escape($destination['image']) ?>"
+                        alt=""
+                        <?= $index === 0 ? 'fetchpriority="high"' : 'loading="lazy"' ?>
+                        decoding="async"
+                    >
+                </div>
+            <?php endforeach; ?>
+
+        </div>
+
+        <div class="elite-home-hero-shade"></div>
+
+        <div class="elite-home-hero-inner">
+
+            <div class="elite-home-hero-copy">
+
+                <span class="elite-home-eyebrow">
+                    <?= $escape($slideshowDestinations[0]['location']) ?>
+                    <span class="elite-home-hero-eyebrow-dot">·</span>
+                    The Land of Origins
                 </span>
 
-            </span>
-
-            <button
-                type="button"
-                id="home-welcome-toast-close"
-                class="home-welcome-toast-close"
-                aria-label="Dismiss welcome message"
-            >
-                &times;
-            </button>
-
-        </div>
-
-        <p
-            id="home-welcome-toast-text"
-            class="home-welcome-toast-text"
-        ></p>
-
-        <div class="home-welcome-toast-footer">
-
-            <span
-                id="home-welcome-toast-counter"
-                class="home-welcome-toast-counter"
-            >
-                01 / 06
-            </span>
-
-            <div
-                id="home-welcome-toast-dots"
-                class="home-welcome-toast-dots"
-                aria-hidden="true"
-            ></div>
-
-        </div>
-
-    </aside>
-
-</section>
-
-
-<!-- =====================================================
-     INTRODUCTION — EDITORIAL STATEMENT
-====================================================== -->
-
-<section class="elite-home-intro">
-
-    <div class="elite-home-container">
-
-        <div class="elite-home-intro-top">
-
-            <span class="elite-home-overline">
-                A DIFFERENT KIND OF DISCOVERY
-            </span>
-
-            <span class="elite-home-index">
-                01 / ETHIOPIA
-            </span>
-
-        </div>
-
-        <div class="elite-home-intro-content">
-
-            <h2>
-                A world of its own.<br>
-                <em>A story unlike any other.</em>
-            </h2>
-
-            <div class="elite-home-intro-description">
+                <h1>
+                    Discover<br>
+                    <em>the extraordinary.</em>
+                </h1>
 
                 <p>
-                    Ethiopia is a place where history lives in
-                    the present, where extraordinary landscapes
-                    stretch beyond the horizon and where every
-                    journey reveals something unexpected.
+                    Beyond the familiar lies a world of ancient wonders,
+                    breathtaking landscapes and living traditions.
+                    Your Ethiopian story begins here.
                 </p>
 
-                <a href="/about" class="elite-home-editorial-link">
-                    The story of ETHIOPIA ÉLITE
-                    <span aria-hidden="true">↗</span>
-                </a>
+                <div class="elite-home-hero-actions">
+
+                    <a href="/discover" class="elite-home-button elite-home-button-primary">
+                        Explore destinations
+                        <span aria-hidden="true">↗</span>
+                    </a>
+
+                    <a href="/experiences" class="elite-home-button elite-home-button-outline">
+                        Discover experiences
+                    </a>
+
+                </div>
 
             </div>
 
+            <aside class="elite-home-hero-side">
+                <p>
+                    A thousand stories.
+                    One extraordinary destination.
+                </p>
+
+                <span>Experience Ethiopia</span>
+            </aside>
+
         </div>
 
-        <div class="elite-home-intro-bottom">
+        <div class="elite-home-hero-footer">
 
-            <span>ANCIENT HERITAGE</span>
-            <span>EXTRAORDINARY LANDSCAPES</span>
-            <span>TIMELESS CULTURE</span>
+            <p>
+                ETHIOPIA ÉLITE
+                <span aria-hidden="true">·</span>
+                Explore beyond
+            </p>
+
+            <div class="elite-home-slide-counter">
+
+                <span id="elite-home-slide-current">01</span>
+
+                <span class="elite-home-slide-counter-line"></span>
+
+                <span id="elite-home-slide-total">
+                    <?= str_pad((string) count($slideshowDestinations), 2, '0', STR_PAD_LEFT) ?>
+                </span>
+
+            </div>
+
+            <span id="elite-home-slide-location">
+                <?= $escape($slideshowDestinations[0]['name']) ?>
+            </span>
 
         </div>
 
-    </div>
+        <!-- Destination selectors are generated from published destinations. -->
+        <div class="elite-home-slide-selectors" id="elite-home-slide-selectors" aria-label="Choose a destination">
 
-</section>
+            <?php foreach ($slideshowDestinations as $index => $destination): ?>
+                <button
+                    type="button"
+                    class="elite-home-slide-selector <?= $index === 0 ? 'is-active' : '' ?>"
+                    data-home-slide-select="<?= (int) $index ?>"
+                    aria-label="Show <?= $escape($destination['name']) ?>"
+                    aria-pressed="<?= $index === 0 ? 'true' : 'false' ?>"
+                ></button>
+            <?php endforeach; ?>
+
+        </div>
+
+    </section>
 
 
-<!-- =====================================================
-     DESTINATIONS — LARGE EDITORIAL PHOTOGRAPHY
-====================================================== -->
+    <!-- =====================================================
+         EDITORIAL INTRODUCTION
+    ====================================================== -->
 
-<section class="elite-home-destinations">
+    <section class="elite-home-intro">
 
-    <div class="elite-home-container">
+        <div class="elite-home-container elite-home-intro-inner">
 
-        <div class="elite-home-section-heading">
+            <div class="elite-home-intro-heading">
 
-            <div>
-
-                <span class="elite-home-overline">
-                    PLACES TO EXPERIENCE
+                <span class="elite-home-eyebrow">
+                    More than a destination
                 </span>
 
                 <h2>
-                    The extraordinary<br>
-                    <em>starts here.</em>
+                    A world waiting<br>
+                    to be <em>discovered.</em>
                 </h2>
 
             </div>
 
-            <p>
-                From dramatic mountain ranges to remarkable
-                historical wonders, discover the places that
-                make Ethiopia unforgettable.
-            </p>
+            <div class="elite-home-intro-content">
 
-        </div>
+                <p>
+                    Ethiopia is a country of remarkable contrasts.
+                    From dramatic highlands and ancient rock-hewn
+                    architecture to vibrant cities and extraordinary
+                    cultural traditions, every journey reveals
+                    something unexpected.
+                </p>
 
-        <?php if ($featuredDestinations !== []): ?>
+                <p>
+                    ETHIOPIA ÉLITE brings together the places,
+                    experiences and exceptional stays that make
+                    discovering Ethiopia truly unforgettable.
+                </p>
 
-            <div class="elite-home-destination-grid">
-
-                <?php
-                $destinationIndex = 0;
-                ?>
-
-                <?php foreach ($featuredDestinations as $slug => $destination): ?>
-
-                    <?php if (!is_array($destination)) { continue; } ?>
-
-                    <?php
-                    $destinationIndex++;
-
-                    $slug = (string) $slug;
-
-                    $destinationName = (string) (
-                        $destination['name']
-                        ?? 'Discover Ethiopia'
-                    );
-
-                    $destinationCategory = (string) (
-                        $destination['category']
-                        ?? 'DESTINATION'
-                    );
-
-                    $destinationDescription = trim((string) (
-                        $destination['description']
-                        ?? ''
-                    ));
-
-                    $destinationImage = $getDestinationImage(
-                        $destination
-                    );
-
-                    $destinationUrl = $slug !== ''
-                        ? '/discover/' . rawurlencode($slug)
-                        : '/discover';
-
-                    $cardClass = $destinationIndex === 1
-                        ? 'elite-home-destination-card elite-home-destination-featured'
-                        : 'elite-home-destination-card';
-                    ?>
-
-                    <article class="<?= $escape($cardClass) ?>">
-
-                        <a
-                            href="<?= $escape($destinationUrl) ?>"
-                            class="elite-home-destination-link"
-                            aria-label="Discover <?= $escape($destinationName) ?>"
-                        >
-
-                            <img
-                                src="<?= $escape($destinationImage) ?>"
-                                alt="<?= $escape($destinationName) ?>"
-                                loading="lazy"
-                            >
-
-                            <span class="elite-home-destination-overlay"></span>
-
-                            <span class="elite-home-destination-number">
-                                <?= $escape(str_pad(
-                                    (string) $destinationIndex,
-                                    2,
-                                    '0',
-                                    STR_PAD_LEFT
-                                )) ?>
-                            </span>
-
-                            <span class="elite-home-destination-content">
-
-                                <span class="elite-home-destination-category">
-                                    <?= $escape($destinationCategory) ?>
-                                </span>
-
-                                <span class="elite-home-destination-name">
-                                    <?= $escape($destinationName) ?>
-                                </span>
-
-                                <?php if ($destinationDescription !== ''): ?>
-
-                                    <span class="elite-home-destination-description">
-                                        <?= $escape($destinationDescription) ?>
-                                    </span>
-
-                                <?php endif; ?>
-
-                                <span class="elite-home-destination-explore">
-                                    EXPLORE DESTINATION
-                                    <span aria-hidden="true">↗</span>
-                                </span>
-
-                            </span>
-
-                        </a>
-
-                    </article>
-
-                <?php endforeach; ?>
+                <a href="/about" class="elite-home-editorial-link">
+                    The story of Ethiopia Élite
+                    <span aria-hidden="true">↗</span>
+                </a>
 
             </div>
 
-        <?php else: ?>
+        </div>
 
-            <p class="elite-home-empty">
-                Our destinations are being prepared.
-                Visit Discover to explore Ethiopia.
-            </p>
+    </section>
 
-        <?php endif; ?>
 
-        <div class="elite-home-destinations-footer">
+    <!-- =====================================================
+         DESTINATION COLLECTION
+    ====================================================== -->
 
-            <span>
-                DISCOVER THE MANY FACES OF ETHIOPIA
+    <section class="elite-home-destinations">
+
+        <div class="elite-home-container">
+
+            <div class="elite-home-section-heading">
+
+                <div>
+                    <span class="elite-home-eyebrow">
+                        Places worth discovering
+                    </span>
+
+                    <h2>
+                        Explore the<br>
+                        <em>extraordinary.</em>
+                    </h2>
+                </div>
+
+                <p>
+                    From timeless heritage to extraordinary natural
+                    wonders, discover destinations that tell the
+                    many stories of Ethiopia.
+                </p>
+
+            </div>
+
+
+            <?php if ($featuredDestinations !== []): ?>
+
+                <div class="elite-home-destination-grid">
+
+                    <?php foreach ($featuredDestinations as $index => $destination): ?>
+
+                        <a
+                            class="elite-home-destination-card"
+                            href="/discover/<?= rawurlencode($destination['slug']) ?>"
+                        >
+
+                            <div class="elite-home-destination-image">
+
+                                <img
+                                    src="<?= $escape($destination['image']) ?>"
+                                    alt="<?= $escape($destination['name']) ?>"
+                                    loading="lazy"
+                                    decoding="async"
+                                >
+
+                            </div>
+
+                            <div class="elite-home-destination-content">
+
+                                <span class="elite-home-destination-category">
+                                    <?= $escape($destination['category']) ?>
+                                    <span aria-hidden="true">·</span>
+                                    <?= $escape($destination['location']) ?>
+                                </span>
+
+                                <h3>
+                                    <?= $escape($destination['name']) ?>
+                                </h3>
+
+                                <p>
+                                    <?= $escape($destination['description']) ?>
+                                </p>
+
+                                <span class="elite-home-destination-link">
+                                    Discover this place
+                                    <span aria-hidden="true">↗</span>
+                                </span>
+
+                            </div>
+
+                        </a>
+
+                    <?php endforeach; ?>
+
+                </div>
+
+            <?php else: ?>
+
+                <div class="elite-home-empty-destinations">
+                    <p>Our destination collection is being prepared.</p>
+                </div>
+
+            <?php endif; ?>
+
+
+            <div class="elite-home-destinations-footer">
+
+                <a href="/discover" class="elite-home-button elite-home-button-primary">
+                    Explore all destinations
+                    <span aria-hidden="true">↗</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         EXPERIENCES — EDITORIAL FEATURE
+    ====================================================== -->
+
+    <section class="elite-home-experiences">
+
+        <div class="elite-home-container elite-home-experience-inner">
+
+            <div class="elite-home-experience-image">
+
+                <img
+                    src="/assets/images/hero-ethiopia1.jpg"
+                    alt="Discover the culture and landscapes of Ethiopia"
+                    loading="lazy"
+                    decoding="async"
+                >
+
+                <span class="elite-home-image-caption">
+                    Experiences beyond expectations
+                </span>
+
+            </div>
+
+
+            <div class="elite-home-experience-content">
+
+                <span class="elite-home-eyebrow">
+                    Travel differently
+                </span>
+
+                <h2>
+                    Not just places.<br>
+                    <em>Unforgettable moments.</em>
+                </h2>
+
+                <p>
+                    Walk through centuries of history, meet communities
+                    whose traditions remain alive, explore extraordinary
+                    landscapes and discover experiences that stay with
+                    you long after the journey ends.
+                </p>
+
+                <p>
+                    Find experiences that connect you more deeply
+                    with the heart of Ethiopia.
+                </p>
+
+                <a href="/experiences" class="elite-home-button elite-home-button-primary">
+                    Explore experiences
+                    <span aria-hidden="true">↗</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         HERITAGE — CULTURE AND IDENTITY
+    ====================================================== -->
+
+    <section class="elite-home-heritage">
+
+        <div class="elite-home-heritage-image">
+
+            <img
+                src="/assets/images/hero-ethiopia2.jpg"
+                alt="Ethiopian cultural heritage"
+                loading="lazy"
+                decoding="async"
+            >
+
+        </div>
+
+        <div class="elite-home-heritage-content">
+
+            <span class="elite-home-eyebrow">
+                A heritage unlike any other
             </span>
 
-            <a href="/discover" class="elite-home-editorial-link">
-                Explore all destinations
+            <h2>
+                Ancient roots.<br>
+                <em>Living traditions.</em>
+            </h2>
+
+            <p>
+                Discover a remarkable heritage shaped by civilizations,
+                faith, craftsmanship, music, food and generations of
+                living traditions.
+            </p>
+
+            <a href="/discover" class="elite-home-button elite-home-button-outline">
+                Discover our heritage
                 <span aria-hidden="true">↗</span>
             </a>
 
         </div>
 
-    </div>
-
-</section>
+    </section>
 
 
-<!-- =====================================================
-     EXPERIENCES — VISUAL STORY
-====================================================== -->
+    <!-- =====================================================
+         FINAL CALL TO ACTION
+    ====================================================== -->
 
-<section class="elite-home-experience">
+    <section class="elite-home-final">
 
-    <div class="elite-home-experience-image">
+        <div class="elite-home-final-inner">
 
-        <img
-            src="/assets/images/hero-ethiopia1.jpg"
-            alt="The extraordinary scenery of Ethiopia"
-            loading="lazy"
-        >
+            <span class="elite-home-eyebrow">
+                Your story starts here
+            </span>
 
-    </div>
+            <h2>
+                Ethiopia is calling.<br>
+                <em>Come discover.</em>
+            </h2>
 
-    <div class="elite-home-experience-copy">
+            <p>
+                Find your next destination, discover extraordinary
+                experiences and begin planning a journey through
+                one of the world's most fascinating countries.
+            </p>
 
-        <span class="elite-home-overline">
-            MORE THAN A DESTINATION
-        </span>
+            <a href="/plan-your-visit" class="elite-home-button elite-home-button-primary">
+                Plan your visit
+                <span aria-hidden="true">↗</span>
+            </a>
 
-        <h2>
-            Travel with<br>
-            <em>meaning.</em>
-        </h2>
+        </div>
 
-        <p>
-            Meet the cultures, discover the traditions,
-            walk through remarkable landscapes and experience
-            the extraordinary spirit of Ethiopia.
-        </p>
+    </section>
 
-        <a href="/experiences" class="elite-home-button elite-home-button-dark">
-            Discover experiences
-            <span aria-hidden="true">↗</span>
-        </a>
-
-        <span class="elite-home-experience-number">
-            02 — EXPERIENCES
-        </span>
-
-    </div>
-
-</section>
-
-
-<!-- =====================================================
-     HERITAGE — FULL IMAGE EDITORIAL
-====================================================== -->
-
-<section class="elite-home-heritage">
-
-    <div class="elite-home-heritage-image"></div>
-
-    <div class="elite-home-heritage-content">
-
-        <span class="elite-home-overline">
-            A HERITAGE THAT LIVES ON
-        </span>
-
-        <h2>
-            Thousands of years.<br>
-            <em>Countless stories.</em>
-        </h2>
-
-        <p>
-            Explore the remarkable history, living traditions
-            and cultural richness of a country that has shaped
-            its own extraordinary place in the world.
-        </p>
-
-        <a href="/about" class="elite-home-heritage-link">
-            Discover our story
-            <span aria-hidden="true">↗</span>
-        </a>
-
-    </div>
-
-    <span class="elite-home-heritage-caption">
-        ETHIOPIA — LAND OF ORIGINS
-    </span>
-
-</section>
-
-
-<!-- =====================================================
-     FINAL INVITATION
-====================================================== -->
-
-<section class="elite-home-final">
-
-    <div class="elite-home-container">
-
-        <span class="elite-home-overline">
-            YOUR STORY BEGINS HERE
-        </span>
-
-        <h2>
-            Come closer<br>
-            <em>to the extraordinary.</em>
-        </h2>
-
-        <p>
-            Let Ethiopia surprise you. Discover the places,
-            experiences and stories waiting to become part
-            of your journey.
-        </p>
-
-        <a href="/plan-your-visit" class="elite-home-button">
-            Begin your discovery
-            <span aria-hidden="true">↗</span>
-        </a>
-
-        <span class="elite-home-final-signature">
-            ETHIOPIA ÉLITE
-        </span>
-
-    </div>
-
-</section>
-
+</div>
 
 <script src="/assets/js/home.js" defer></script>

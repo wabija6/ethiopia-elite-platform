@@ -19,7 +19,11 @@ $publishedDestinations = (int) ($counts['published'] ?? 0);
 $draftDestinations = (int) ($counts['drafts'] ?? 0);
 
 $escape = static function (string $value): string {
-    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    return htmlspecialchars(
+        $value,
+        ENT_QUOTES | ENT_SUBSTITUTE,
+        'UTF-8'
+    );
 };
 
 $csrfToken = Csrf::token();
@@ -35,64 +39,19 @@ $csrfToken = Csrf::token();
     <meta name="robots" content="noindex, nofollow">
 
     <link rel="stylesheet" href="/assets/css/admin-dashboard.css">
-
-    <style>
-        .dashboard-stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 20px;
-            margin-bottom: 32px;
-        }
-
-        .dashboard-stat-card {
-            background: #fff;
-            border: 1px solid #e8e8e8;
-            border-radius: 12px;
-            padding: 24px;
-            min-width: 0;
-        }
-
-        .dashboard-stat-label {
-            display: block;
-            color: #777;
-            font-size: 13px;
-            margin-bottom: 12px;
-        }
-
-        .dashboard-stat-value {
-            display: block;
-            color: #202020;
-            font-size: 32px;
-            font-weight: 700;
-            line-height: 1.2;
-        }
-
-        .dashboard-stat-description {
-            display: block;
-            color: #888;
-            font-size: 12px;
-            margin-top: 9px;
-        }
-
-        @media (max-width: 700px) {
-            .dashboard-stats-grid {
-                grid-template-columns: 1fr;
-                gap: 12px;
-            }
-
-            .dashboard-stat-card {
-                padding: 20px;
-            }
-        }
-    </style>
 </head>
+
 <body>
 
 <div class="admin-dashboard">
 
+    <!-- =====================================================
+         PERMANENT SIDEBAR
+    ====================================================== -->
+
     <aside class="admin-sidebar">
 
-        <a href="/admin" class="admin-brand">
+        <a href="/admin" class="admin-brand" id="adminBrandLink">
             ETHIOPIA <span>ÉLITE</span>
             <small>ADMINISTRATION</small>
         </a>
@@ -103,19 +62,116 @@ $csrfToken = Csrf::token();
 
         <nav class="admin-navigation" aria-label="Administrator navigation">
 
-            <a href="/admin" class="nav-item active" aria-current="page">
-                <span class="nav-icon">▦</span>
-                Dashboard
+            <a
+                href="/admin"
+                class="nav-item active"
+                aria-current="page"
+                data-admin-dashboard
+            >
+                <span class="nav-icon">
+                    <img src="/assets/images/icons/layout-dashboard.svg" alt="">
+                </span>
+                <span class="nav-label">Dashboard</span>
             </a>
 
-            <a href="/admin/destinations" class="nav-item">
-                <span class="nav-icon">◇</span>
-                Destinations
+            <a
+                href="/admin/destinations?embedded=1"
+                class="nav-item"
+                data-admin-workspace="destinations"
+            >
+                <span class="nav-icon">
+                    <img src="/assets/images/icons/map.svg" alt="">
+                </span>
+                <span class="nav-label">Destinations</span>
             </a>
 
-            <a href="/discover" class="nav-item" target="_blank" rel="noopener noreferrer">
-                <span class="nav-icon">↗</span>
-                View Website
+            <a
+                href="/admin/users?embedded=1"
+                class="nav-item"
+                data-admin-workspace="users"
+            >
+                <span class="nav-icon">
+                    <img src="/assets/images/icons/circle-user.svg" alt="">
+                </span>
+                <span class="nav-label">Users</span>
+            </a>
+
+            <a
+                href="/admin/destination-reviews"
+                class="nav-item"
+                data-admin-workspace="reviews"
+            >
+                <span class="nav-icon">
+                    <img src="/assets/images/icons/star.svg" alt="">
+                </span>
+                <span class="nav-label">Reviews</span>
+            </a>
+
+            <a
+                href="/admin/experiences"
+                class="nav-item"
+                data-admin-workspace="experiences"
+            >
+                <span class="nav-icon">
+                    <img src="/assets/images/icons/map.svg" alt="">
+                </span>
+                <span class="nav-label">Experiences</span>
+            </a>
+
+            <a
+                href="/admin/tours"
+                class="nav-item"
+                data-admin-workspace="tours"
+            >
+                <span class="nav-icon">
+                    <img src="/assets/images/icons/globe.svg" alt="">
+                </span>
+                <span class="nav-label">Tours &amp; Packages</span>
+            </a>
+
+            <a
+                href="/admin/bookings"
+                class="nav-item"
+                data-admin-workspace="bookings"
+            >
+                <span class="nav-icon">
+                    <img src="/assets/images/icons/calendar-days.svg" alt="">
+                </span>
+                <span class="nav-label">Bookings &amp; Payments</span>
+            </a>
+
+            <a
+                href="/admin/departures"
+                class="nav-item"
+                data-admin-workspace="departures"
+            >
+                <span class="nav-icon">
+                    <img src="/assets/images/icons/calendar-check.svg" alt="">
+                </span>
+                <span class="nav-label">Departures</span>
+            </a>
+
+            <a
+                href="/admin/services"
+                class="nav-item"
+                data-admin-workspace="services"
+            >
+                <span class="nav-icon">
+                    <img src="/assets/images/icons/globe.svg" alt="">
+                </span>
+                <span class="nav-label">Service Management</span>
+            </a>
+
+            <a
+                href="/discover"
+                class="nav-item"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <span class="nav-icon">
+                    <img src="/assets/images/icons/globe.svg" alt="">
+                </span>
+                <span class="nav-label">View Website</span>
             </a>
 
         </nav>
@@ -154,6 +210,9 @@ $csrfToken = Csrf::token();
 
     </aside>
 
+    <!-- =====================================================
+         MAIN ADMIN AREA
+    ====================================================== -->
 
     <main class="admin-main">
 
@@ -161,7 +220,7 @@ $csrfToken = Csrf::token();
 
             <div>
                 <span class="topbar-label">ADMINISTRATION</span>
-                <h1>Dashboard</h1>
+                <h1 id="adminWorkspaceTitle">Dashboard</h1>
             </div>
 
             <div class="topbar-profile">
@@ -171,8 +230,11 @@ $csrfToken = Csrf::token();
 
         </header>
 
+        <!-- =================================================
+             DASHBOARD OVERVIEW
+        ================================================== -->
 
-        <section class="dashboard-content">
+        <section class="dashboard-content" id="adminDashboardOverview">
 
             <div class="welcome-section">
 
@@ -197,18 +259,16 @@ $csrfToken = Csrf::token();
 
             </div>
 
+            <!-- DESTINATION OVERVIEW -->
 
             <section class="dashboard-section">
 
                 <div class="section-heading">
-
                     <div>
                         <h2>Platform overview</h2>
                         <p>Live destination management statistics.</p>
                     </div>
-
                 </div>
-
 
                 <div class="dashboard-stats-grid">
 
@@ -226,7 +286,6 @@ $csrfToken = Csrf::token();
                         </span>
                     </article>
 
-
                     <article class="dashboard-stat-card">
                         <span class="dashboard-stat-label">
                             Published destinations
@@ -240,7 +299,6 @@ $csrfToken = Csrf::token();
                             Destinations available on the platform
                         </span>
                     </article>
-
 
                     <article class="dashboard-stat-card">
                         <span class="dashboard-stat-label">
@@ -258,16 +316,20 @@ $csrfToken = Csrf::token();
 
                 </div>
 
+            </section>
+
+            <!-- MANAGEMENT MODULES -->
+
+            <section class="dashboard-section">
 
                 <div class="section-heading">
-
                     <div>
                         <h2>Management modules</h2>
-                        <p>Access the available administration sections.</p>
+                        <p>
+                            Access the available administration sections.
+                        </p>
                     </div>
-
                 </div>
-
 
                 <div class="dashboard-grid">
 
@@ -282,29 +344,34 @@ $csrfToken = Csrf::token();
                             and their content.
                         </p>
 
-                        <a href="/admin/destinations">
+                        <a
+                            href="/admin/destinations"
+                            data-admin-workspace="destinations"
+                        >
                             Manage Destinations →
                         </a>
 
                     </article>
 
-
                     <article class="dashboard-card">
 
                         <div class="card-icon">✧</div>
 
-                        <h3>Experiences & Journeys</h3>
+                        <h3>Experiences Management</h3>
 
                         <p>
-                            Organize activities, tours and travel packages.
+                            Create, edit, organize and remove
+                            destination experiences.
                         </p>
 
-                        <span class="card-status">
-                            Management module pending
-                        </span>
+                        <a
+                            href="/admin/experiences"
+                            data-admin-workspace="experiences"
+                        >
+                            Manage Experiences →
+                        </a>
 
                     </article>
-
 
                     <article class="dashboard-card">
 
@@ -323,12 +390,11 @@ $csrfToken = Csrf::token();
 
                     </article>
 
-
                     <article class="dashboard-card">
 
                         <div class="card-icon">▤</div>
 
-                        <h3>Bookings & Payments</h3>
+                        <h3>Bookings &amp; Payments</h3>
 
                         <p>
                             Monitor reservations, transactions
@@ -340,7 +406,6 @@ $csrfToken = Csrf::token();
                         </span>
 
                     </article>
-
 
                     <article class="dashboard-card">
 
@@ -359,21 +424,63 @@ $csrfToken = Csrf::token();
 
                     </article>
 
-
                     <article class="dashboard-card">
 
                         <div class="card-icon">♙</div>
 
-                        <h3>Users & Partners</h3>
+                        <h3>Customer Accounts</h3>
 
                         <p>
-                            Manage customer accounts, partners
-                            and administrators.
+                            View and manage customer accounts,
+                            account access and customer registrations.
                         </p>
 
-                        <span class="card-status">
-                            Management module pending
-                        </span>
+                        <a
+                            href="/admin/users"
+                            data-admin-workspace="users"
+                        >
+                            Manage Customers →
+                        </a>
+
+                    </article>
+
+                    <article class="dashboard-card">
+
+                        <div class="card-icon">☆</div>
+
+                        <h3>Customer Reviews</h3>
+
+                        <p>
+                            Review and moderate customer feedback
+                            about destinations.
+                        </p>
+
+                        <a
+                            href="/admin/destination-reviews"
+                            data-admin-workspace="reviews"
+                        >
+                            Manage Reviews →
+                        </a>
+
+                    </article>
+
+                    <article class="dashboard-card">
+
+                        <div class="card-icon">✧</div>
+
+                        <h3>Tours &amp; Packages</h3>
+
+                        <p>
+                            Manage tour listings, itineraries,
+                            prices and publication status.
+                        </p>
+
+                        <a
+                            href="/admin/tours"
+                            data-admin-workspace="tours"
+                        >
+                            Manage Tours →
+                        </a>
 
                     </article>
 
@@ -381,17 +488,21 @@ $csrfToken = Csrf::token();
 
             </section>
 
+            <!-- ADMINISTRATOR INFORMATION -->
 
             <section class="account-information">
 
                 <div>
-                    <span class="welcome-eyebrow">ACCOUNT INFORMATION</span>
+                    <span class="welcome-eyebrow">
+                        ACCOUNT INFORMATION
+                    </span>
 
                     <h2>Administrator profile</h2>
 
-                    <p>Signed in with the following account.</p>
+                    <p>
+                        Signed in with the following account.
+                    </p>
                 </div>
-
 
                 <div class="account-information-details">
 
@@ -416,6 +527,24 @@ $csrfToken = Csrf::token();
 
         </section>
 
+        <!-- =================================================
+             ADMINISTRATION WORKSPACE
+        ================================================== -->
+
+        <section
+            id="adminModuleWorkspace"
+            aria-label="Administration workspace"
+            hidden
+        >
+
+            <iframe
+                id="adminModuleFrame"
+                title="Administration module workspace"
+                src="about:blank"
+                loading="eager"
+            ></iframe>
+
+        </section>
 
         <footer class="admin-footer">
             <span>© <?= date('Y') ?> ETHIOPIA ÉLITE</span>
@@ -425,6 +554,335 @@ $csrfToken = Csrf::token();
     </main>
 
 </div>
+
+<!-- =========================================================
+     ADMIN WORKSPACE CONTROLLER
+========================================================= -->
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    'use strict';
+
+    const overview = document.getElementById(
+        'adminDashboardOverview'
+    );
+
+    const workspace = document.getElementById(
+        'adminModuleWorkspace'
+    );
+
+    const frame = document.getElementById(
+        'adminModuleFrame'
+    );
+
+    const title = document.getElementById(
+        'adminWorkspaceTitle'
+    );
+
+    const navigation = document.querySelector(
+        '.admin-navigation'
+    );
+
+    if (!overview || !workspace || !frame || !title || !navigation) {
+        return;
+    }
+
+    const dashboardLink = navigation.querySelector(
+        '[data-admin-dashboard]'
+    );
+
+        const moduleTitles = {
+            destinations: 'Destinations',
+            experiences: 'Experiences',
+            users: 'Users',
+            reviews: 'Reviews',
+            tours: 'Tours & Packages',
+            bookings: 'Bookings & Payments',
+            departures: 'Departure Management',
+            services: 'Service Management'
+        };
+
+    let currentWorkspace = '';
+
+    /*
+     * Update active sidebar navigation.
+     */
+    function setActiveNavigation(activeLink) {
+
+        navigation.querySelectorAll('.nav-item').forEach(function (link) {
+            link.classList.remove('active');
+            link.removeAttribute('aria-current');
+        });
+
+        if (activeLink) {
+            activeLink.classList.add('active');
+            activeLink.setAttribute('aria-current', 'page');
+        }
+    }
+
+    /*
+     * Open a module inside the permanent dashboard workspace.
+     */
+    function openModuleWorkspace(url, moduleName, activeLink) {
+
+        if (!url || !moduleTitles[moduleName]) {
+            return;
+        }
+
+        const targetUrl = new URL(url, window.location.origin);
+
+        if (targetUrl.origin !== window.location.origin) {
+            window.location.href = targetUrl.href;
+            return;
+        }
+
+        overview.hidden = true;
+        workspace.hidden = false;
+        workspace.classList.add('is-active');
+
+        setActiveNavigation(activeLink);
+
+        title.textContent = moduleTitles[moduleName];
+
+        currentWorkspace = moduleName;
+
+        if (frame.src !== targetUrl.href) {
+            frame.src = targetUrl.href;
+        }
+
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }
+
+    /*
+     * Return to dashboard overview.
+     */
+    function showDashboard() {
+
+        workspace.classList.remove('is-active');
+        workspace.hidden = true;
+
+        overview.hidden = false;
+
+        setActiveNavigation(dashboardLink);
+
+        title.textContent = 'Dashboard';
+
+        currentWorkspace = '';
+
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }
+
+    /*
+     * Dashboard navigation.
+     */
+    if (dashboardLink) {
+
+        dashboardLink.addEventListener('click', function (event) {
+            event.preventDefault();
+            showDashboard();
+        });
+
+    }
+
+    /*
+     * Connect administration modules.
+     */
+    navigation.querySelectorAll('[data-admin-workspace]').forEach(
+        function (link) {
+
+            link.addEventListener('click', function (event) {
+
+                event.preventDefault();
+
+                const moduleName = link.dataset.adminWorkspace;
+
+                openModuleWorkspace(
+                    link.href,
+                    moduleName,
+                    link
+                );
+
+            });
+
+        }
+    );
+
+    /*
+     * Connect dashboard cards and links.
+     */
+    overview.querySelectorAll('[data-admin-workspace]').forEach(
+        function (link) {
+
+            link.addEventListener('click', function (event) {
+
+                event.preventDefault();
+
+                const moduleName = link.dataset.adminWorkspace;
+
+                const activeLink = navigation.querySelector(
+                    '[data-admin-workspace="' + moduleName + '"]'
+                );
+
+                openModuleWorkspace(
+                    link.href,
+                    moduleName,
+                    activeLink
+                );
+
+            });
+
+        }
+    );
+
+    /*
+     * Prepare loaded modules inside the iframe.
+     */
+    frame.addEventListener('load', function () {
+
+        try {
+
+            const frameDocument = frame.contentDocument;
+
+            if (!frameDocument || !frameDocument.head) {
+                return;
+            }
+
+            let style = frameDocument.getElementById(
+                'admin-workspace-frame-style'
+            );
+
+            if (!style) {
+
+                style = frameDocument.createElement('style');
+
+                style.id = 'admin-workspace-frame-style';
+
+                frameDocument.head.appendChild(style);
+
+            }
+
+            style.textContent = `
+
+                html,
+                body {
+                    width: 100% !important;
+                    min-height: 100% !important;
+                    margin: 0 !important;
+                    overflow-x: hidden !important;
+                }
+
+                .admin-sidebar {
+                    display: none !important;
+                }
+
+                .admin-main {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    min-width: 0 !important;
+                    margin: 0 !important;
+                    padding-left: 0 !important;
+                    padding-right: 0 !important;
+                    box-sizing: border-box !important;
+                }
+
+                .admin-dashboard {
+                    display: block !important;
+                    width: 100% !important;
+                    min-height: 100% !important;
+                }
+
+                .admin-topbar,
+                .admin-footer {
+                    display: none !important;
+                }
+
+                .admin-main > main,
+                .admin-main > section,
+                .admin-main > .destination-management-content {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    box-sizing: border-box !important;
+                }
+
+                img,
+                video {
+                    max-width: 100%;
+                }
+
+                body {
+                    overflow-y: auto !important;
+                }
+
+            `;
+
+            requestAnimationFrame(function () {
+
+                const contentHeight = Math.max(
+                    frameDocument.body.scrollHeight,
+                    frameDocument.documentElement.scrollHeight,
+                    850
+                );
+
+                frame.style.height = contentHeight + 'px';
+
+            });
+
+        } catch (error) {
+
+            console.error(
+                'Could not prepare the administration workspace:',
+                error
+            );
+
+        }
+
+    });
+
+    /*
+     * Recalculate workspace height on browser resize.
+     */
+    window.addEventListener('resize', function () {
+
+        try {
+
+            if (!currentWorkspace) {
+                return;
+            }
+
+            const frameDocument = frame.contentDocument;
+
+            if (!frameDocument) {
+                return;
+            }
+
+            frame.style.height = Math.max(
+                frameDocument.body.scrollHeight,
+                frameDocument.documentElement.scrollHeight,
+                850
+            ) + 'px';
+
+        } catch (error) {
+
+            console.error('Workspace resize error:', error);
+
+        }
+
+    });
+
+    /*
+     * Start with the dashboard overview.
+     */
+    showDashboard();
+
+});
+</script>
 
 </body>
 </html>

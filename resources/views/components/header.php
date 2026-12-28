@@ -1,9 +1,11 @@
 <?php
-
 declare(strict_types=1);
 
 /**
- * ETHIOPIA ÉLITE — Premium Main Navigation
+ * ETHIOPIA ÉLITE
+ * Premium Glass Navigation
+ *
+ * Shared public website header.
  */
 
 $currentPath = parse_url(
@@ -15,317 +17,562 @@ $escape = static function (string $value): string {
     return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
 };
 
+/**
+ * Active navigation state.
+ */
+$isHome = $currentPath === '/';
+$isDiscover = $currentPath === '/discover'
+    || str_starts_with($currentPath, '/discover/');
+
+$isExperiences = $currentPath === '/experiences'
+    || str_starts_with($currentPath, '/experiences/');
+
+$isAbout = $currentPath === '/about';
+$isContact = $currentPath === '/contact';
+
+/**
+ * Destination data for the Discover mega-menu.
+ */
+$destinations = $destinations ?? [];
+
 $firstDestination = array_key_first($destinations);
 
-if ($firstDestination === null) {
-    throw new RuntimeException('No destinations are configured.');
-}
-
-$featuredDestination = $destinations[$firstDestination];
+$featuredDestination = $firstDestination !== null
+    ? $destinations[$firstDestination]
+    : null;
 
 ?>
 
-<header class="site-header" id="site-header">
-
+<header
+class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'], true) ? 'site-header-bookings' : '' ?>"
+    id="site-header"
+>
     <div class="header-inner">
 
-        <!-- BRAND -->
-        <a href="/" class="brand" aria-label="ETHIOPIA ÉLITE Home">
+        <!-- =================================================
+             BRAND
+        ================================================== -->
 
-            <span class="brand-name">
-                ETHIOPIA <span>ÉLITE</span>
+        <a
+            href="/"
+            class="brand"
+            aria-label="ETHIOPIA ÉLITE Home"
+        >
+
+            <span class="brand-symbol" aria-hidden="true">
+
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 40 40"
+                    fill="none"
+                >
+                    <circle
+                        cx="20"
+                        cy="20"
+                        r="17"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                    />
+
+                    <circle
+                        cx="20"
+                        cy="20"
+                        r="12"
+                        stroke="currentColor"
+                        stroke-width="1"
+                        opacity=".65"
+                    />
+
+                    <path
+                        d="M20 7.5L23.1 16.9L32.5 20L23.1 23.1L20 32.5L16.9 23.1L7.5 20L16.9 16.9L20 7.5Z"
+                        stroke="currentColor"
+                        stroke-width="1.4"
+                        stroke-linejoin="round"
+                    />
+
+                    <circle
+                        cx="20"
+                        cy="20"
+                        r="2.2"
+                        fill="currentColor"
+                    />
+
+                </svg>
+
             </span>
 
-            <span class="brand-tagline">
-                DISCOVER · EXPERIENCE · EXPLORE
+            <span class="brand-name">
+                ETHIOPIA <strong>ÉLITE</strong>
             </span>
 
         </a>
 
-        <!-- MOBILE MENU -->
+
+        <!-- =================================================
+             MOBILE MENU BUTTON
+        ================================================== -->
+
         <button
             class="mobile-menu-toggle"
+            id="mobile-menu-toggle"
             type="button"
             aria-label="Open navigation menu"
             aria-expanded="false"
             aria-controls="primary-navigation"
         >
+
             <span></span>
             <span></span>
             <span></span>
+
         </button>
 
-        <!-- MAIN NAVIGATION -->
+
+        <!-- =================================================
+             CENTER GLASS NAVIGATION
+        ================================================== -->
+
         <nav
             class="primary-navigation"
             id="primary-navigation"
             aria-label="Main navigation"
         >
 
-            <!-- HOME -->
-            <a
-                href="/"
-                class="nav-link <?= $currentPath === '/' ? 'is-active' : '' ?>"
-                <?= $currentPath === '/' ? 'aria-current="page"' : '' ?>
-            >
-                Home
-            </a>
+            <div class="navigation-glass">
 
-            <!-- DISCOVER -->
-            <div
-                class="nav-item nav-item-discover"
-                id="discover-navigation"
-            >
 
-                <button
-                    class="nav-link discover-trigger <?= str_starts_with($currentPath, '/discover') ? 'is-active' : '' ?>"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls="discover-mega-menu"
+                <!-- HOME -->
+
+                <a
+                    href="/"
+                    class="nav-link <?= $isHome ? 'is-active' : '' ?>"
+                    <?= $isHome ? 'aria-current="page"' : '' ?>
                 >
-                    Discover
-                    <span class="nav-chevron" aria-hidden="true">⌄</span>
-                </button>
+                    Home
+                </a>
+
+
+                <!-- DISCOVER -->
 
                 <div
-                    class="discover-mega-menu"
-                    id="discover-mega-menu"
-                    aria-label="Explore Ethiopian destinations"
-                    aria-hidden="true"
-                    inert
+                    class="nav-item nav-item-discover"
+                    id="discover-navigation"
                 >
 
-                    <div class="mega-menu-heading">
+                    <button
+                        class="nav-link discover-trigger <?= $isDiscover ? 'is-active' : '' ?>"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="discover-mega-menu"
+                    >
+                        Discover
+                    </button>
 
-                        <div>
-                            <span class="mega-eyebrow">
-                                EXPLORE ETHIOPIA
-                            </span>
 
-                            <h2>Discover extraordinary places</h2>
+                    <!-- DISCOVER MEGA-MENU -->
+
+                    <div
+                        class="discover-mega-menu"
+                        id="discover-mega-menu"
+                        aria-label="Explore Ethiopian destinations"
+                        aria-hidden="true"
+                        inert
+                    >
+
+                        <div class="mega-menu-heading">
+
+                            <div>
+
+                                <span class="mega-eyebrow">
+                                    EXPLORE ETHIOPIA
+                                </span>
+
+                                <h2>
+                                    Discover extraordinary places
+                                </h2>
+
+                            </div>
+
+                            <a
+                                href="/discover"
+                                class="mega-all-link"
+                            >
+                                View all destinations
+                                <span aria-hidden="true">→</span>
+                            </a>
+
                         </div>
 
-                        <a href="/discover" class="mega-all-link">
-                            View all destinations &rarr;
-                        </a>
 
-                    </div>
+                        <?php if ($featuredDestination !== null): ?>
 
-                    <div class="mega-menu-content">
+                            <div class="mega-menu-content">
 
-                        <!-- DESTINATION LIST -->
-                        <div class="destination-list-panel">
+                                <!-- DESTINATION LIST -->
 
-                            <span class="mega-section-label">
-                                DESTINATIONS
-                            </span>
+                                <div class="destination-list-panel">
 
-                            <div class="destination-list">
+                                    <span class="mega-section-label">
+                                        DESTINATIONS
+                                    </span>
 
-                                <?php foreach ($destinations as $slug => $destination): ?>
+                                    <div class="destination-list">
 
-                                    <?php
-                                    $destinationImage = '/assets/images/' .
-                                        rawurlencode($destination['image']);
+                                        <?php foreach ($destinations as $slug => $destination): ?>
 
-                                    $galleryImages = array_map(
-                                        static fn (string $image): string =>
-                                            '/assets/images/' . rawurlencode($image),
-                                        $destination['gallery'] ?? []
-                                    );
+                                            <?php
 
-                                    $galleryJson = json_encode(
-                                        array_slice($galleryImages, 0, 3),
-                                        JSON_HEX_TAG |
-                                        JSON_HEX_APOS |
-                                        JSON_HEX_AMP |
-                                        JSON_HEX_QUOT |
-                                        JSON_THROW_ON_ERROR
-                                    );
-                                    ?>
+                                            $destinationImage = '/assets/images/' .
+                                                rawurlencode(
+                                                    (string) ($destination['image'] ?? '')
+                                                );
 
-                                    <button
-                                        type="button"
-                                        class="destination-option <?= $slug === $firstDestination ? 'is-selected' : '' ?>"
-                                        data-destination="<?= $escape($slug) ?>"
-                                        data-name="<?= $escape($destination['name']) ?>"
-                                        data-category="<?= $escape($destination['category']) ?>"
-                                        data-description="<?= $escape($destination['description']) ?>"
-                                        data-image="<?= $escape($destinationImage) ?>"
-                                        data-gallery="<?= $escape($galleryJson) ?>"
-                                        aria-pressed="<?= $slug === $firstDestination ? 'true' : 'false' ?>"
+                                            $galleryImages = array_map(
+                                                static fn ($image): string =>
+                                                    '/assets/images/' . rawurlencode(
+                                                        (string) $image
+                                                    ),
+                                                $destination['gallery'] ?? []
+                                            );
+
+                                            $galleryJson = json_encode(
+                                                array_slice($galleryImages, 0, 3),
+                                                JSON_HEX_TAG |
+                                                JSON_HEX_APOS |
+                                                JSON_HEX_AMP |
+                                                JSON_HEX_QUOT |
+                                                JSON_THROW_ON_ERROR
+                                            );
+
+                                            $destinationName = (string) (
+                                                $destination['name'] ?? 'Destination'
+                                            );
+
+                                            $destinationCategory = (string) (
+                                                $destination['category'] ?? 'Ethiopia'
+                                            );
+
+                                            $destinationDescription = (string) (
+                                                $destination['description'] ?? ''
+                                            );
+
+                                            ?>
+
+                                            <button
+                                                type="button"
+                                                class="destination-option <?= $slug === $firstDestination ? 'is-selected' : '' ?>"
+                                                data-destination="<?= $escape((string) $slug) ?>"
+                                                data-name="<?= $escape($destinationName) ?>"
+                                                data-category="<?= $escape($destinationCategory) ?>"
+                                                data-description="<?= $escape($destinationDescription) ?>"
+                                                data-image="<?= $escape($destinationImage) ?>"
+                                                data-gallery="<?= $escape($galleryJson) ?>"
+                                                aria-pressed="<?= $slug === $firstDestination ? 'true' : 'false' ?>"
+                                            >
+
+                                                <span class="destination-thumbnail">
+
+                                                    <img
+                                                        src="<?= $escape($destinationImage) ?>"
+                                                        alt=""
+                                                        loading="lazy"
+                                                    >
+
+                                                </span>
+
+
+                                                <span class="destination-option-text">
+
+                                                    <span class="destination-option-name">
+                                                        <?= $escape($destinationName) ?>
+                                                    </span>
+
+                                                    <span class="destination-option-category">
+                                                        <?= $escape($destinationCategory) ?>
+                                                    </span>
+
+                                                </span>
+
+
+                                                <span
+                                                    class="destination-option-arrow"
+                                                    aria-hidden="true"
+                                                >
+                                                    →
+                                                </span>
+
+                                            </button>
+
+                                        <?php endforeach; ?>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- DESTINATION PREVIEW -->
+
+                                <section
+                                    class="destination-preview"
+                                    aria-live="polite"
+                                    aria-atomic="true"
+                                >
+
+                                    <div class="preview-image-main">
+
+                                        <img
+                                            id="destination-preview-image"
+                                            src="<?= $escape(
+                                                '/assets/images/' .
+                                                rawurlencode(
+                                                    (string) $featuredDestination['image']
+                                                )
+                                            ) ?>"
+                                            alt="<?= $escape(
+                                                (string) $featuredDestination['name']
+                                            ) ?>"
+                                        >
+
+                                        <span class="preview-image-caption">
+                                            DISCOVER ETHIOPIA
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="preview-information">
+
+                                        <span
+                                            class="preview-category"
+                                            id="destination-preview-category"
+                                        >
+                                            <?= $escape(
+                                                (string) ($featuredDestination['category'] ?? '')
+                                            ) ?>
+                                        </span>
+
+
+                                        <h3 id="destination-preview-name">
+                                            <?= $escape(
+                                                (string) ($featuredDestination['name'] ?? '')
+                                            ) ?>
+                                        </h3>
+
+
+                                        <p id="destination-preview-description">
+                                            <?= $escape(
+                                                (string) ($featuredDestination['description'] ?? '')
+                                            ) ?>
+                                        </p>
+
+
+                                        <a
+                                            href="/discover/<?= rawurlencode((string) $firstDestination) ?>"
+                                            class="preview-explore-link"
+                                            id="destination-preview-link"
+                                        >
+
+                                            EXPLORE DESTINATION
+
+                                            <span aria-hidden="true">
+                                                →
+                                            </span>
+
+                                        </a>
+
+                                    </div>
+
+
+                                    <!-- GALLERY -->
+
+                                    <div
+                                        class="preview-gallery"
+                                        id="destination-preview-gallery"
                                     >
 
-                                        <span class="destination-thumbnail">
+                                        <?php foreach (
+                                            array_slice(
+                                                $featuredDestination['gallery'] ?? [],
+                                                0,
+                                                3
+                                            ) as $image
+                                        ): ?>
+
                                             <img
-                                                src="<?= $escape($destinationImage) ?>"
+                                                src="<?= $escape(
+                                                    '/assets/images/' .
+                                                    rawurlencode((string) $image)
+                                                ) ?>"
                                                 alt=""
                                                 loading="lazy"
                                             >
-                                        </span>
 
-                                        <span class="destination-option-text">
+                                        <?php endforeach; ?>
 
-                                            <span class="destination-option-name">
-                                                <?= $escape($destination['name']) ?>
-                                            </span>
+                                    </div>
 
-                                            <span class="destination-option-category">
-                                                <?= $escape($destination['category']) ?>
-                                            </span>
-
-                                        </span>
-
-                                        <span
-                                            class="destination-option-arrow"
-                                            aria-hidden="true"
-                                        >
-                                            &rarr;
-                                        </span>
-
-                                    </button>
-
-                                <?php endforeach; ?>
+                                </section>
 
                             </div>
+
+                        <?php else: ?>
+
+                            <div class="mega-menu-empty">
+                                <p>
+                                    Explore the destinations of Ethiopia.
+                                </p>
+                                <a href="/discover">
+                                    View destinations →
+                                </a>
+                            </div>
+
+                        <?php endif; ?>
+
+
+                        <!-- MEGA-MENU FOOTER -->
+
+                        <div class="mega-menu-footer">
+
+                            <a href="/plan-your-visit">
+                                Plan Your Visit
+                                <span aria-hidden="true">→</span>
+                            </a>
 
                         </div>
-
-                        <!-- DESTINATION PREVIEW -->
-                        <section
-                            class="destination-preview"
-                            aria-live="polite"
-                            aria-atomic="true"
-                        >
-
-                            <div class="preview-image-main">
-
-                                <img
-                                    id="destination-preview-image"
-                                    src="<?= $escape('/assets/images/' . rawurlencode($featuredDestination['image'])) ?>"
-                                    alt="<?= $escape($featuredDestination['name']) ?>"
-                                >
-
-                                <span class="preview-image-caption">
-                                    DISCOVER ETHIOPIA
-                                </span>
-
-                            </div>
-
-                            <div class="preview-information">
-
-                                <span
-                                    class="preview-category"
-                                    id="destination-preview-category"
-                                >
-                                    <?= $escape($featuredDestination['category']) ?>
-                                </span>
-
-                                <h3 id="destination-preview-name">
-                                    <?= $escape($featuredDestination['name']) ?>
-                                </h3>
-
-                                <p id="destination-preview-description">
-                                    <?= $escape($featuredDestination['description']) ?>
-                                </p>
-
-                                <a
-                                    href="/discover/<?= rawurlencode($firstDestination) ?>"
-                                    class="preview-explore-link"
-                                    id="destination-preview-link"
-                                >
-                                    EXPLORE DESTINATION
-                                    <span aria-hidden="true">&rarr;</span>
-                                </a>
-
-                            </div>
-
-                            <div
-                                class="preview-gallery"
-                                id="destination-preview-gallery"
-                            >
-
-                                <?php foreach (array_slice($featuredDestination['gallery'] ?? [], 0, 3) as $image): ?>
-
-                                    <img
-                                        src="<?= $escape('/assets/images/' . rawurlencode($image)) ?>"
-                                        alt=""
-                                        loading="lazy"
-                                    >
-
-                                <?php endforeach; ?>
-
-                            </div>
-
-                        </section>
-
-                    </div>
-
-                    <!-- MEGA MENU FOOTER -->
-                    <div class="mega-menu-footer">
-
-                        <a href="/plan-your-visit">
-                            Plan Your Visit
-                            <span>&rarr;</span>
-                        </a>
 
                     </div>
 
                 </div>
 
-            </div>
 
-            <!-- EXPERIENCES -->
-            <a
-                href="/experiences"
-                class="nav-link <?= $currentPath === '/experiences' ? 'is-active' : '' ?>"
-                <?= $currentPath === '/experiences' ? 'aria-current="page"' : '' ?>
-            >
-                Experiences
-            </a>
-
-            <!-- ABOUT -->
-            <a
-                href="/about"
-                class="nav-link <?= $currentPath === '/about' ? 'is-active' : '' ?>"
-                <?= $currentPath === '/about' ? 'aria-current="page"' : '' ?>
-            >
-                About
-            </a>
-
-            <!-- CONTACT -->
-            <a
-                href="/contact"
-                class="nav-link <?= $currentPath === '/contact' ? 'is-active' : '' ?>"
-                <?= $currentPath === '/contact' ? 'aria-current="page"' : '' ?>
-            >
-                Contact
-            </a>
-
-            <!-- NAVIGATION ACTIONS -->
-            <div class="nav-actions">
+                <!-- EXPERIENCES -->
 
                 <a
-                    href="/login"
-                    class="nav-icon-link"
-                    aria-label="My account"
-                    title="My account"
+                    href="/experiences"
+                    class="nav-link <?= $isExperiences ? 'is-active' : '' ?>"
+                    <?= $isExperiences ? 'aria-current="page"' : '' ?>
                 >
-                    <span aria-hidden="true">♙</span>
+                    Experiences
                 </a>
 
+
+                <!-- ABOUT -->
+
+                <a
+                    href="/about"
+                    class="nav-link <?= $isAbout ? 'is-active' : '' ?>"
+                    <?= $isAbout ? 'aria-current="page"' : '' ?>
+                >
+                    About
+                </a>
+
+
+                <!-- CONTACT -->
+
+                <a
+                    href="/contact"
+                    class="nav-link <?= $isContact ? 'is-active' : '' ?>"
+                    <?= $isContact ? 'aria-current="page"' : '' ?>
+                >
+                    Contact
+                </a>
+
+
+            </div>
+
+
+            <div class="mobile-navigation-actions">
+
+                <a href="/search">
+                    <img
+                        src="/assets/images/icons/search.svg"
+                        alt=""
+                        class="header-action-icon"
+                    >
+                    Search
+                </a>
+
+                <a href="/login">
+                    <img
+                        src="/assets/images/icons/circle-user%20(1).svg"
+                        alt=""
+                        class="header-action-icon"
+                    >
+                    My Account
+                </a>
+
+                <a href="/plan-your-visit">
+                    <img
+                        src="/assets/images/icons/calendar-check.svg"
+                        alt=""
+                        class="header-action-icon"
+                    >
+                    Plan Your Visit
+                </a>
+
+            </div>
+
+            <!-- AUTHENTICATION AND CUSTOMER ACCOUNT -->
+            <div class="navigation-user-actions">
+
+                <div class="navigation-auth">
+
+                    <a href="/login" class="nav-auth-login">
+                        LOGIN
+                    </a>
+
+                    <a href="/register" class="nav-auth-register">
+                        REGISTER
+                    </a>
+
+                </div>
+
+                <a href="/account" class="nav-account-button">
+                    <span>MY ACCOUNT</span>
+                </a>
+
+            </div>
+
+
+        <!-- =================================================
+             RIGHT BOOKING BUTTON
+        ================================================== -->
+
+            <div class="nav-actions">
+
+                <!-- SEARCH ICON -->
+                <a
+                    href="/search"
+                    class="nav-search-button"
+                    aria-label="Search destinations and experiences"
+                    title="Search"
+                >
+                    <img
+                        src="/assets/images/icons/search.svg"
+                        alt=""
+                        class="nav-search-icon"
+                    >
+                </a>
+
+                <!-- PLAN YOUR VISIT -->
                 <a
                     href="/plan-your-visit"
                     class="nav-plan-button"
                 >
-                    Plan a Trip
-                    <span aria-hidden="true">&rarr;</span>
+
+                    <span class="nav-plan-label">
+                        Plan Your Visit
+                    </span>
+
+                    <img
+                        src="/assets/images/icons/calendar-check.svg"
+                        alt=""
+                        class="nav-plan-icon"
+                    >
+
                 </a>
 
             </div>
-
-        </nav>
-
     </div>
 
 </header>

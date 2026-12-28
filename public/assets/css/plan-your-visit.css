@@ -1,875 +1,1244 @@
-
 /* =========================================================
    ETHIOPIA ÉLITE — PLAN YOUR VISIT
-   Luxury travel guide experience
-   ========================================================= */
+   All rules are isolated to this page.
+========================================================= */
 
-:root {
-    --visit-gold: #c9a45c;
-    --visit-gold-light: #e7d2a1;
-    --visit-dark: #151a16;
-    --visit-cream: #f8f6f0;
-    --visit-white: #ffffff;
-    --visit-muted: #77766f;
-    --visit-border: rgba(35, 39, 32, 0.12);
-    --visit-serif: "Cormorant Garamond", "Bodoni MT", Georgia, serif;
-    --visit-sans: "Montserrat", "Segoe UI", Arial, sans-serif;
-}
+.visit-page {
+    --vp-green: #17382e;
+    --vp-green-light: #244b3d;
+    --vp-gold: #c9a45c;
+    --vp-gold-light: #e5cc91;
+    --vp-cream: #f7f5ef;
+    --vp-white: #fff;
+    --vp-ink: #191b17;
+    --vp-muted: #77766e;
+    --vp-border: rgba(35, 46, 38, .13);
 
-html {
-    scroll-behavior: smooth;
-}
-
-.visit-hero {
-    min-height: 690px;
-    height: min(790px, 88vh);
-    position: relative;
-    display: flex;
-    align-items: center;
+    width: 100%;
     overflow: hidden;
-    isolation: isolate;
-    background: var(--visit-dark);
-    color: var(--visit-white);
+    background: var(--vp-cream);
+    color: var(--vp-ink);
+    font-family: "Montserrat", sans-serif;
 }
 
-.visit-hero-image,
-.visit-hero-overlay {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
+.visit-page *,
+.visit-page *::before,
+.visit-page *::after {
+    box-sizing: border-box;
 }
 
-.visit-hero-image {
-    background-image: url("/assets/images/hero-ethiopia3.jpg");
-    background-size: cover;
-    background-position: center 48%;
-    transform: scale(1.04);
-    animation: visitHeroReveal 1.6s ease-out both;
+.visit-page img {
+    display: block;
+    max-width: 100%;
 }
 
-.visit-hero-overlay {
-    background:
-        linear-gradient(
-            90deg,
-            rgba(9, 16, 12, 0.86) 0%,
-            rgba(9, 16, 12, 0.60) 48%,
-            rgba(9, 16, 12, 0.12) 100%
-        ),
-        linear-gradient(
-            0deg,
-            rgba(9, 16, 12, 0.48),
-            transparent 40%
-        );
+.visit-page a {
+    text-decoration: none;
 }
 
-.visit-hero-content {
-    width: min(1180px, calc(100% - 100px));
-    margin: 0 auto;
-    padding: 100px 0 90px;
-    animation: visitContentReveal 1.1s 0.2s both;
-}
-
-.visit-eyebrow {
-    display: inline-block;
-    color: var(--visit-gold);
-    font-family: var(--visit-sans);
+.visit-page .vp-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--vp-gold);
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 3px;
+    letter-spacing: 2.8px;
     line-height: 1.8;
 }
 
-.visit-hero h1 {
-    max-width: 800px;
-    margin: 25px 0;
-    color: var(--visit-white);
-    font-family: var(--visit-serif);
-    font-size: clamp(60px, 8vw, 108px);
+.visit-page .vp-eyebrow::before {
+    width: 26px;
+    height: 1px;
+    background: currentColor;
+    content: "";
+}
+
+.visit-page .vp-serif {
+    font-family: "Cormorant Garamond", Georgia, serif;
     font-weight: 500;
-    line-height: 0.94;
-    letter-spacing: -2px;
 }
 
-.visit-hero h1 span,
-.visit-intro-content h2 span,
-.visit-season-content h2 span,
-.visit-safety-heading h2 span,
-.visit-culture-content h2 span {
-    color: var(--visit-gold-light);
-    font-style: italic;
-}
-
-.visit-hero-content > p {
-    max-width: 490px;
-    margin: 0 0 35px;
-    color: rgba(255, 255, 255, 0.84);
-    font-family: var(--visit-sans);
-    font-size: 14px;
-    line-height: 2;
-}
-
-.visit-primary-button {
-    min-height: 54px;
+.visit-page .vp-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 22px;
+    gap: 25px;
+    min-height: 54px;
     padding: 0 25px;
-    background: var(--visit-gold);
-    border: 1px solid var(--visit-gold);
-    color: #171a15;
-    text-decoration: none;
-    font-family: var(--visit-sans);
+    background: var(--vp-gold);
+    color: #171b16;
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 1.5px;
-    text-transform: uppercase;
-    transition: background 0.3s ease, color 0.3s ease,
-        transform 0.3s ease, border-color 0.3s ease;
+    transition: background .3s ease, color .3s ease, transform .3s ease;
 }
 
-.visit-primary-button:hover {
-    background: transparent;
-    border-color: var(--visit-gold-light);
-    color: var(--visit-gold-light);
+.visit-page .vp-button:hover {
+    background: var(--vp-gold-light);
+    color: #171b16;
     transform: translateY(-3px);
 }
 
-.visit-primary-button span {
-    font-size: 16px;
+.visit-page .vp-button span {
+    font-size: 17px;
 }
 
-.visit-hero-bottom {
-    position: absolute;
-    right: 5%;
-    bottom: 30px;
-    left: 5%;
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    color: rgba(255, 255, 255, 0.72);
-    font-family: var(--visit-sans);
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 2px;
-}
+/* =========================================================
+   HERO
+========================================================= */
 
-.visit-introduction {
+.visit-page .vp-hero {
+    position: relative;
     display: grid;
-    grid-template-columns: 0.65fr 1.35fr;
-    gap: 50px;
-    padding: 125px max(7%, calc((100% - 1180px) / 2));
-    background: var(--visit-cream);
+    grid-template-columns: 1fr .86fr;
+    min-height: 650px;
+    background: var(--vp-green);
+    isolation: isolate;
 }
 
-.visit-section-index {
-    color: var(--visit-gold);
-    font-family: var(--visit-sans);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2px;
+.visit-page .vp-hero-copy {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 100px 7vw 110px max(7vw, calc((100vw - 1440px) / 2));
+    color: var(--vp-white);
 }
 
-.visit-intro-content {
-    max-width: 750px;
-}
-
-.visit-intro-content h2,
-.visit-section-heading h2,
-.visit-season-content h2,
-.visit-transport-heading h2,
-.visit-safety-heading h2,
-.visit-culture-content h2 {
-    margin: 16px 0 24px;
-    color: var(--visit-dark);
-    font-family: var(--visit-serif);
-    font-size: clamp(42px, 5vw, 66px);
+.visit-page .vp-hero-copy h1 {
+    margin: 28px 0 20px;
+    color: var(--vp-white);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(58px, 6.3vw, 96px);
     font-weight: 500;
-    line-height: 1.02;
+    letter-spacing: -2.8px;
+    line-height: .91;
 }
 
-.visit-intro-content h2 span {
-    color: var(--visit-gold);
+.visit-page .vp-hero-copy h1 span {
+    color: var(--vp-gold-light);
+    font-style: italic;
 }
 
-.visit-intro-content p,
-.visit-season-content > p,
-.visit-transport-heading > p,
-.visit-safety-heading > p,
-.visit-culture-content p {
-    color: var(--visit-muted);
-    font-family: var(--visit-sans);
+.visit-page .vp-hero-copy > p {
+    max-width: 450px;
+    margin: 8px 0 32px;
+    color: rgba(255, 255, 255, .76);
     font-size: 13px;
     line-height: 2.1;
 }
 
-.visit-intro-content p + p {
-    margin-top: 14px;
-}
-
-.visit-essentials {
-    padding: 115px max(6%, calc((100% - 1250px) / 2));
-    background: var(--visit-white);
-}
-
-.visit-section-heading {
+.visit-page .vp-hero-actions {
     display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 35px;
-    margin-bottom: 55px;
-}
-
-.visit-section-heading h2 {
-    margin-bottom: 0;
-}
-
-.visit-section-heading > p {
-    max-width: 280px;
-    color: var(--visit-muted);
-    font-family: var(--visit-sans);
-    font-size: 12px;
-    line-height: 2;
-}
-
-.visit-essential-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1px;
-    background: var(--visit-border);
-    border: 1px solid var(--visit-border);
-}
-
-.visit-essential-card {
-    min-height: 285px;
-    padding: 30px;
-    background: var(--visit-white);
-    transition: background 0.35s ease, transform 0.35s ease;
-}
-
-.visit-essential-card:hover {
-    position: relative;
-    z-index: 1;
-    background: var(--visit-cream);
-    transform: translateY(-5px);
-}
-
-.visit-card-top {
-    display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
     align-items: center;
-    margin-bottom: 35px;
+    gap: 24px;
 }
 
-.visit-card-number {
-    color: var(--visit-gold);
-    font-family: var(--visit-sans);
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-.visit-card-icon {
-    color: var(--visit-gold);
-    font-size: 28px;
-}
-
-.visit-essential-card h3,
-.visit-transport-card h3 {
-    margin: 0 0 14px;
-    color: var(--visit-dark);
-    font-family: var(--visit-serif);
-    font-size: 29px;
-    font-weight: 600;
-}
-
-.visit-essential-card p,
-.visit-transport-card p {
-    min-height: 65px;
-    margin: 0 0 22px;
-    color: var(--visit-muted);
-    font-family: var(--visit-sans);
-    font-size: 11px;
-    line-height: 1.9;
-}
-
-.visit-essential-card a,
-.visit-text-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    color: #92713a;
-    font-family: var(--visit-sans);
+.visit-page .vp-hero-secondary {
+    color: #fff;
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 0.8px;
-    text-decoration: none;
+    letter-spacing: 1.3px;
+    transition: color .3s ease;
 }
 
-.visit-essential-card a span,
-.visit-text-link span {
-    transition: transform 0.3s ease;
+.visit-page .vp-hero-secondary:hover {
+    color: var(--vp-gold-light);
 }
 
-.visit-essential-card a:hover span,
-.visit-text-link:hover span {
-    transform: translate(4px, -4px);
-}
-
-.visit-seasons {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: var(--visit-cream);
-}
-
-.visit-season-image {
-    min-height: 780px;
+.visit-page .vp-hero-visual {
     position: relative;
+    min-height: 650px;
     overflow: hidden;
 }
 
-.visit-season-image img,
-.visit-culture-image img {
+.visit-page .vp-hero-visual::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--vp-green) 0%, transparent 34%),
+                linear-gradient(0deg, rgba(13, 24, 18, .32), transparent 45%);
+    content: "";
+}
+
+.visit-page .vp-hero-visual img {
     width: 100%;
     height: 100%;
-    display: block;
     object-fit: cover;
-    transition: transform 0.8s ease;
+    object-position: center;
+    animation: vp-hero-reveal 1.1s ease both;
 }
 
-.visit-season-image:hover img,
-.visit-culture-image:hover img {
-    transform: scale(1.04);
+@keyframes vp-hero-reveal {
+    from { transform: scale(1.07); opacity: .65; }
+    to { transform: scale(1); opacity: 1; }
 }
 
-.visit-season-image-caption {
+.visit-page .vp-hero-stamp {
+    position: absolute;
+    right: 7%;
+    bottom: 9%;
+    z-index: 2;
+    width: 125px;
+    height: 125px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, .65);
+    border-radius: 50%;
+    color: #fff;
+    text-align: center;
+    backdrop-filter: blur(5px);
+}
+
+.visit-page .vp-hero-stamp strong {
+    color: var(--vp-gold-light);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 35px;
+    font-weight: 500;
+}
+
+.visit-page .vp-hero-stamp span {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.visit-page .vp-hero-bottom {
     position: absolute;
     right: 0;
     bottom: 0;
     left: 0;
-    padding: 35px;
-    background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
-    color: white;
-    font-family: var(--visit-sans);
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    padding: 17px 5.5%;
+    border-top: 1px solid rgba(255, 255, 255, .17);
+    color: rgba(255, 255, 255, .72);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* =========================================================
+   INTRODUCTION
+========================================================= */
+
+.visit-page .vp-intro {
+    display: grid;
+    grid-template-columns: .72fr 1.5fr .8fr;
+    align-items: start;
+    gap: 50px;
+    padding: 115px 8%;
+}
+
+.visit-page .vp-intro-index {
+    padding-top: 12px;
+    color: var(--vp-gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.visit-page .vp-intro h2 {
+    margin: 0 0 25px;
+    color: var(--vp-green);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(42px, 4.7vw, 68px);
+    font-weight: 500;
+    line-height: .98;
+}
+
+.visit-page .vp-intro h2 em {
+    color: #a17b3c;
+    font-weight: 500;
+}
+
+.visit-page .vp-intro-copy p {
+    margin: 0 0 15px;
+    color: var(--vp-muted);
+    font-size: 12px;
+    line-height: 2.1;
+}
+
+.visit-page .vp-intro-aside {
+    padding: 22px 0 0 24px;
+    border-left: 1px solid var(--vp-gold);
+}
+
+.visit-page .vp-intro-aside strong {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--vp-green);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 26px;
+    font-weight: 500;
+}
+
+.visit-page .vp-intro-aside span {
+    color: var(--vp-muted);
+    font-size: 10px;
+    line-height: 1.9;
+}
+
+/* =========================================================
+   TRAVEL GUIDE CARDS
+========================================================= */
+
+.visit-page .vp-guide {
+    padding: 95px 7%;
+    background: #eeece4;
+}
+
+.visit-page .vp-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 42px;
+}
+
+.visit-page .vp-section-heading h2 {
+    margin: 14px 0 0;
+    color: var(--vp-green);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(43px, 5vw, 65px);
+    font-weight: 500;
+    line-height: 1;
+}
+
+.visit-page .vp-section-heading > p {
+    max-width: 280px;
+    margin: 0 0 5px;
+    color: var(--vp-muted);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.visit-page .vp-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--vp-border);
+    border-left: 1px solid var(--vp-border);
+}
+
+.visit-page .vp-guide-card {
+    position: relative;
+    display: flex;
+    min-height: 260px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px;
+    border-right: 1px solid var(--vp-border);
+    border-bottom: 1px solid var(--vp-border);
+    transition: background .3s ease, transform .3s ease;
+}
+
+.visit-page .vp-guide-card:hover {
+    z-index: 1;
+    background: #fff;
+    transform: translateY(-4px);
+}
+
+.visit-page .vp-guide-top {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 35px;
+}
+
+.visit-page .vp-guide-number {
+    color: #a59c88;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 2px;
 }
 
-.visit-season-content {
-    padding: 100px clamp(35px, 7vw, 105px);
+.visit-page .vp-guide-mark {
+    color: var(--vp-gold);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 32px;
 }
 
-.visit-season-content h2 span {
-    color: var(--visit-gold);
-}
-
-.visit-season-list {
-    margin-top: 35px;
-}
-
-.visit-season-item {
-    padding: 22px 0;
-    border-top: 1px solid var(--visit-border);
-}
-
-.visit-season-period {
-    color: var(--visit-gold);
-    font-family: var(--visit-sans);
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-}
-
-.visit-season-item h3 {
-    margin: 8px 0;
-    color: var(--visit-dark);
-    font-family: var(--visit-serif);
-    font-size: 27px;
+.visit-page .vp-guide-card h3 {
+    margin: 0 0 12px;
+    color: var(--vp-green);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 29px;
     font-weight: 600;
 }
 
-.visit-season-item p {
-    margin: 0;
-    color: var(--visit-muted);
-    font-family: var(--visit-sans);
-    font-size: 11px;
+.visit-page .vp-guide-card p {
+    margin: 0 0 22px;
+    color: var(--vp-muted);
+    font-size: 10px;
     line-height: 1.9;
 }
 
-.visit-transport {
-    padding: 115px max(6%, calc((100% - 1250px) / 2));
-    background: var(--visit-white);
-}
-
-.visit-transport-heading {
-    max-width: 700px;
-    margin: 0 auto 55px;
-    text-align: center;
-}
-
-.visit-transport-heading h2 {
-    margin-bottom: 18px;
-}
-
-.visit-transport-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
-}
-
-.visit-transport-card {
-    padding: 40px 30px;
-    border: 1px solid var(--visit-border);
-    background: var(--visit-cream);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.visit-transport-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 18px 40px rgba(20, 25, 20, 0.08);
-}
-
-.visit-transport-icon {
+.visit-page .vp-guide-card a {
     display: inline-flex;
-    width: 52px;
-    height: 52px;
     align-items: center;
-    justify-content: center;
-    margin-bottom: 30px;
-    border: 1px solid rgba(201, 164, 92, 0.45);
-    border-radius: 50%;
-    color: var(--visit-gold);
-    font-size: 22px;
-}
-
-.visit-safety {
-    display: grid;
-    grid-template-columns: 0.8fr 1.2fr;
-    gap: 75px;
-    padding: 120px max(7%, calc((100% - 1180px) / 2));
-    background: var(--visit-dark);
-}
-
-.visit-safety-heading h2 {
-    color: var(--visit-white);
-}
-
-.visit-safety-heading h2 span {
-    color: var(--visit-gold-light);
-    font-style: italic;
-}
-
-.visit-safety-heading > p {
-    color: rgba(255, 255, 255, 0.66);
-}
-
-.visit-tips-list {
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-.visit-tip {
-    display: grid;
-    grid-template-columns: 45px 1fr 20px;
-    gap: 20px;
-    align-items: start;
-    padding: 25px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-.visit-tip-number {
-    color: var(--visit-gold);
-    font-family: var(--visit-sans);
-    font-size: 10px;
+    gap: 12px;
+    margin-top: auto;
+    color: #97743c;
+    font-size: 9px;
+    font-weight: 800;
     letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
-.visit-tip h3 {
-    margin: 0 0 8px;
-    color: var(--visit-white);
-    font-family: var(--visit-serif);
+.visit-page .vp-guide-card a span {
+    font-size: 15px;
+    transition: transform .3s ease;
+}
+
+.visit-page .vp-guide-card a:hover span {
+    transform: translate(4px, -3px);
+}
+
+/* =========================================================
+   SEASONS
+========================================================= */
+
+.visit-page .vp-seasons {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    min-height: 690px;
+    background: var(--vp-green);
+}
+
+.visit-page .vp-season-photo {
+    position: relative;
+    min-height: 600px;
+    overflow: hidden;
+}
+
+.visit-page .vp-season-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.visit-page .vp-season-photo::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(12, 24, 17, .7), transparent 55%);
+    content: "";
+}
+
+.visit-page .vp-season-photo-caption {
+    position: absolute;
+    bottom: 35px;
+    left: 40px;
+    z-index: 1;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.visit-page .vp-season-content {
+    padding: 85px 9% 80px;
+    color: #fff;
+}
+
+.visit-page .vp-season-content h2 {
+    margin: 20px 0 18px;
+    color: #fff;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(48px, 5vw, 70px);
+    font-weight: 500;
+    line-height: .96;
+}
+
+.visit-page .vp-season-content h2 em {
+    color: var(--vp-gold-light);
+}
+
+.visit-page .vp-season-intro {
+    max-width: 480px;
+    margin: 0 0 35px;
+    color: rgba(255, 255, 255, .69);
+    font-size: 11px;
+    line-height: 2;
+}
+
+.visit-page .vp-season-list {
+    border-top: 1px solid rgba(255, 255, 255, .19);
+}
+
+.visit-page .vp-season-item {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    gap: 17px;
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .19);
+}
+
+.visit-page .vp-season-number {
+    padding-top: 4px;
+    color: var(--vp-gold);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.visit-page .vp-season-item span {
+    color: var(--vp-gold-light);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.visit-page .vp-season-item h3 {
+    margin: 7px 0;
+    color: #fff;
+    font-family: "Cormorant Garamond", Georgia, serif;
     font-size: 25px;
     font-weight: 500;
 }
 
-.visit-tip p {
+.visit-page .vp-season-item p {
     margin: 0;
-    color: rgba(255, 255, 255, 0.62);
-    font-family: var(--visit-sans);
-    font-size: 11px;
-    line-height: 1.9;
+    color: rgba(255, 255, 255, .66);
+    font-size: 10px;
+    line-height: 1.8;
 }
 
-.visit-tip-arrow {
-    color: var(--visit-gold);
-    font-size: 17px;
+/* =========================================================
+   TRANSPORT
+========================================================= */
+
+.visit-page .vp-transport {
+    padding: 110px 8%;
 }
 
-.visit-culture {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    min-height: 600px;
-    background: var(--visit-cream);
-}
-
-.visit-culture-image {
-    overflow: hidden;
-    min-height: 600px;
-}
-
-.visit-culture-content {
-    align-self: center;
-    padding: 85px clamp(35px, 7vw, 100px);
-}
-
-.visit-culture-content h2 span {
-    color: var(--visit-gold);
-}
-
-.visit-text-link {
-    margin-top: 18px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--visit-gold);
-}
-
-.visit-cta {
-    min-height: 530px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 90px 25px;
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    background: var(--visit-dark);
-    color: var(--visit-white);
+.visit-page .vp-transport-intro {
+    max-width: 680px;
+    margin: 0 auto 55px;
     text-align: center;
 }
 
-.visit-cta::before {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-        linear-gradient(rgba(12, 19, 14, 0.83), rgba(12, 19, 14, 0.83)),
-        url("/assets/images/hero-ethiopia.jpg") center / cover;
-    content: "";
+.visit-page .vp-transport-intro .vp-eyebrow {
+    justify-content: center;
 }
 
-.visit-cta-content {
-    max-width: 750px;
-}
-
-.visit-cta h2 {
-    margin: 22px 0;
-    color: var(--visit-white);
-    font-family: var(--visit-serif);
-    font-size: clamp(48px, 6vw, 76px);
+.visit-page .vp-transport-intro h2 {
+    margin: 17px 0;
+    color: var(--vp-green);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(44px, 5vw, 66px);
     font-weight: 500;
     line-height: 1;
 }
 
-.visit-cta-content > p {
-    max-width: 540px;
-    margin: 0 auto 30px;
-    color: rgba(255, 255, 255, 0.74);
-    font-family: var(--visit-sans);
-    font-size: 12px;
+.visit-page .vp-transport-intro p {
+    margin: 0;
+    color: var(--vp-muted);
+    font-size: 11px;
     line-height: 2;
 }
 
-.visit-cta-actions {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
+.visit-page .vp-transport-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
 }
 
-.visit-secondary-button {
-    min-height: 54px;
-    display: inline-flex;
+.visit-page .vp-transport-card {
+    position: relative;
+    min-height: 300px;
+    padding: 35px 30px;
+    border: 1px solid var(--vp-border);
+    background: #fff;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.visit-page .vp-transport-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 45px rgba(20, 45, 38, .09);
+}
+
+.visit-page .vp-transport-icon {
+    display: flex;
+    width: 54px;
+    height: 54px;
     align-items: center;
     justify-content: center;
-    padding: 0 25px;
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    color: white;
-    text-decoration: none;
-    font-family: var(--visit-sans);
+    margin-bottom: 35px;
+    background: var(--vp-green);
+    color: var(--vp-gold-light);
+    font-size: 23px;
+}
+
+.visit-page .vp-transport-card h3 {
+    margin: 0 0 13px;
+    color: var(--vp-green);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.visit-page .vp-transport-card p {
+    margin: 0 0 25px;
+    color: var(--vp-muted);
     font-size: 10px;
-    font-weight: 700;
+    line-height: 1.95;
+}
+
+.visit-page .vp-transport-tag {
+    display: inline-block;
+    padding-top: 12px;
+    border-top: 1px solid var(--vp-gold);
+    color: #97743c;
+    font-size: 8px;
+    font-weight: 800;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    transition: background 0.3s ease, border-color 0.3s ease;
-}
-
-.visit-secondary-button:hover {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: var(--visit-gold);
-}
-
-@keyframes visitHeroReveal {
-    from {
-        opacity: 0.6;
-        transform: scale(1.1);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1.04);
-    }
-}
-
-@keyframes visitContentReveal {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
 }
 
 /* =========================================================
-   TABLET
-   ========================================================= */
+   CULTURE FEATURE
+========================================================= */
 
-@media (max-width: 900px) {
-    .visit-hero {
-        min-height: 620px;
-        height: 78vh;
+.visit-page .vp-culture {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 530px;
+    background: #e9e5da;
+}
+
+.visit-page .vp-culture-image {
+    min-height: 530px;
+    overflow: hidden;
+}
+
+.visit-page .vp-culture-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.visit-page .vp-culture-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 75px 10%;
+}
+
+.visit-page .vp-culture-copy h2 {
+    margin: 20px 0;
+    color: var(--vp-green);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(45px, 5vw, 68px);
+    font-weight: 500;
+    line-height: .96;
+}
+
+.visit-page .vp-culture-copy h2 em {
+    color: #a17b3c;
+}
+
+.visit-page .vp-culture-copy p {
+    max-width: 480px;
+    margin: 0 0 14px;
+    color: #6d6c64;
+    font-size: 11px;
+    line-height: 2;
+}
+
+.visit-page .vp-culture-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 17px;
+    margin-top: 20px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--vp-gold);
+    color: var(--vp-green);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.visit-page .vp-culture-link span {
+    color: #a17b3c;
+    font-size: 16px;
+}
+
+/* =========================================================
+   RESPONSIBLE TRAVEL
+========================================================= */
+
+.visit-page .vp-safety {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 80px;
+    padding: 110px 8%;
+}
+
+.visit-page .vp-safety-heading h2 {
+    margin: 20px 0;
+    color: var(--vp-green);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(48px, 5vw, 68px);
+    font-weight: 500;
+    line-height: .95;
+}
+
+.visit-page .vp-safety-heading h2 em {
+    color: #a17b3c;
+}
+
+.visit-page .vp-safety-heading p {
+    max-width: 350px;
+    color: var(--vp-muted);
+    font-size: 11px;
+    line-height: 2;
+}
+
+.visit-page .vp-tips {
+    border-top: 1px solid var(--vp-border);
+}
+
+.visit-page .vp-tip {
+    display: grid;
+    grid-template-columns: 42px 1fr 20px;
+    align-items: start;
+    gap: 20px;
+    padding: 23px 0;
+    border-bottom: 1px solid var(--vp-border);
+}
+
+.visit-page .vp-tip-number {
+    padding-top: 4px;
+    color: #a17b3c;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.visit-page .vp-tip h3 {
+    margin: 0 0 8px;
+    color: var(--vp-green);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.visit-page .vp-tip p {
+    margin: 0;
+    color: var(--vp-muted);
+    font-size: 10px;
+    line-height: 1.9;
+}
+
+.visit-page .vp-tip-arrow {
+    color: var(--vp-gold);
+    font-size: 16px;
+}
+
+/* =========================================================
+   FINAL CALL TO ACTION
+========================================================= */
+
+.visit-page .vp-final {
+    position: relative;
+    display: flex;
+    min-height: 480px;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 7%;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg, rgba(16, 43, 33, .94), rgba(16, 43, 33, .78)),
+        url("/assets/images/hero-ethiopia2.jpg") center 48% / cover no-repeat;
+    text-align: center;
+}
+
+.visit-page .vp-final-content {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+}
+
+.visit-page .vp-final .vp-eyebrow {
+    justify-content: center;
+}
+
+.visit-page .vp-final h2 {
+    margin: 23px 0 18px;
+    color: #fff;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(52px, 6.5vw, 83px);
+    font-weight: 500;
+    line-height: .94;
+}
+
+.visit-page .vp-final h2 em {
+    color: var(--vp-gold-light);
+}
+
+.visit-page .vp-final p {
+    max-width: 560px;
+    margin: 0 auto 30px;
+    color: rgba(255, 255, 255, .75);
+    font-size: 11px;
+    line-height: 2;
+}
+
+.visit-page .vp-final .vp-button {
+    margin: 0 auto;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1050px) {
+    .visit-page .vp-hero {
+        grid-template-columns: 1fr .8fr;
     }
 
-    .visit-hero-content {
-        width: calc(100% - 70px);
+    .visit-page .vp-hero-copy {
+        padding-left: 6%;
     }
 
-    .visit-introduction {
+    .visit-page .vp-intro {
+        grid-template-columns: .5fr 1.5fr;
+        gap: 30px;
+    }
+
+    .visit-page .vp-intro-aside {
+        grid-column: 2;
+        max-width: 350px;
+    }
+
+    .visit-page .vp-safety {
+        gap: 40px;
+    }
+}
+
+@media (max-width: 760px) {
+    .visit-page .vp-hero {
+        display: flex;
+        min-height: auto;
+        flex-direction: column;
+    }
+
+    .visit-page .vp-hero-copy {
+        min-height: 500px;
+        padding: 85px 7% 65px;
+    }
+
+    .visit-page .vp-hero-copy h1 {
+        font-size: clamp(58px, 13vw, 82px);
+    }
+
+    .visit-page .vp-hero-visual {
+        min-height: 350px;
+        height: 350px;
+    }
+
+    .visit-page .vp-hero-visual::after {
+        background: linear-gradient(0deg, rgba(13, 24, 18, .35), transparent 65%);
+    }
+
+    .visit-page .vp-hero-bottom {
+        position: relative;
+        padding: 16px 6%;
+        gap: 15px;
+        font-size: 8px;
+    }
+
+    .visit-page .vp-intro {
         grid-template-columns: 1fr;
-        gap: 25px;
-        padding: 85px 7%;
+        gap: 22px;
+        padding: 75px 7%;
     }
 
-    .visit-essential-grid {
+    .visit-page .vp-intro-aside {
+        grid-column: auto;
+    }
+
+    .visit-page .vp-guide {
+        padding: 75px 6%;
+    }
+
+    .visit-page .vp-section-heading {
+        display: block;
+    }
+
+    .visit-page .vp-section-heading > p {
+        margin-top: 18px;
+    }
+
+    .visit-page .vp-guide-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .visit-seasons {
+    .visit-page .vp-guide-card {
+        min-height: 270px;
+        padding: 23px;
+    }
+
+    .visit-page .vp-seasons {
         grid-template-columns: 1fr;
     }
 
-    .visit-season-image {
-        min-height: 460px;
+    .visit-page .vp-season-photo {
+        min-height: 370px;
+        height: 370px;
     }
 
-    .visit-season-content {
-        padding: 80px 7%;
+    .visit-page .vp-season-content {
+        padding: 70px 7%;
     }
 
-    .visit-transport-grid {
+    .visit-page .vp-transport {
+        padding: 75px 6%;
+    }
+
+    .visit-page .vp-transport-grid {
         grid-template-columns: 1fr;
     }
 
-    .visit-transport-card p {
+    .visit-page .vp-transport-card {
         min-height: auto;
     }
 
-    .visit-safety {
-        grid-template-columns: 1fr;
-        gap: 45px;
-        padding: 90px 7%;
-    }
-
-    .visit-culture {
+    .visit-page .vp-culture {
         grid-template-columns: 1fr;
     }
 
-    .visit-culture-image {
-        min-height: 460px;
+    .visit-page .vp-culture-image {
+        min-height: 360px;
+        height: 360px;
     }
 
-    .visit-culture-content {
+    .visit-page .vp-culture-copy {
+        padding: 65px 7%;
+    }
+
+    .visit-page .vp-safety {
+        grid-template-columns: 1fr;
+        gap: 35px;
         padding: 75px 7%;
+    }
+
+    .visit-page .vp-final {
+        min-height: 420px;
+        padding: 65px 7%;
     }
 }
 
-/* =========================================================
-   MOBILE
-   ========================================================= */
-
-@media (max-width: 600px) {
-    .visit-hero {
-        min-height: 620px;
-        height: 82svh;
-        max-height: 780px;
-    }
-
-    .visit-hero-image {
-        background-position: 58% center;
-    }
-
-    .visit-hero-overlay {
-        background:
-            linear-gradient(
-                90deg,
-                rgba(9, 16, 12, 0.82),
-                rgba(9, 16, 12, 0.32)
-            ),
-            linear-gradient(
-                0deg,
-                rgba(9, 16, 12, 0.50),
-                transparent 70%
-            );
-    }
-
-    .visit-hero-content {
-        width: calc(100% - 42px);
-        padding: 80px 0;
-    }
-
-    .visit-hero h1 {
-        font-size: clamp(49px, 13vw, 70px);
-        letter-spacing: -1px;
-    }
-
-    .visit-hero-content > p {
-        max-width: 330px;
-        font-size: 12px;
-    }
-
-    .visit-hero-bottom {
-        right: 21px;
-        bottom: 22px;
-        left: 21px;
-        font-size: 8px;
-        letter-spacing: 1px;
-    }
-
-    .visit-introduction {
-        padding: 75px 23px;
-    }
-
-    .visit-intro-content h2,
-    .visit-section-heading h2,
-    .visit-season-content h2,
-    .visit-transport-heading h2,
-    .visit-safety-heading h2,
-    .visit-culture-content h2 {
-        font-size: 43px;
-    }
-
-    .visit-essentials {
-        padding: 75px 20px;
-    }
-
-    .visit-section-heading {
-        display: block;
-        margin-bottom: 35px;
-    }
-
-    .visit-section-heading > p {
-        margin-top: 20px;
-    }
-
-    .visit-essential-grid {
+@media (max-width: 460px) {
+    .visit-page .vp-guide-grid {
         grid-template-columns: 1fr;
     }
 
-    .visit-essential-card {
-        min-height: auto;
-        padding: 27px;
+    .visit-page .vp-guide-card {
+        min-height: 235px;
     }
 
-    .visit-card-top {
-        margin-bottom: 22px;
+    .visit-page .vp-hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
     }
 
-    .visit-essential-card p {
-        min-height: auto;
+    .visit-page .vp-hero-bottom {
+        flex-direction: column;
     }
 
-    .visit-season-image {
-        min-height: 330px;
-    }
-
-    .visit-season-content {
-        padding: 70px 24px;
-    }
-
-    .visit-transport {
-        padding: 75px 20px;
-    }
-
-    .visit-transport-heading {
-        margin-bottom: 35px;
-    }
-
-    .visit-transport-card {
-        padding: 30px 25px;
-    }
-
-    .visit-safety {
-        padding: 75px 23px;
-    }
-
-    .visit-tip {
-        grid-template-columns: 28px 1fr 15px;
+    .visit-page .vp-tip {
+        grid-template-columns: 30px 1fr 15px;
         gap: 12px;
     }
 
-    .visit-tip h3 {
-        font-size: 23px;
-    }
-
-    .visit-culture-image {
-        min-height: 330px;
-    }
-
-    .visit-culture-content {
-        padding: 70px 24px;
-    }
-
-    .visit-cta {
-        min-height: 480px;
-        padding: 75px 22px;
-    }
-
-    .visit-cta h2 {
+    .visit-page .vp-season-content h2 {
         font-size: 49px;
-    }
-
-    .visit-cta-actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .visit-primary-button,
-    .visit-secondary-button {
-        width: 100%;
     }
 }
 
-/* =========================================================
-   ACCESSIBILITY
-   ========================================================= */
-
 @media (prefers-reduced-motion: reduce) {
-    .visit-hero-image,
-    .visit-hero-content {
-        animation: none;
+    .visit-page *,
+    .visit-page *::before,
+    .visit-page *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* =========================================================
+   PLAN YOUR VISIT — READABILITY IMPROVEMENTS
+========================================================= */
+
+.visit-page {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Small section labels */
+.visit-page .vp-eyebrow {
+    font-size: 12px;
+    letter-spacing: 2.2px;
+}
+
+/* Main hero */
+.visit-page .vp-hero-copy > p {
+    max-width: 520px;
+    font-size: 16px;
+    line-height: 2;
+}
+
+.visit-page .vp-hero-copy h1 {
+    font-size: clamp(68px, 7vw, 104px);
+}
+
+.visit-page .vp-button {
+    min-height: 60px;
+    padding: 0 30px;
+    font-size: 12px;
+}
+
+/* Introduction */
+.visit-page .vp-intro-copy p,
+.visit-page .vp-intro-aside span {
+    font-size: 15px;
+    line-height: 2;
+}
+
+.visit-page .vp-intro-index {
+    font-size: 12px;
+}
+
+/* Section headings */
+.visit-page .vp-section-heading h2,
+.visit-page .vp-transport-intro h2 {
+    font-size: clamp(48px, 5vw, 70px);
+}
+
+.visit-page .vp-section-heading > p,
+.visit-page .vp-transport-intro p {
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* Travel guide cards */
+.visit-page .vp-guide-number {
+    font-size: 12px;
+}
+
+.visit-page .vp-guide-mark {
+    font-size: 38px;
+}
+
+.visit-page .vp-guide-card h3 {
+    font-size: 34px;
+}
+
+.visit-page .vp-guide-card p {
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.visit-page .vp-guide-card a {
+    font-size: 11px;
+}
+
+/* Seasons */
+.visit-page .vp-season-intro {
+    font-size: 15px;
+    line-height: 2;
+}
+
+.visit-page .vp-season-item span {
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.visit-page .vp-season-item h3 {
+    font-size: 30px;
+}
+
+.visit-page .vp-season-item p {
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* Transportation */
+.visit-page .vp-transport-card h3 {
+    font-size: 34px;
+}
+
+.visit-page .vp-transport-card p {
+    font-size: 14px;
+    line-height: 2;
+}
+
+.visit-page .vp-transport-tag {
+    font-size: 10px;
+}
+
+/* Culture */
+.visit-page .vp-culture-copy p {
+    font-size: 15px;
+    line-height: 2;
+}
+
+.visit-page .vp-culture-link {
+    font-size: 11px;
+}
+
+/* Safety and travel tips */
+.visit-page .vp-safety-heading p {
+    font-size: 15px;
+    line-height: 2;
+}
+
+.visit-page .vp-tip-number {
+    font-size: 12px;
+}
+
+.visit-page .vp-tip h3 {
+    font-size: 29px;
+}
+
+.visit-page .vp-tip p {
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* Final section */
+.visit-page .vp-final h2 {
+    font-size: clamp(58px, 6.5vw, 88px);
+}
+
+.visit-page .vp-final p {
+    font-size: 15px;
+    line-height: 2;
+}
+
+/* Mobile readability */
+@media (max-width: 760px) {
+    .visit-page .vp-hero-copy > p,
+    .visit-page .vp-intro-copy p,
+    .visit-page .vp-intro-aside span,
+    .visit-page .vp-section-heading > p,
+    .visit-page .vp-season-intro,
+    .visit-page .vp-season-item p,
+    .visit-page .vp-transport-card p,
+    .visit-page .vp-culture-copy p,
+    .visit-page .vp-safety-heading p,
+    .visit-page .vp-tip p,
+    .visit-page .vp-final p {
+        font-size: 15px;
     }
 
-    .visit-essential-card,
-    .visit-transport-card,
-    .visit-season-image img,
-    .visit-culture-image img,
-    .visit-primary-button,
-    .visit-secondary-button {
-        transition: none;
+    .visit-page .vp-guide-card p {
+        font-size: 14px;
     }
 
-    html {
-        scroll-behavior: auto;
+    .visit-page .vp-guide-card h3 {
+        font-size: 31px;
+    }
+
+    .visit-page .vp-season-item h3 {
+        font-size: 28px;
+    }
+
+    .visit-page .vp-tip h3 {
+        font-size: 27px;
+    }
+
+    .visit-page .vp-hero-bottom {
+        font-size: 9px;
+        line-height: 1.8;
+    }
+}
+
+@media (max-width: 460px) {
+    .visit-page .vp-guide-card p,
+    .visit-page .vp-transport-card p,
+    .visit-page .vp-tip p {
+        font-size: 14px;
+    }
+
+    .visit-page .vp-eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.8px;
+    }
+
+    .visit-page .vp-hero-copy h1 {
+        font-size: 64px;
+    }
+}
+
+/* =====================================================
+   PLAN YOUR VISIT — SVG ICON SYSTEM
+===================================================== */
+
+.visit-page .vp-guide-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.visit-page .vp-guide-icon {
+    display: block;
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+    filter: brightness(0) saturate(100%)
+        invert(68%) sepia(31%) saturate(550%)
+        hue-rotate(5deg) brightness(92%);
+    transition: transform 0.3s ease;
+}
+
+.visit-page .vp-guide-card:hover .vp-guide-icon {
+    transform: translateY(-3px) scale(1.08);
+}
+
+.visit-page .vp-transport-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+}
+
+.visit-page .vp-transport-icon img {
+    display: block;
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+    filter: brightness(0) saturate(100%)
+        invert(68%) sepia(31%) saturate(550%)
+        hue-rotate(5deg) brightness(92%);
+    transition: transform 0.3s ease;
+}
+
+.visit-page .vp-transport-card:hover .vp-transport-icon img {
+    transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+    .visit-page .vp-guide-icon {
+        width: 23px;
+        height: 23px;
+    }
+
+    .visit-page .vp-transport-icon {
+        width: 42px;
+        height: 42px;
     }
 }

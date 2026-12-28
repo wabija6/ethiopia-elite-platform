@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Services\Authentication;
 
 use App\Repositories\UserRepository;
+use InvalidArgumentException;
+use PDOException;
 use RuntimeException;
 
 final class AuthService
@@ -14,6 +16,71 @@ final class AuthService
     public function __construct(?UserRepository $users = null)
     {
         $this->users = $users ?? new UserRepository();
+    }
+
+    /**
+     * Register a new customer account.
+     *
+     * Returns:
+     * registered, email_exists, invalid_input.
+     */
+    public function registerCustomer(
+        string $name,
+        string $email,
+        string $password
+    ): string {
+        $name = trim($name);
+        $email = strtolower(trim($email));
+
+        if (
+            $name === '' ||
+            mb_strlen($name) > 180 ||
+            !filter_var($email, FILTER_VALIDATE_EMAIL) ||
+            strlen($email) > 255 ||
+            strlen($password) < 8 ||
+            strlen($password) > 4096
+        ) {
+            return 'invalid_input';
+        }
+
+        if ($this->users->findByEmail($email) !== null) {
+            return 'email_exists';
+        }
+
+        $passwordHash = password_hash(
+            $password,
+            PASSWORD_DEFAULT
+        );
+
+        if ($passwordHash === false) {
+            throw new RuntimeException(
+                'Unable to securely hash the customer password.'
+            );
+        }
+
+        try {
+            $this->users->create(
+                $name,
+                $email,
+                $passwordHash,
+                'customer',
+                'active'
+            );
+
+            return 'registered';
+
+        } catch (PDOException $exception) {
+
+            // Protect against duplicate registrations submitted
+            // simultaneously for the same email address.
+            if ($exception->getCode() === '23000') {
+                return 'email_exists';
+            }
+
+            throw $exception;
+        } catch (InvalidArgumentException $exception) {
+            return 'invalid_input';
+        }
     }
 
     /**
@@ -41,8 +108,6 @@ final class AuthService
         $user = $this->users->findByEmail($email);
 
         if ($user === null) {
-            // Perform a password verification even for unknown emails
-            // to reduce timing differences between account states.
             password_verify(
                 $password,
                 '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.'
@@ -53,7 +118,6 @@ final class AuthService
 
         $this->users->clearExpiredLock((int) $user['id']);
 
-        // Refresh the account after clearing an expired lock.
         $user = $this->users->findById((int) $user['id']);
 
         if ($user === null) {
@@ -95,16 +159,25 @@ final class AuthService
                 );
             }
 
-            // Update is handled by the repository.
             $this->users->updatePasswordHash(
                 (int) $user['id'],
                 $newHash
             );
         }
 
-        if (!$this->users->recordSuccessfulLogin((int) $user['id'])) {
-            return 'account_inactive';
-        }
+try {
+    if (!$this->users->recordSuccessfulLogin((int) $user['id'])) {
+        error_log(
+            'Login activity could not be recorded for user ID ' .
+            (int) $user['id']
+        );
+    }
+} catch (\Throwable $exception) {
+    error_log(
+        'Login activity update failed: ' .
+        $exception->getMessage()
+    );
+}
 
         if (session_status() !== PHP_SESSION_ACTIVE) {
             throw new RuntimeException(

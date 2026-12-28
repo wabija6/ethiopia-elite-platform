@@ -1,0 +1,312 @@
+
+.partner-tours-page {
+    color: #202a24;
+    padding: 8px 0 36px;
+    font-family: Montserrat, Arial, sans-serif;
+}
+
+.partner-tours-heading,
+.partner-tours-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.partner-tours-eyebrow {
+    color: #a17d42;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.partner-tours-heading h1 {
+    margin: 8px 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(32px, 4vw, 43px);
+    color: #173d32;
+}
+
+.partner-tours-heading p,
+.partner-tours-section-heading p {
+    color: #777c76;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.partner-tours-create,
+.partner-tour-manage {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 19px;
+    border-radius: 7px;
+    background: #173d32;
+    color: #fff !important;
+    text-decoration: none !important;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .25s ease;
+}
+
+.partner-tours-create:hover,
+.partner-tour-manage:hover {
+    background: #b18b4b;
+    transform: translateY(-2px);
+}
+
+.partner-tours-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin: 30px 0 38px;
+}
+
+.partner-tours-stat {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 21px;
+    background: #fff;
+    border: 1px solid #eeeae1;
+    border-radius: 10px;
+    box-shadow: 0 5px 22px rgba(30, 43, 35, .035);
+}
+
+.partner-tours-stat-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    border-radius: 10px;
+    background: #f4efe4;
+    color: #a17d42;
+    font-size: 21px;
+}
+
+.partner-tours-stat-label {
+    display: block;
+    color: #777c76;
+    font-size: 10px;
+    margin-bottom: 5px;
+}
+
+.partner-tours-stat strong {
+    color: #173d32;
+    font-size: 24px;
+}
+
+.partner-tours-section-heading {
+    margin-bottom: 17px;
+}
+
+.partner-tours-section-heading h2 {
+    color: #173d32;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 27px;
+    margin: 0 0 4px;
+}
+
+.partner-tours-total {
+    color: #777c76;
+    font-size: 11px;
+}
+
+.partner-tours-list {
+    display: grid;
+    gap: 13px;
+}
+
+.partner-tour-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #eeeae1;
+    border-radius: 10px;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.partner-tour-card:hover {
+    border-color: #d7c49d;
+    box-shadow: 0 8px 25px rgba(30, 43, 35, .05);
+}
+
+.partner-tour-card-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 10px;
+}
+
+.partner-tour-type,
+.partner-tour-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 30px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .3px;
+}
+
+.partner-tour-type {
+    background: #f3efe6;
+    color: #94713c;
+}
+
+.partner-tour-status {
+    background: #f0f0ed;
+    color: #686d67;
+}
+
+.status-approved {
+    background: #e8f3eb;
+    color: #287044;
+}
+
+.status-submitted,
+.status-under_review {
+    background: #fff3df;
+    color: #98651e;
+}
+
+.status-rejected,
+.status-suspended {
+    background: #fbe9e7;
+    color: #a23d35;
+}
+
+.status-needs_information {
+    background: #f1eafa;
+    color: #704c99;
+}
+
+.partner-tour-card h3 {
+    margin: 0 0 15px;
+    color: #173d32;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.partner-tour-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 25px;
+}
+
+.partner-tour-details span {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: #656d66;
+    font-size: 11px;
+}
+
+.partner-tour-details strong {
+    color: #9a8052;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.partner-tour-card-actions {
+    flex: 0 0 auto;
+}
+
+.partner-tour-manage {
+    padding: 11px 14px;
+    font-size: 10px;
+}
+
+.partner-tours-empty {
+    padding: 55px 25px;
+    text-align: center;
+    background: #fff;
+    border: 1px dashed #d9d0bf;
+    border-radius: 12px;
+}
+
+.partner-tours-empty-icon {
+    color: #b18b4b;
+    font-size: 38px;
+}
+
+.partner-tours-empty h2 {
+    color: #173d32;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 28px;
+}
+
+.partner-tours-empty p {
+    max-width: 470px;
+    margin: 0 auto 22px;
+    color: #777c76;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.partner-tours-note {
+    margin-top: 25px;
+    padding: 17px 20px;
+    background: #f6f3ec;
+    border-left: 3px solid #b18b4b;
+    border-radius: 5px;
+}
+
+.partner-tours-note strong {
+    color: #173d32;
+    font-size: 12px;
+}
+
+.partner-tours-note p {
+    margin: 6px 0 0;
+    color: #777c76;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+    .partner-tours-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .partner-tours-stat-grid {
+        gap: 9px;
+    }
+
+    .partner-tours-stat {
+        padding: 14px 11px;
+        gap: 9px;
+    }
+
+    .partner-tours-stat-icon {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+        font-size: 17px;
+    }
+
+    .partner-tour-card {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 17px;
+    }
+
+    .partner-tour-card-actions,
+    .partner-tour-manage {
+        width: 100%;
+    }
+
+    .partner-tour-details {
+        gap: 13px 18px;
+    }
+}

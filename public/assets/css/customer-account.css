@@ -1,0 +1,672 @@
+
+/* ==========================================================================
+   ETHIOPIA ÉLITE
+   PREMIUM CUSTOMER ACCOUNT DASHBOARD
+   ========================================================================== */
+
+.customer-account-page {
+    --account-forest: #173d32;
+    --account-forest-deep: #102b24;
+    --account-gold: #c6a15b;
+    --account-gold-light: #e5cc91;
+    --account-ivory: #f7f4ed;
+    --account-white: #ffffff;
+    --account-text: #242923;
+    --account-muted: #85877f;
+    --account-border: rgba(30, 48, 39, 0.10);
+
+    width: 100%;
+    min-height: 85vh;
+    padding: 65px 5%;
+    background: var(--account-ivory);
+    color: var(--account-text);
+    font-family: "Montserrat", sans-serif;
+}
+
+.customer-account-page *,
+.customer-account-page *::before,
+.customer-account-page *::after {
+    box-sizing: border-box;
+}
+
+.customer-account-container {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   WELCOME HEADER
+   -------------------------------------------------------------------------- */
+
+.account-welcome {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 280px;
+    padding: 55px 65px;
+    margin-bottom: 38px;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            110deg,
+            rgba(16, 43, 36, 0.98),
+            rgba(23, 61, 50, 0.93)
+        );
+    color: var(--account-white);
+}
+
+.account-welcome::before {
+    position: absolute;
+    top: -180px;
+    right: 12%;
+    width: 450px;
+    height: 450px;
+    border: 1px solid rgba(229, 204, 145, 0.15);
+    border-radius: 50%;
+    content: "";
+}
+
+.account-welcome::after {
+    position: absolute;
+    top: -110px;
+    right: 4%;
+    width: 320px;
+    height: 320px;
+    border: 1px solid rgba(229, 204, 145, 0.12);
+    border-radius: 50%;
+    content: "";
+}
+
+.account-welcome-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+}
+
+.account-eyebrow {
+    display: block;
+    margin-bottom: 13px;
+    color: var(--account-gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.account-welcome h1 {
+    margin: 0 0 18px;
+    color: var(--account-white);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(38px, 5vw, 60px);
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.account-welcome h1 span {
+    color: var(--account-gold-light);
+}
+
+.account-welcome-content > p {
+    max-width: 580px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.account-welcome-decoration {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    padding-right: 20px;
+    color: rgba(255, 255, 255, 0.18);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    letter-spacing: 5px;
+}
+
+.account-welcome-decoration span {
+    font-size: 17px;
+}
+
+.account-welcome-decoration strong {
+    color: rgba(229, 204, 145, 0.55);
+    font-size: 43px;
+    font-weight: 500;
+    letter-spacing: 7px;
+}
+
+/* --------------------------------------------------------------------------
+   DASHBOARD GRID
+   -------------------------------------------------------------------------- */
+
+.account-dashboard-grid {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: start;
+    gap: 30px;
+}
+
+/* --------------------------------------------------------------------------
+   SIDEBAR
+   -------------------------------------------------------------------------- */
+
+.account-sidebar {
+    padding: 30px 24px;
+    background: var(--account-white);
+    border: 1px solid var(--account-border);
+}
+
+.account-profile {
+    padding-bottom: 28px;
+    text-align: center;
+    border-bottom: 1px solid var(--account-border);
+}
+
+.account-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 16px;
+    border: 1px solid var(--account-gold);
+    border-radius: 50%;
+    background: var(--account-forest);
+    color: var(--account-gold-light);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 36px;
+}
+
+.account-profile h2 {
+    margin: 0 0 7px;
+    color: var(--account-forest-deep);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.account-profile p {
+    overflow-wrap: anywhere;
+    margin: 0 0 15px;
+    color: var(--account-muted);
+    font-size: 10px;
+}
+
+.account-member-label {
+    display: inline-block;
+    padding: 7px 12px;
+    background: #f4f0e6;
+    color: #8b713e;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+/* --------------------------------------------------------------------------
+   SIDEBAR NAVIGATION
+   -------------------------------------------------------------------------- */
+
+.account-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 25px 0;
+}
+
+.account-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 12px;
+    border-left: 2px solid transparent;
+    color: #686c64;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        color 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.account-nav-link span {
+    color: var(--account-gold);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.account-nav-link:hover,
+.account-nav-link.active {
+    border-left-color: var(--account-gold);
+    background: #f6f3ec;
+    color: var(--account-forest);
+}
+
+.account-logout-form {
+    padding-top: 20px;
+    border-top: 1px solid var(--account-border);
+}
+
+.account-logout-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 13px 12px;
+    border: 0;
+    background: transparent;
+    color: #9a4b3e;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: left;
+    transition: background 0.25s ease;
+}
+
+.account-logout-button:hover {
+    background: #fbf0ed;
+}
+
+.account-logout-button span {
+    font-size: 17px;
+}
+
+/* --------------------------------------------------------------------------
+   MAIN CONTENT
+   -------------------------------------------------------------------------- */
+
+.account-main {
+    min-width: 0;
+}
+
+.account-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.account-section-heading h2 {
+    margin: 0;
+    color: var(--account-forest-deep);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 31px;
+    font-weight: 600;
+}
+
+.account-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    background: #eaf2eb;
+    color: #356b42;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.account-status span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4d9a5d;
+}
+
+/* --------------------------------------------------------------------------
+   FEATURE CARD
+   -------------------------------------------------------------------------- */
+
+.account-feature-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 310px;
+    padding: 45px;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(13, 35, 29, 0.96) 0%,
+            rgba(17, 43, 35, 0.88) 55%,
+            rgba(17, 43, 35, 0.40) 100%
+        ),
+        url("/assets/images/hero-ethiopia1.jpg") center 48% / cover no-repeat;
+    color: var(--account-white);
+}
+
+.account-feature-card::after {
+    position: absolute;
+    right: -70px;
+    bottom: -170px;
+    width: 360px;
+    height: 360px;
+    border: 1px solid rgba(229, 204, 145, 0.25);
+    border-radius: 50%;
+    content: "";
+}
+
+.account-feature-content {
+    position: relative;
+    z-index: 2;
+    max-width: 520px;
+}
+
+.account-feature-eyebrow {
+    display: block;
+    margin-bottom: 15px;
+    color: var(--account-gold-light);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.account-feature-content h2 {
+    margin: 0 0 14px;
+    color: var(--account-white);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(29px, 3.5vw, 43px);
+    font-weight: 500;
+    line-height: 1.15;
+}
+
+.account-feature-content p {
+    max-width: 460px;
+    margin: 0 0 25px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.account-primary-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+    padding: 14px 19px;
+    background: var(--account-gold);
+    color: #18251d;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+.account-primary-link:hover {
+    transform: translateY(-2px);
+    background: var(--account-gold-light);
+}
+
+.account-primary-link span {
+    font-size: 17px;
+}
+
+/* --------------------------------------------------------------------------
+   QUICK ACCESS CARDS
+   -------------------------------------------------------------------------- */
+
+.account-quick-section {
+    margin-top: 38px;
+}
+
+.account-quick-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.account-quick-card {
+    position: relative;
+    display: flex;
+    min-height: 195px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 20px;
+    overflow: hidden;
+    border: 1px solid var(--account-border);
+    background: var(--account-white);
+    color: var(--account-text);
+    text-decoration: none;
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.account-quick-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--account-gold);
+    box-shadow: 0 14px 30px rgba(22, 48, 37, 0.08);
+}
+
+.account-card-number {
+    margin-bottom: 19px;
+    color: var(--account-gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.account-quick-card h3 {
+    margin: 0 0 9px;
+    color: var(--account-forest);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.account-quick-card p {
+    max-width: 210px;
+    margin: 0;
+    color: var(--account-muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.account-card-arrow {
+    position: absolute;
+    right: 19px;
+    bottom: 17px;
+    color: var(--account-gold);
+    font-size: 20px;
+    transition: transform 0.25s ease;
+}
+
+.account-quick-card:hover .account-card-arrow {
+    transform: translate(3px, -3px);
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE — TABLETS
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1050px) {
+
+    .customer-account-page {
+        padding: 45px 4%;
+    }
+
+    .account-dashboard-grid {
+        grid-template-columns: 235px minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .account-welcome {
+        padding: 45px;
+    }
+
+    .account-quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE — MOBILE
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 700px) {
+
+    .customer-account-page {
+        padding: 28px 16px 45px;
+    }
+
+    .account-welcome {
+        min-height: auto;
+        padding: 38px 25px;
+        margin-bottom: 25px;
+    }
+
+    .account-welcome-decoration {
+        display: none;
+    }
+
+    .account-welcome h1 {
+        font-size: 42px;
+    }
+
+    .account-welcome-content > p {
+        font-size: 11px;
+    }
+
+    .account-dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .account-sidebar {
+        padding: 25px 20px;
+    }
+
+    .account-navigation {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .account-nav-link {
+        gap: 8px;
+        padding: 12px 8px;
+        font-size: 9px;
+    }
+
+    .account-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .account-section-heading h2 {
+        font-size: 27px;
+    }
+
+    .account-feature-card {
+        min-height: 330px;
+        padding: 30px 24px;
+        background-position: center;
+    }
+
+    .account-feature-content h2 {
+        font-size: 34px;
+    }
+
+    .account-quick-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .account-quick-card {
+        min-height: 165px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .account-welcome h1 {
+        font-size: 35px;
+    }
+
+    .account-navigation {
+        grid-template-columns: 1fr;
+    }
+
+    .account-feature-content h2 {
+        font-size: 29px;
+    }
+
+}
+
+/* Customer account navigation */
+.site-header.site-header-bookings {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 9999 !important;
+    width: 100%;
+    background: rgba(20, 45, 38, .98) !important;
+    border-bottom: 1px solid rgba(199, 168, 121, .35);
+    box-shadow: 0 5px 22px rgba(0, 0, 0, .16);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.site-header-bookings .brand,
+.site-header-bookings .brand-name,
+.site-header-bookings .brand-symbol,
+.site-header-bookings .nav-link,
+.site-header-bookings .discover-trigger,
+.site-header-bookings .nav-plan-button,
+.site-header-bookings .mobile-navigation-actions a {
+    color: #fff !important;
+}
+
+.site-header-bookings .brand-name strong,
+.site-header-bookings .nav-link:hover,
+.site-header-bookings .nav-link.is-active {
+    color: #e5cc91 !important;
+}
+
+.site-header-bookings .navigation-glass {
+    background: rgba(255, 255, 255, .10) !important;
+    border: 1px solid rgba(255, 255, 255, .18) !important;
+}
+
+.site-header-bookings .nav-auth-login {
+    color: #fff !important;
+    border-color: rgba(255, 255, 255, .55) !important;
+}
+
+.site-header-bookings .nav-auth-register {
+    color: #142d26 !important;
+    background: #c7a879 !important;
+}
+
+.site-header-bookings .nav-account-button {
+    color: #fff !important;
+    background: #23483c !important;
+    border-color: #c7a879 !important;
+}
+
+.site-header-bookings .nav-search-icon,
+.site-header-bookings .nav-plan-icon,
+.site-header-bookings .header-action-icon {
+    filter: brightness(0) invert(1);
+}
+
+.site-header-bookings .nav-plan-button {
+    background: rgba(255, 255, 255, .10) !important;
+    border-color: rgba(199, 168, 121, .65) !important;
+}
+
+.site-header-bookings .mobile-menu-toggle span {
+    background: #fff !important;
+}

@@ -16,6 +16,7 @@
 /storage/sessions/
 /storage/temporary/
 /storage/backups/
+/storage/payment-receipts/
 
 # User uploads
 /public/uploads/
@@ -55,5 +56,3 @@ desktop.ini
 
 # Generated documentation
 /site/
-
-/public/route-debug.php
