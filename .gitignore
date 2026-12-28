@@ -56,3 +56,5 @@ desktop.ini
 
 # Generated documentation
 /site/
+.vercel
+.env*
