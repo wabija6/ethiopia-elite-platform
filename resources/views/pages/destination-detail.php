@@ -175,7 +175,7 @@ foreach ($destinationGalleryCategories as $galleryCategory) {
             continue;
         }
 
-        $filename = basename(trim($categoryImage));
+        $filename = trim($categoryImage);
 
         if (
             $filename === ''
@@ -200,7 +200,7 @@ foreach ($destinationGalleryCategories as $galleryCategory) {
 */
 
 $featureImage = $destinationImage !== ''
-    ? basename($destinationImage)
+    ? $destinationImage
     : ($galleryImages[0]['file'] ?? '');
 
 /*
@@ -312,7 +312,7 @@ $existingRating = (int) (
             <img
                 class="destination-hero-image"
                 src="<?= $escape(
-                    $imageBasePath . basename($destinationImage)
+                    \App\Helpers\ImageUrl::resolve($destinationImage)
                 ) ?>"
                 alt="<?= $escape($destinationName) ?>"
                 fetchpriority="high"
@@ -485,7 +485,7 @@ $existingRating = (int) (
 
                             <img
                                 src="<?= $escape(
-                                    $imageBasePath . $galleryImage['file']
+                                    \App\Helpers\ImageUrl::resolve($galleryImage['file'])
                                 ) ?>"
                                 alt="<?= $escape($destinationName) ?> — <?= $escape($galleryImage['category']) ?>"
                                 loading="<?= $index < 2 ? 'eager' : 'lazy' ?>"
@@ -592,7 +592,7 @@ $existingRating = (int) (
 
                         <img
                             src="<?= $escape(
-                                $imageBasePath . $featureImage
+                               \App\Helpers\ImageUrl::resolve($featureImage)
                             ) ?>"
                             alt="<?= $escape(
                                 $destinationName
@@ -1615,7 +1615,7 @@ $existingRating = (int) (
 
                 <img
                     src="<?= $escape(
-                        $imageBasePath . basename($destinationImage)
+                        \App\Helpers\ImageUrl::resolve($destinationImage)
                     ) ?>"
                     alt=""
                     loading="lazy"

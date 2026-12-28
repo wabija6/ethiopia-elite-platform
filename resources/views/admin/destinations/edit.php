@@ -24,12 +24,9 @@ $value = static function (string $key) use ($oldInput, $destination): string {
 $destinationId = (int) ($destination['id'] ?? 0);
 
 $imageUrl = static function ($path): string {
-    $filename = basename((string) $path);
-
-    return $filename !== ''
-        ? '/assets/images/' . rawurlencode($filename)
-        : '';
+    return \App\Helpers\ImageUrl::resolve((string) $path);
 };
+
 
 $videoUrl = static function ($path): string {
     $filename = basename((string) $path);

@@ -222,18 +222,16 @@ class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'],
 
                                             <?php
 
-                                            $destinationImage = '/assets/images/' .
-                                                rawurlencode(
-                                                    (string) ($destination['image'] ?? '')
-                                                );
+                                    $destinationImage = \App\Helpers\ImageUrl::resolve(
+                                        (string) ($destination['image'] ?? ''),
+                                        '/assets/images/hero-ethiopia.jpg'
+                                    );
 
-                                            $galleryImages = array_map(
-                                                static fn ($image): string =>
-                                                    '/assets/images/' . rawurlencode(
-                                                        (string) $image
-                                                    ),
-                                                $destination['gallery'] ?? []
-                                            );
+                                    $galleryImages = array_map(
+                                        static fn ($image): string =>
+                                            \App\Helpers\ImageUrl::resolve((string) $image),
+                                        $destination['gallery'] ?? []
+                                    );
 
                                             $galleryJson = json_encode(
                                                 array_slice($galleryImages, 0, 3),
@@ -323,9 +321,9 @@ class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'],
                                         <img
                                             id="destination-preview-image"
                                             src="<?= $escape(
-                                                '/assets/images/' .
-                                                rawurlencode(
-                                                    (string) $featuredDestination['image']
+                                                \App\Helpers\ImageUrl::resolve(
+                                                    (string) ($featuredDestination['image'] ?? ''),
+                                                    '/assets/images/hero-ethiopia.jpg'
                                                 )
                                             ) ?>"
                                             alt="<?= $escape(
@@ -400,8 +398,7 @@ class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'],
 
                                             <img
                                                 src="<?= $escape(
-                                                    '/assets/images/' .
-                                                    rawurlencode((string) $image)
+                                                    \App\Helpers\ImageUrl::resolve((string) $image)
                                                 ) ?>"
                                                 alt=""
                                                 loading="lazy"

@@ -6,6 +6,8 @@ namespace App\Controllers\Admin;
 
 use App\Core\Csrf;
 use App\Core\Database;
+use App\Core\Env;
+use App\Services\Media\CloudinaryImageStorage;
 use App\Core\Request;
 use App\Core\Response;
 use App\Repositories\DestinationMediaRepository;
@@ -647,7 +649,40 @@ final class DestinationController
                 : '/public/assets/images'
         );
 
-        if (!is_dir($directory) && !mkdir($directory, 0755, true) && !is_dir($directory)) {
+        // Public images go to Cloudinary when credentials are configured.
+        // Videos and local development uploads remain on the local server.
+        if (
+            $kind === 'image' &&
+            Env::get('CLOUDINARY_CLOUD_NAME') &&
+            Env::get('CLOUDINARY_API_KEY') &&
+            Env::get('CLOUDINARY_API_SECRET')
+        ) {
+            $storage = new CloudinaryImageStorage();
+
+            $identifier = $storage->upload(
+                $temporaryPath,
+                'ethiopia-elite/destinations'
+            );
+
+            $this->uploadedFilesForCleanup[] = [
+                'type' => 'cloudinary',
+                'identifier' => $identifier,
+            ];
+
+            return $identifier;
+        }
+
+        $directory = BASE_PATH . (
+            $kind === 'video'
+                ? '/public/assets/videos'
+                : '/public/assets/images'
+        );
+
+        if (
+            !is_dir($directory) &&
+            !mkdir($directory, 0755, true) &&
+            !is_dir($directory)
+        ) {
             throw new \RuntimeException(
                 'The destination media directory could not be created.'
             );
@@ -665,7 +700,10 @@ final class DestinationController
             );
         }
 
-        $this->uploadedFilesForCleanup[] = $target;
+        $this->uploadedFilesForCleanup[] = [
+            'type' => 'local',
+            'path' => $target,
+        ];
 
         return $filename;
     }
@@ -789,8 +827,23 @@ final class DestinationController
      */
     private function cleanupUploadedFiles(): void
     {
-        foreach ($this->uploadedFilesForCleanup as $path) {
-            if (is_file($path)) {
+        foreach ($this->uploadedFilesForCleanup as $file) {
+            if (($file['type'] ?? '') === 'cloudinary') {
+                try {
+                    $storage = new CloudinaryImageStorage();
+                    $storage->delete($file['identifier']);
+                } catch (\Throwable $exception) {
+                    error_log(
+                        'Cloudinary cleanup failed: ' . $exception->getMessage()
+                    );
+                }
+
+                continue;
+            }
+
+            $path = $file['path'] ?? '';
+
+            if (is_string($path) && is_file($path)) {
                 @unlink($path);
             }
         }

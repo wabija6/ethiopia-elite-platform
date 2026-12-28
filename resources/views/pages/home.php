@@ -57,19 +57,9 @@ $getDestinationDescription = static function (array $destination): string {
 $getDestinationImage = static function (array $destination): string {
     $image = trim((string) ($destination['image'] ?? ''));
 
-    if ($image === '') {
-        return '/assets/images/hero-ethiopia.jpg';
-    }
-
-    // Preserve an existing absolute URL if the project uses one.
-    if (preg_match('~^https?://~i', $image)) {
-        return $image;
-    }
-
-    // Keep local destination images inside the public images directory.
-    $image = basename(str_replace('\\', '/', $image));
-
-    return '/assets/images/' . rawurlencode($image);
+    return $image !== ''
+        ? \App\Helpers\ImageUrl::resolve($image)
+        : '/assets/images/hero-ethiopia.jpg';
 };
 
 /*

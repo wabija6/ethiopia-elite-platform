@@ -10,13 +10,22 @@ final class Env
 
     public static function load(string $path): void
     {
-        if (!is_file($path) || !is_readable($path)) {
+        // A production deployment may supply variables directly
+        // through its hosting environment without a .env file.
+        if (!is_file($path)) {
+            return;
+        }
+
+        if (!is_readable($path)) {
             throw new \RuntimeException(
-                'Environment file is missing or unreadable.'
+                'Environment file is unreadable.'
             );
         }
 
-        $lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        $lines = file(
+            $path,
+            FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES
+        );
 
         if ($lines === false) {
             throw new \RuntimeException(
@@ -62,6 +71,21 @@ final class Env
         string $name,
         ?string $default = null
     ): ?string {
+        // Hosting environment variables take priority over .env.
+        $value = getenv($name);
+
+        if ($value !== false) {
+            return $value;
+        }
+
+        if (isset($_ENV[$name])) {
+            return (string) $_ENV[$name];
+        }
+
+        if (isset($_SERVER[$name])) {
+            return (string) $_SERVER[$name];
+        }
+
         return self::$variables[$name] ?? $default;
     }
 }

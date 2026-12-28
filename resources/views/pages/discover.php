@@ -236,7 +236,7 @@ $currencySymbols = [
 
                         <img
                             class="discover-destination-image"
-                            src="/assets/images/<?= $escape($image) ?>"
+                            src="<?= $escape(\App\Helpers\ImageUrl::resolve((string) $image)) ?>"
                             alt="<?= $escape($name) ?>"
                             loading="lazy"
                         >

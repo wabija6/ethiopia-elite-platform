@@ -532,7 +532,7 @@ body.admin-embedded .destination-back-link {
 
                                                 <?php if ($destinationImage !== ''): ?>
                                                     <img
-                                                        src="<?= $escape('/assets/images/' . basename(str_replace('\\', '/', $destinationImage))) ?>"
+                                                        src="<?= $escape(\App\Helpers\ImageUrl::resolve($destinationImage)) ?>"
                                                         alt="<?= $escape($destinationName) ?>"
                                                         loading="lazy"
                                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
