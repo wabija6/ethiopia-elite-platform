@@ -12,13 +12,14 @@ use App\Core\UpstashSessionHandler;
 // Load environment variables before initializing sessions.
 Env::load(BASE_PATH . '/.env');
 
-// Initialize PHP session storage using Upstash.
+// Detect the application environment.
+$isProduction = Env::get('APP_ENV') === 'production';
+
+// Initialize secure session settings.
 if (session_status() !== PHP_SESSION_ACTIVE) {
     ini_set('session.use_strict_mode', '1');
     ini_set('session.use_only_cookies', '1');
     ini_set('session.gc_maxlifetime', '1440');
-
-    $isProduction = Env::get('APP_ENV') === 'production';
 
     session_set_cookie_params([
         'lifetime' => 0,
@@ -31,9 +32,13 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
         'samesite' => 'Lax',
     ]);
 
-    $sessionHandler = new UpstashSessionHandler();
+    // Production uses Upstash.
+    // Local development uses PHP's default session storage.
+    if ($isProduction) {
+        $sessionHandler = new UpstashSessionHandler();
 
-    session_set_save_handler($sessionHandler, true);
+        session_set_save_handler($sessionHandler, true);
+    }
 
     session_start();
 }

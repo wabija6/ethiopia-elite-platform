@@ -1,11 +1,20 @@
-
 /* =========================================================
    ETHIOPIA ÉLITE
    SHARED PUBLIC DESIGN SYSTEM
    Forest Green • Warm Ivory • Ethiopian Gold
+   Light & Dark Appearance Support
    ========================================================= */
 
-:root {
+
+/* =========================================================
+   LIGHT THEME — DEFAULT
+   ========================================================= */
+
+:root,
+html[data-theme="light"] {
+
+    color-scheme: light;
+
     /* Primary brand palette */
     --elite-forest: #173D32;
     --elite-forest-deep: #102C25;
@@ -60,7 +69,53 @@
 
     --elite-transition:
         300ms cubic-bezier(0.22, 1, 0.36, 1);
+
 }
+
+
+/* =========================================================
+   DARK THEME
+   Deep Forest • Warm Gold • Soft Ivory Typography
+   ========================================================= */
+
+html[data-theme="dark"] {
+
+    color-scheme: dark;
+
+    /* Primary brand palette */
+    --elite-forest: #C6A15B;
+    --elite-forest-deep: #D6B875;
+    --elite-forest-light: #E3C98D;
+
+    /* Signature accent */
+    --elite-gold: #D7B56F;
+    --elite-gold-light: #E8D09B;
+    --elite-gold-dark: #B18B49;
+
+    /* Background palette */
+    --elite-ivory: #111914;
+    --elite-cream: #17221B;
+    --elite-white: #1D2A22;
+    --elite-surface: #24342A;
+
+    /* Typography */
+    --elite-charcoal: #F4F0E7;
+    --elite-text: #DEDCD2;
+    --elite-muted: #A6ADA3;
+    --elite-text-light: #FFFFFF;
+
+    /* Borders and shadows */
+    --elite-border: rgba(232, 225, 207, 0.13);
+    --elite-border-gold: rgba(215, 181, 111, 0.30);
+
+    --elite-shadow:
+        0 18px 55px rgba(0, 0, 0, 0.25);
+
+    --elite-shadow-strong:
+        0 24px 70px rgba(0, 0, 0, 0.42);
+
+}
+
 
 /* =========================================================
    GLOBAL BASE STYLES
@@ -83,7 +138,12 @@ body {
     line-height: var(--elite-body-line);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+
+    transition:
+        background-color 250ms ease,
+        color 250ms ease;
 }
+
 
 /* Consistent text rendering */
 
@@ -107,12 +167,14 @@ img {
     height: auto;
 }
 
+
 /* Accessible keyboard navigation */
 
 :focus-visible {
     outline: 3px solid var(--elite-gold);
     outline-offset: 4px;
 }
+
 
 /* Brand selection color */
 
@@ -121,28 +183,12 @@ img {
     color: var(--elite-white);
 }
 
+
 /* Consistent horizontal rules */
 
 hr {
     border: 0;
     border-top: 1px solid var(--elite-border);
-}
-
-/* Respect reduced-motion preferences */
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
 }
 
 
@@ -151,7 +197,10 @@ hr {
    Connect existing page palettes to the shared brand
    ========================================================= */
 
-:root {
+:root,
+html[data-theme="light"],
+html[data-theme="dark"] {
+
     /* Navigation compatibility */
     --elite-burgundy: var(--elite-forest);
     --elite-burgundy-dark: var(--elite-forest-deep);
@@ -176,7 +225,10 @@ hr {
     --bg-page: var(--elite-ivory);
     --bg-surface: var(--elite-white);
     --bg-subtle: var(--elite-surface);
-    --bg-stone: #E9E0D0;
+
+    --bg-stone:
+        #E9E0D0;
+
     --bg-dark: var(--elite-forest-deep);
     --bg-dark-elevated: var(--elite-forest);
 
@@ -188,9 +240,21 @@ hr {
     --accent-ochre-hover: var(--elite-forest-deep);
     --accent-gold: var(--elite-gold);
     --accent-gold-soft: var(--elite-gold-light);
+
 }
 
+
+/* Dark-mode legacy surface compatibility */
+
+html[data-theme="dark"] {
+
+    --bg-stone: #29362D;
+
+}
+
+
 /* Improve public navigation readability */
+
 .site-header {
     color: var(--elite-charcoal);
 }
@@ -199,7 +263,9 @@ hr {
     font-size: 14px;
 }
 
+
 /* Improve the default reading experience */
+
 body {
     font-size: 16px;
     line-height: 1.75;
@@ -212,6 +278,7 @@ body {
    ========================================================= */
 
 /* Prevent unwanted horizontal overflow */
+
 html,
 body {
     width: 100%;
@@ -219,12 +286,16 @@ body {
     overflow-x: hidden;
 }
 
+
 /* Hide vertical scrollbar — Firefox */
+
 html {
     scrollbar-width: none;
 }
 
+
 /* Hide scrollbars — Chrome, Edge and Safari */
+
 html::-webkit-scrollbar,
 body::-webkit-scrollbar {
     display: none;
@@ -232,22 +303,70 @@ body::-webkit-scrollbar {
     height: 0;
 }
 
+
 /* Preserve normal scrolling */
+
 body {
     overflow-y: auto;
     -ms-overflow-style: none;
 }
 
+
 /* Prevent media from exceeding the viewport */
+
 img,
 video,
 iframe {
     max-width: 100%;
 }
 
+
 /* Avoid accidental horizontal page expansion */
+
 *,
 *::before,
 *::after {
     box-sizing: border-box;
+}
+
+
+/* =========================================================
+   THEME TRANSITIONS
+   ========================================================= */
+
+body,
+.site-header,
+.navigation-glass,
+.discover-mega-menu,
+.destination-preview,
+.destination-list-panel,
+.nav-actions,
+.navigation-user-actions {
+    transition:
+        background-color 250ms ease,
+        border-color 250ms ease,
+        color 250ms ease,
+        box-shadow 250ms ease;
+}
+
+
+/* =========================================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
 }

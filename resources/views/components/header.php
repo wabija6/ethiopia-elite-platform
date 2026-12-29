@@ -21,6 +21,7 @@ $escape = static function (string $value): string {
  * Active navigation state.
  */
 $isHome = $currentPath === '/';
+
 $isDiscover = $currentPath === '/discover'
     || str_starts_with($currentPath, '/discover/');
 
@@ -31,7 +32,7 @@ $isAbout = $currentPath === '/about';
 $isContact = $currentPath === '/contact';
 
 /**
- * Destination data for the Discover mega-menu.
+ * Destination data for the desktop Discover mega-menu.
  */
 $destinations = $destinations ?? [];
 
@@ -44,23 +45,19 @@ $featuredDestination = $firstDestination !== null
 ?>
 
 <header
-class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'], true) ? 'site-header-bookings' : '' ?>"
+    class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'], true) ? 'site-header-bookings' : '' ?>"
     id="site-header"
 >
     <div class="header-inner">
 
-        <!-- =================================================
-             BRAND
-        ================================================== -->
+        <!-- BRAND -->
 
         <a
             href="/"
             class="brand"
             aria-label="ETHIOPIA ÉLITE Home"
         >
-
             <span class="brand-symbol" aria-hidden="true">
-
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 40 40"
@@ -96,21 +93,16 @@ class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'],
                         r="2.2"
                         fill="currentColor"
                     />
-
                 </svg>
-
             </span>
 
             <span class="brand-name">
                 ETHIOPIA <strong>ÉLITE</strong>
             </span>
-
         </a>
 
 
-        <!-- =================================================
-             MOBILE MENU BUTTON
-        ================================================== -->
+        <!-- MOBILE MENU BUTTON -->
 
         <button
             class="mobile-menu-toggle"
@@ -120,17 +112,13 @@ class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'],
             aria-expanded="false"
             aria-controls="primary-navigation"
         >
-
             <span></span>
             <span></span>
             <span></span>
-
         </button>
 
 
-        <!-- =================================================
-             CENTER GLASS NAVIGATION
-        ================================================== -->
+        <!-- MAIN NAVIGATION -->
 
         <nav
             class="primary-navigation"
@@ -139,7 +127,6 @@ class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'],
         >
 
             <div class="navigation-glass">
-
 
                 <!-- HOME -->
 
@@ -152,10 +139,21 @@ class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'],
                 </a>
 
 
-                <!-- DISCOVER -->
+                <!-- DISCOVER: MOBILE LINK -->
+
+                <a
+                    href="/discover"
+                    class="nav-link discover-mobile-link <?= $isDiscover ? 'is-active' : '' ?>"
+                    <?= $isDiscover ? 'aria-current="page"' : '' ?>
+                >
+                    Discover
+                </a>
+
+
+                <!-- DISCOVER: DESKTOP DROPDOWN -->
 
                 <div
-                    class="nav-item nav-item-discover"
+                    class="nav-item nav-item-discover discover-desktop-menu"
                     id="discover-navigation"
                 >
 
@@ -169,7 +167,7 @@ class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'],
                     </button>
 
 
-                    <!-- DISCOVER MEGA-MENU -->
+                    <!-- DESKTOP DISCOVER MEGA-MENU -->
 
                     <div
                         class="discover-mega-menu"
@@ -182,7 +180,6 @@ class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'],
                         <div class="mega-menu-heading">
 
                             <div>
-
                                 <span class="mega-eyebrow">
                                     EXPLORE ETHIOPIA
                                 </span>
@@ -190,7 +187,6 @@ class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'],
                                 <h2>
                                     Discover extraordinary places
                                 </h2>
-
                             </div>
 
                             <a
@@ -222,16 +218,16 @@ class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'],
 
                                             <?php
 
-                                    $destinationImage = \App\Helpers\ImageUrl::resolve(
-                                        (string) ($destination['image'] ?? ''),
-                                        '/assets/images/hero-ethiopia.jpg'
-                                    );
+                                            $destinationImage = \App\Helpers\ImageUrl::resolve(
+                                                (string) ($destination['image'] ?? ''),
+                                                '/assets/images/hero-ethiopia.jpg'
+                                            );
 
-                                    $galleryImages = array_map(
-                                        static fn ($image): string =>
-                                            \App\Helpers\ImageUrl::resolve((string) $image),
-                                        $destination['gallery'] ?? []
-                                    );
+                                            $galleryImages = array_map(
+                                                static fn ($image): string =>
+                                                    \App\Helpers\ImageUrl::resolve((string) $image),
+                                                $destination['gallery'] ?? []
+                                            );
 
                                             $galleryJson = json_encode(
                                                 array_slice($galleryImages, 0, 3),
@@ -269,15 +265,12 @@ class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'],
                                             >
 
                                                 <span class="destination-thumbnail">
-
                                                     <img
                                                         src="<?= $escape($destinationImage) ?>"
                                                         alt=""
                                                         loading="lazy"
                                                     >
-
                                                 </span>
-
 
                                                 <span class="destination-option-text">
 
@@ -290,7 +283,6 @@ class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'],
                                                     </span>
 
                                                 </span>
-
 
                                                 <span
                                                     class="destination-option-arrow"
@@ -327,7 +319,7 @@ class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'],
                                                 )
                                             ) ?>"
                                             alt="<?= $escape(
-                                                (string) $featuredDestination['name']
+                                                (string) ($featuredDestination['name'] ?? '')
                                             ) ?>"
                                         >
 
@@ -349,13 +341,11 @@ class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'],
                                             ) ?>
                                         </span>
 
-
                                         <h3 id="destination-preview-name">
                                             <?= $escape(
                                                 (string) ($featuredDestination['name'] ?? '')
                                             ) ?>
                                         </h3>
-
 
                                         <p id="destination-preview-description">
                                             <?= $escape(
@@ -363,25 +353,22 @@ class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'],
                                             ) ?>
                                         </p>
 
-
                                         <a
                                             href="/discover/<?= rawurlencode((string) $firstDestination) ?>"
                                             class="preview-explore-link"
                                             id="destination-preview-link"
                                         >
-
                                             EXPLORE DESTINATION
 
                                             <span aria-hidden="true">
                                                 →
                                             </span>
-
                                         </a>
 
                                     </div>
 
 
-                                    <!-- GALLERY -->
+                                    <!-- PREVIEW GALLERY -->
 
                                     <div
                                         class="preview-gallery"
@@ -418,6 +405,7 @@ class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'],
                                 <p>
                                     Explore the destinations of Ethiopia.
                                 </p>
+
                                 <a href="/discover">
                                     View destinations →
                                 </a>
@@ -474,9 +462,10 @@ class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'],
                     Contact
                 </a>
 
-
             </div>
 
+
+            <!-- MOBILE ACCOUNT AND QUICK ACTION LINKS -->
 
             <div class="mobile-navigation-actions">
 
@@ -486,7 +475,7 @@ class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'],
                         alt=""
                         class="header-action-icon"
                     >
-                    Search
+                    <span>Search</span>
                 </a>
 
                 <a href="/login">
@@ -495,7 +484,25 @@ class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'],
                         alt=""
                         class="header-action-icon"
                     >
-                    My Account
+                    <span>Login</span>
+                </a>
+
+                <a href="/register">
+                    <img
+                        src="/assets/images/icons/user-round.svg"
+                        alt=""
+                        class="header-action-icon"
+                    >
+                    <span>Register</span>
+                </a>
+
+                <a href="/account">
+                    <img
+                        src="/assets/images/icons/circle-user%20(1).svg"
+                        alt=""
+                        class="header-action-icon"
+                    >
+                    <span>My Account</span>
                 </a>
 
                 <a href="/plan-your-visit">
@@ -504,12 +511,14 @@ class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'],
                         alt=""
                         class="header-action-icon"
                     >
-                    Plan Your Visit
+                    <span>Plan Your Visit</span>
                 </a>
 
             </div>
 
-            <!-- AUTHENTICATION AND CUSTOMER ACCOUNT -->
+
+            <!-- DESKTOP AUTHENTICATION AND CUSTOMER ACCOUNT -->
+
             <div class="navigation-user-actions">
 
                 <div class="navigation-auth">
@@ -531,13 +540,10 @@ class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'],
             </div>
 
 
-        <!-- =================================================
-             RIGHT BOOKING BUTTON
-        ================================================== -->
+            <!-- DESKTOP RIGHT ACTIONS -->
 
             <div class="nav-actions">
 
-                <!-- SEARCH ICON -->
                 <a
                     href="/search"
                     class="nav-search-button"
@@ -551,12 +557,11 @@ class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'],
                     >
                 </a>
 
-                <!-- PLAN YOUR VISIT -->
+
                 <a
                     href="/plan-your-visit"
                     class="nav-plan-button"
                 >
-
                     <span class="nav-plan-label">
                         Plan Your Visit
                     </span>
@@ -566,10 +571,12 @@ class="site-header <?= in_array($currentPath, ['/account', '/account/bookings'],
                         alt=""
                         class="nav-plan-icon"
                     >
-
                 </a>
 
             </div>
+
+        </nav>
+
     </div>
 
 </header>

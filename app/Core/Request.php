@@ -31,27 +31,33 @@ final class Request
             $_SERVER['SCRIPT_NAME'] ?? '/index.php'
         );
 
-        $basePath = rtrim(
-            str_replace('\\', '/', dirname($scriptName)),
+        // Determine the actual public directory URL.
+        $publicBasePath = rtrim(
+            str_replace(
+                '\\',
+                '/',
+                dirname($scriptName)
+            ),
             '/'
         );
 
-        // Remove the public directory from the application base path.
-        if (str_ends_with($basePath, '/public')) {
-            $basePath = substr($basePath, 0, -7);
-        }
-
-        // Remove the project directory from the requested URL.
+        // Remove the public directory prefix from local URLs.
         if (
-            $basePath !== '' &&
-            $basePath !== '/' &&
+            $publicBasePath !== '' &&
+            $publicBasePath !== '/' &&
             (
-                $path === $basePath ||
-                str_starts_with($path, $basePath . '/')
+                $path === $publicBasePath ||
+                str_starts_with($path, $publicBasePath . '/')
             )
         ) {
-            $path = substr($path, strlen($basePath)) ?: '/';
+            $path = substr(
+                $path,
+                strlen($publicBasePath)
+            ) ?: '/';
         }
+
+        // Normalize the application route.
+        $path = '/' . ltrim($path, '/');
 
         return new self(
             $method,

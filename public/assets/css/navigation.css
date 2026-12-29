@@ -1,7 +1,7 @@
 
 /* =========================================================
    ETHIOPIA ÉLITE — SIGNATURE GLASS NAVIGATION
-   Updated: viewport-centered Discover mega-menu
+   Responsive desktop, tablet and mobile navigation
 ========================================================= */
 
 :root {
@@ -66,7 +66,9 @@
     transition: opacity 200ms ease;
 }
 
-.brand:hover { opacity: .82; }
+.brand:hover {
+    opacity: .82;
+}
 
 .brand-symbol {
     display: flex;
@@ -94,7 +96,9 @@
     white-space: nowrap;
 }
 
-.brand-name strong { font-weight: 700; }
+.brand-name strong {
+    font-weight: 700;
+}
 
 /* =========================================================
    3. CENTER NAVIGATION
@@ -178,9 +182,13 @@
     align-items: center;
 }
 
-.nav-item-discover { position: relative; }
+.nav-item-discover {
+    position: relative;
+}
 
-.discover-trigger { gap: 7px; }
+.discover-trigger {
+    gap: 7px;
+}
 
 .nav-chevron {
     display: inline-block;
@@ -198,9 +206,20 @@
 .nav-plan-button:focus-visible,
 .mobile-menu-toggle:focus-visible,
 .nav-item-discover button:focus-visible,
-.destination-option:focus-visible {
+.destination-option:focus-visible,
+.mobile-navigation-actions a:focus-visible {
     outline: 2px solid var(--elite-gold-light);
     outline-offset: 4px;
+}
+
+/* Desktop/mobile Discover link switching */
+
+.discover-mobile-link {
+    display: none;
+}
+
+.discover-desktop-menu {
+    display: flex;
 }
 
 /* =========================================================
@@ -266,7 +285,7 @@
 }
 
 /* =========================================================
-   6. DISCOVER MEGA-MENU
+   6. DESKTOP DISCOVER MEGA-MENU
 ========================================================= */
 
 .discover-mega-menu {
@@ -275,39 +294,35 @@
     left: 50% !important;
     right: auto !important;
     z-index: 10010;
-
     width: min(1040px,calc(100vw - 64px));
     max-width: calc(100vw - 64px);
     max-height: calc(100vh - 125px);
     box-sizing: border-box;
-
     padding: 30px;
     margin-left: 100px;
     overflow-x: hidden;
     overflow-y: auto;
-
     border: 1px solid rgba(212,180,119,.25);
     border-radius: 17px;
     background: rgba(255,255,255,.98);
     box-shadow: var(--elite-shadow);
-
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-
     transform: translate(-50%,10px);
-
-    transition:
-        opacity 220ms ease,
-        visibility 220ms ease,
-        transform 220ms ease;
+    transition: opacity 220ms ease,visibility 220ms ease,transform 220ms ease;
 }
 
 .nav-item-discover.is-open .discover-mega-menu {
-    opacity: 1;
-    visibility: visible;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    z-index: 10002 !important;
+}
+
+.nav-item-discover.is-open .discover-mega-menu * {
     pointer-events: auto;
-    transform: translate(-50%,0);
 }
 
 /* =========================================================
@@ -351,7 +366,9 @@
     text-decoration: none;
 }
 
-.mega-all-link:hover { color: var(--elite-gold); }
+.mega-all-link:hover {
+    color: var(--elite-gold);
+}
 
 /* =========================================================
    8. MEGA-MENU CONTENT
@@ -386,7 +403,9 @@
     overflow-y: auto;
 }
 
-.destination-list::-webkit-scrollbar { width: 5px; }
+.destination-list::-webkit-scrollbar {
+    width: 5px;
+}
 
 .destination-list::-webkit-scrollbar-thumb {
     border-radius: 10px;
@@ -398,6 +417,8 @@
 ========================================================= */
 
 .destination-option {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: 66px minmax(0,1fr) 18px;
     align-items: center;
@@ -410,6 +431,7 @@
     background: transparent;
     text-align: left;
     cursor: pointer;
+    pointer-events: auto;
     transition: border-color 180ms ease,background 180ms ease,transform 180ms ease;
 }
 
@@ -419,7 +441,9 @@
     background: #f8f5ee;
 }
 
-.destination-option:hover { transform: translateX(3px); }
+.destination-option:hover {
+    transform: translateX(3px);
+}
 
 .destination-thumbnail {
     display: block;
@@ -621,7 +645,9 @@
     transition: transform 180ms ease;
 }
 
-.preview-explore-link:hover span { transform: translateX(4px); }
+.preview-explore-link:hover span {
+    transform: translateX(4px);
+}
 
 /* =========================================================
    11. DESTINATION GALLERY
@@ -654,7 +680,9 @@
     object-position: center;
 }
 
-.preview-gallery:empty { display: none; }
+.preview-gallery:empty {
+    display: none;
+}
 
 /* =========================================================
    12. MEGA-MENU FOOTER
@@ -683,8 +711,13 @@
     transition: color 180ms ease;
 }
 
-.mega-menu-footer a span { color: var(--elite-gold); }
-.mega-menu-footer a:hover { color: #a78142; }
+.mega-menu-footer a span {
+    color: var(--elite-gold);
+}
+
+.mega-menu-footer a:hover {
+    color: #a78142;
+}
 
 .mega-menu-empty {
     padding: 35px 0;
@@ -730,13 +763,18 @@
     transform: translateY(6.5px) rotate(45deg);
 }
 
-.mobile-menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.mobile-menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+}
 
 .mobile-menu-toggle[aria-expanded="true"] span:last-child {
     transform: translateY(-6.5px) rotate(-45deg);
 }
 
-.mobile-navigation-actions { display: none; }
+/* Hidden on desktop; displayed in mobile media query */
+.mobile-navigation-actions {
+    display: none;
+}
 
 /* =========================================================
    14. LARGE DESKTOP
@@ -779,7 +817,9 @@
         gap: 12px;
     }
 
-    .brand { gap: 8px; }
+    .brand {
+        gap: 8px;
+    }
 
     .brand-symbol {
         flex-basis: 27px;
@@ -787,7 +827,9 @@
         height: 27px;
     }
 
-    .brand-name { font-size: 12px; }
+    .brand-name {
+        font-size: 12px;
+    }
 
     .navigation-glass {
         min-height: 41px;
@@ -801,7 +843,9 @@
         font-size: 11px;
     }
 
-    .nav-actions { gap: 0; }
+    .nav-actions {
+        gap: 0;
+    }
 
     .nav-plan-button {
         min-height: 40px;
@@ -838,7 +882,9 @@
         padding-left: 5px;
     }
 
-    .preview-information h3 { font-size: 25px; }
+    .preview-information h3 {
+        font-size: 25px;
+    }
 
     .preview-information p {
         max-height: 68px;
@@ -858,223 +904,242 @@
 }
 
 /* =========================================================
-   16. MOBILE AND SMALL TABLET
+   16. MOBILE NAVIGATION
 ========================================================= */
 
 @media (max-width:760px) {
-    .site-header { margin-bottom: -74px; }
+
+    /* Header layout */
+
+    .site-header {
+        z-index: 10000;
+        margin-bottom: 0;
+    }
 
     .header-inner {
         display: flex;
         flex-wrap: wrap;
+        align-items: center;
         justify-content: space-between;
         width: calc(100% - 32px);
         min-height: 74px;
         gap: 10px;
     }
 
-    .brand { gap: 9px; }
+    .brand {
+        gap: 9px;
+    }
 
     .brand-symbol {
-        flex-basis: 29px;
+        flex: 0 0 29px;
         width: 29px;
         height: 29px;
     }
 
-    .brand-name { font-size: 13px; }
+    .brand-name {
+        font-size: 13px;
+    }
 
     .mobile-menu-toggle {
         display: block;
+        flex-shrink: 0;
         margin-left: auto;
     }
 
-    .nav-actions { display: none; }
+    /* Hide desktop-only action areas */
+
+    .nav-actions,
+    .navigation-user-actions {
+        display: none !important;
+    }
+
+    /* Main mobile navigation panel */
 
     .primary-navigation {
         display: none;
         flex: 0 0 100%;
+        flex-direction: column;
         align-items: stretch;
         justify-self: auto;
         width: 100%;
+        min-width: 0;
+        margin: 0;
         padding: 10px 0 18px;
     }
 
     .primary-navigation.is-mobile-open {
-        display: flex;
-        flex-direction: column;
+        display: flex !important;
+        position: relative;
+        z-index: 10001;
+        max-height: calc(100dvh - 84px);
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: var(--elite-gold) transparent;
     }
+
+    /* Navigation links */
 
     .navigation-glass {
+        position: relative;
         display: flex;
-        align-items: stretch;
+        flex: 0 0 auto;
         flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
         width: 100%;
+        min-height: 0;
         padding: 9px;
+        margin: 0;
         gap: 4px;
+        overflow: visible;
         border: 1px solid rgba(255,255,255,.2);
         border-radius: 17px;
-        background: rgba(20,43,36,.92);
+        background: rgba(20,43,36,.95);
         box-shadow: 0 15px 45px rgba(0,0,0,.15);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
     }
 
-    .nav-link,
     .navigation-glass > .nav-link,
     .navigation-glass .nav-item > .nav-link {
-        justify-content: space-between;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
         width: 100%;
         min-height: 45px;
         padding: 0 15px;
-        border-radius: 999px;
+        border-radius: 10px;
         color: white;
         font-size: 13px;
         font-weight: 700;
         text-align: left;
-    }
-
-    .nav-link.is-active {
-        background: white;
-        color: var(--elite-forest);
-    }
-
-    .nav-item { width: 100%; }
-
-    .nav-item-discover {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .discover-trigger { justify-content: space-between; }
-
-    /* MOBILE MENU: DROPDOWN IS PART OF THE NAVIGATION FLOW */
-
-    .discover-mega-menu {
-        position: static !important;
-        display: none;
-        width: 100%;
-        max-width: 100%;
-        max-height: 65vh;
-        margin-top: 8px;
-        padding: 17px 12px;
-        overflow-y: auto;
-        border: 1px solid rgba(212,180,119,.35);
-        border-radius: 12px;
-        background: white;
-        box-shadow: none;
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: none !important;
-    }
-
-    .nav-item-discover.is-open .discover-mega-menu {
-        display: block;
-        transform: none !important;
-    }
-
-    .mega-menu-heading {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .mega-menu-heading h2 { font-size: 27px; }
-
-    .mega-menu-content {
-        grid-template-columns: minmax(0,1fr);
-        gap: 22px;
-    }
-
-    .destination-list {
-        display: grid;
-        grid-template-columns: repeat(2,minmax(0,1fr));
-        max-height: 290px;
-        gap: 5px;
-    }
-
-    .destination-option {
-        grid-template-columns: 48px minmax(0,1fr);
-        min-height: 67px;
-        padding: 5px;
-        gap: 8px;
-    }
-
-    .destination-thumbnail {
-        width: 48px;
-        height: 48px;
-    }
-
-    .destination-option-name { font-size: 14px; }
-    .destination-option-category { font-size: 8px; }
-    .destination-option-arrow { display: none; }
-
-    .destination-preview {
-        grid-template-areas: "image" "information" "gallery";
-        grid-template-columns: minmax(0,1fr);
-        grid-template-rows: 230px auto auto;
-        gap: 12px;
-    }
-
-    .preview-image-main {
-        height: 230px;
-        min-height: 210px;
-        max-height: 230px;
-    }
-
-    .preview-information {
-        min-height: 0;
-        padding: 5px 2px 8px;
-    }
-
-    .preview-information h3 { font-size: 29px; }
-
-    .preview-information p {
-        display: -webkit-box;
-        max-height: 100px;
-        margin-bottom: 13px;
-        font-size: 11px;
-        -webkit-line-clamp: 5;
-    }
-
-    .preview-explore-link { margin-top: 5px; }
-
-    .preview-gallery {
-        grid-template-columns: repeat(3,minmax(0,1fr));
-        max-height: 90px;
-        gap: 8px;
-    }
-
-    .preview-gallery img {
-        height: 82px;
-        max-height: 82px;
-    }
-
-    .mega-menu-footer { gap: 15px; }
-
-    .mobile-navigation-actions {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        justify-content: center;
-        width: 100%;
-        margin-top: 10px;
-        padding: 12px 5px;
-        gap: 13px;
-    }
-
-    .mobile-navigation-actions a {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        color: white;
-        font-family: "Montserrat",sans-serif;
-        font-size: 10px;
-        font-weight: 600;
         text-decoration: none;
     }
 
-    .mobile-navigation-actions a:last-child {
+    .navigation-glass .nav-link:hover {
+        background: rgba(255,255,255,.12);
         color: var(--elite-gold-light);
+    }
+
+    .navigation-glass .nav-link.is-active {
+        background: rgba(255,255,255,.15);
+        color: var(--elite-gold-light);
+    }
+
+    /* Mobile Discover: show the normal link, not the dropdown */
+
+    .discover-mobile-link {
+        display: flex !important;
+    }
+
+    .discover-desktop-menu {
+        display: none !important;
+    }
+
+    /* Completely disable the desktop Discover dropdown on mobile */
+
+    .discover-mega-menu,
+    .nav-item-discover.is-open .discover-mega-menu {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+
+    /* Hide desktop-only authentication and action controls */
+
+    .navigation-user-actions,
+    .nav-actions {
+        display: none !important;
+    }
+
+    /* =====================================================
+       MOBILE QUICK ACTIONS
+       Search, Login, Register, My Account, Plan Your Visit
+    ===================================================== */
+
+    .mobile-navigation-actions {
+        display: grid !important;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        align-items: stretch;
+        width: 100%;
+        flex: 0 0 auto;
+        padding: 12px;
+        margin-top: 12px;
+        gap: 10px;
+        border: 1px solid rgba(212,180,119,.35);
+        border-radius: 16px;
+        background: rgba(20,43,36,.96);
+        box-shadow: 0 12px 30px rgba(0,0,0,.12);
+    }
+
+    .mobile-navigation-actions a {
+        position: relative;
+        display: flex !important;
+        align-items: center;
+        justify-content: flex-start;
+        min-width: 0;
+        min-height: 48px;
+        padding: 10px 12px;
+        gap: 10px;
+        border: 1px solid rgba(255,255,255,.13);
+        border-radius: 10px;
+        background: rgba(255,255,255,.07);
+        color: white;
+        font-family: "Montserrat",sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 1.35;
+        text-align: left;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 200ms ease,border-color 200ms ease,transform 200ms ease;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .mobile-navigation-actions a:hover,
+    .mobile-navigation-actions a:focus-visible {
+        background: rgba(212,180,119,.17);
+        border-color: rgba(212,180,119,.65);
+        color: var(--elite-gold-light);
+    }
+
+    .mobile-navigation-actions a:active {
+        transform: scale(.98);
+    }
+
+    .mobile-navigation-actions .header-action-icon {
+        display: block;
+        flex: 0 0 19px;
+        width: 19px;
+        height: 19px;
+        object-fit: contain;
+        filter: brightness(0) invert(1);
+    }
+
+    /* Highlight Plan Your Visit */
+
+    .mobile-navigation-actions a:last-child {
+        grid-column: 1 / -1;
+        justify-content: center;
+        min-height: 46px;
+        border-color: rgba(212,180,119,.55);
+        background: rgba(212,180,119,.16);
+        color: var(--elite-gold-light);
+    }
+
+    .mobile-navigation-actions a:last-child .header-action-icon {
+        filter: none;
+    }
+
+    /* Keep the mobile panel above page content */
+
+    .primary-navigation.is-mobile-open,
+    .mobile-navigation-actions,
+    .navigation-glass {
+        box-sizing: border-box;
     }
 }
 
@@ -1083,43 +1148,47 @@
 ========================================================= */
 
 @media (max-width:390px) {
-    .header-inner { width: calc(100% - 24px); }
+
+    .header-inner {
+        width: calc(100% - 24px);
+    }
 
     .brand-symbol {
-        flex-basis: 26px;
+        flex: 0 0 26px;
         width: 26px;
         height: 26px;
     }
 
-    .brand-name { font-size: 12px; }
-
-    .destination-list {
-        grid-template-columns: 1fr;
-        max-height: 250px;
+    .brand-name {
+        font-size: 12px;
     }
 
-    .destination-option {
-        grid-template-columns: 54px minmax(0,1fr) 18px;
+    .primary-navigation.is-mobile-open {
+        max-height: calc(100dvh - 76px);
     }
 
-    .destination-thumbnail {
-        width: 54px;
-        height: 48px;
+    .mobile-navigation-actions {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        padding: 9px;
+        gap: 8px;
     }
 
-    .destination-option-arrow { display: inline; }
-
-    .preview-gallery {
-        max-height: 72px;
-        gap: 6px;
+    .mobile-navigation-actions a {
+        min-height: 46px;
+        padding: 9px;
+        gap: 8px;
+        font-size: 9px;
     }
 
-    .preview-gallery img {
-        height: 65px;
-        max-height: 65px;
+    .mobile-navigation-actions .header-action-icon {
+        flex-basis: 17px;
+        width: 17px;
+        height: 17px;
     }
 
-    .preview-explore-link { font-size: 8px; }
+    .mobile-navigation-actions a:last-child {
+        grid-column: 1 / -1;
+    }
 }
 
 /* =========================================================
@@ -1209,7 +1278,9 @@
     transform: translateY(-2px);
 }
 
-.nav-account-button span:last-child { color: #e5cc91; }
+.nav-account-button span:last-child {
+    color: #e5cc91;
+}
 
 /* =========================================================
    19. HEADER ICONS
@@ -1252,6 +1323,7 @@
 ========================================================= */
 
 @media (max-width:1100px) and (min-width:761px) {
+
     .navigation-auth {
         gap: 5px;
         margin-left: 7px;
@@ -1264,7 +1336,10 @@
 }
 
 @media (max-width:760px) {
-    .navigation-auth { display: none; }
+
+    .navigation-auth {
+        display: none !important;
+    }
 }
 
 /* =========================================================
@@ -1272,6 +1347,7 @@
 ========================================================= */
 
 @media (prefers-reduced-motion:reduce) {
+
     .site-header *,
     .site-header *::before,
     .site-header *::after {
@@ -1282,10 +1358,8 @@
     }
 }
 
-
 /* =========================================================
-   CUSTOMER BOOKINGS — PUBLIC HEADER FIX
-   Only affects /account/bookings
+   22. CUSTOMER BOOKINGS — PUBLIC HEADER FIX
 ========================================================= */
 
 body:has(.customer-bookings-page) #site-header {
@@ -1295,18 +1369,15 @@ body:has(.customer-bookings-page) #site-header {
     left: auto !important;
     right: auto !important;
     transform: none !important;
-
     display: block;
     width: 100% !important;
     max-width: none !important;
     margin: 0 !important;
     padding: 10px 24px !important;
-
     background: #142d26 !important;
     border: 0 !important;
     border-radius: 0 !important;
-    box-shadow: 0 5px 20px rgba(20, 45, 38, .12) !important;
-
+    box-shadow: 0 5px 20px rgba(20,45,38,.12) !important;
     z-index: 1000;
 }
 
@@ -1363,7 +1434,7 @@ body:has(.customer-bookings-page) #primary-navigation .mobile-menu-toggle {
 
 body:has(.customer-bookings-page) #primary-navigation .mobile-navigation-actions {
     background: #142d26 !important;
-    border-color: rgba(229, 204, 145, .2) !important;
+    border-color: rgba(229,204,145,.2) !important;
 }
 
 body:has(.customer-bookings-page) #primary-navigation .mobile-navigation-actions a {
@@ -1374,15 +1445,14 @@ body:has(.customer-bookings-page) #primary-navigation .discover-mega-menu {
     z-index: 1100;
 }
 
-/* Keep the bookings content below the navigation */
 body:has(.customer-bookings-page) .customer-bookings-page {
     position: relative;
     z-index: 1;
     padding-top: 45px;
 }
 
-/* Tablet and mobile */
-@media (max-width: 900px) {
+@media (max-width:900px) {
+
     body:has(.customer-bookings-page) #site-header {
         padding: 8px 16px !important;
     }
@@ -1392,16 +1462,15 @@ body:has(.customer-bookings-page) .customer-bookings-page {
     }
 }
 
-@media (max-width: 600px) {
+@media (max-width:600px) {
+
     body:has(.customer-bookings-page) .customer-bookings-page {
         padding-top: 30px;
     }
 }
 
-
 /* =========================================================
-   ETHIOPIA ÉLITE — CUSTOMER ACCOUNT HEADER FIX
-   Applies to Overview, Reviews and Bookings
+   23. CUSTOMER ACCOUNT HEADER FIX
 ========================================================= */
 
 body:has(.customer-account-page) .site-header,
@@ -1415,7 +1484,7 @@ body:has(.customer-account-page) #site-header {
     margin: 0 !important;
     transform: none !important;
     background: #142d26 !important;
-    box-shadow: 0 5px 20px rgba(20, 45, 38, .12) !important;
+    box-shadow: 0 5px 20px rgba(20,45,38,.12) !important;
     z-index: 1000 !important;
 }
 
@@ -1443,12 +1512,12 @@ body:has(.customer-account-page) #site-header .nav-link:hover {
     color: #e5cc91 !important;
 }
 
-/* Remove the old bookings-only extra spacing */
 body:has(.customer-account-page) .customer-bookings-page {
     padding-top: 0 !important;
 }
 
-@media (max-width: 760px) {
+@media (max-width:760px) {
+
     body:has(.customer-account-page) .site-header .header-inner,
     body:has(.customer-account-page) #site-header .header-inner {
         min-height: 68px;

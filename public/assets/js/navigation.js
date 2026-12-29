@@ -1,22 +1,22 @@
 /* =========================================================
    ETHIOPIA ÉLITE — PREMIUM INTERACTIVE NAVIGATION
-   Sticky header, destination mega-menu and mobile menu
-   ========================================================= */
+   Desktop: destination mega-menu with live preview
+   Mobile: simple navigation; Discover opens /discover
+========================================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
     'use strict';
 
     /* =====================================================
        1. ELEMENTS
-       ===================================================== */
+    ===================================================== */
 
     const siteHeader = document.querySelector('#site-header');
-
     const discoverItem = document.querySelector('#discover-navigation');
     const discoverTrigger = document.querySelector('.discover-trigger');
     const megaMenu = document.querySelector('#discover-mega-menu');
 
-    const mobileToggle = document.querySelector('.mobile-menu-toggle');
+    const mobileToggle = document.querySelector('#mobile-menu-toggle');
     const primaryNavigation = document.querySelector('#primary-navigation');
 
     const destinationOptions = document.querySelectorAll('.destination-option');
@@ -32,10 +32,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let closeTimer = null;
 
-
     /* =====================================================
        2. HELPERS
-       ===================================================== */
+    ===================================================== */
 
     const isMobile = () => mobileBreakpoint.matches;
 
@@ -46,17 +45,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-
     /* =====================================================
        3. STICKY HEADER
-       ===================================================== */
+    ===================================================== */
 
     if (siteHeader) {
         const updateHeader = () => {
-            siteHeader.classList.toggle(
-                'is-scrolled',
-                window.scrollY > 20
-            );
+            siteHeader.classList.toggle('is-scrolled', window.scrollY > 20);
         };
 
         window.addEventListener('scroll', updateHeader, {
@@ -66,45 +61,40 @@ document.addEventListener('DOMContentLoaded', () => {
         updateHeader();
     }
 
-
     /* =====================================================
-       4. DESTINATION MENU OPEN / CLOSE
-       ===================================================== */
+       4. DESKTOP DISCOVER MENU
+    ===================================================== */
 
     const openDiscoverMenu = () => {
-        if (!discoverItem || !discoverTrigger || !megaMenu) {
+        if (isMobile() || !discoverItem || !discoverTrigger || !megaMenu) {
             return;
         }
 
         clearCloseTimer();
 
         discoverItem.classList.add('is-open');
-
         discoverTrigger.setAttribute('aria-expanded', 'true');
 
         megaMenu.setAttribute('aria-hidden', 'false');
         megaMenu.removeAttribute('inert');
     };
 
-
     const closeDiscoverMenu = () => {
+        clearCloseTimer();
+
         if (!discoverItem || !discoverTrigger || !megaMenu) {
             return;
         }
 
-        clearCloseTimer();
-
         discoverItem.classList.remove('is-open');
-
         discoverTrigger.setAttribute('aria-expanded', 'false');
 
         megaMenu.setAttribute('aria-hidden', 'true');
         megaMenu.setAttribute('inert', '');
     };
 
-
     const scheduleClose = () => {
-        if (!discoverItem || !discoverTrigger || !megaMenu) {
+        if (isMobile() || !discoverItem) {
             return;
         }
 
@@ -120,31 +110,24 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 250);
     };
 
+    /* Start with the desktop menu closed. */
+    closeDiscoverMenu();
 
     /* =====================================================
-       5. DESTINATION PREVIEW
-       ===================================================== */
+       5. DESTINATION PREVIEW — DESKTOP
+    ===================================================== */
 
     const selectDestination = (option) => {
-        if (!option) {
+        if (!option || isMobile()) {
             return;
         }
-
-        /* Update selected destination */
 
         destinationOptions.forEach((item) => {
             const selected = item === option;
 
             item.classList.toggle('is-selected', selected);
-
-            item.setAttribute(
-                'aria-pressed',
-                selected ? 'true' : 'false'
-            );
+            item.setAttribute('aria-pressed', selected ? 'true' : 'false');
         });
-
-
-        /* Read destination information */
 
         const slug = option.dataset.destination || '';
         const name = option.dataset.name || 'Ethiopian destination';
@@ -152,9 +135,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const description = option.dataset.description || '';
         const image = option.dataset.image || '';
         const gallery = option.dataset.gallery || '[]';
-
-
-        /* Main image */
 
         if (previewImage) {
             if (image) {
@@ -164,32 +144,21 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 previewImage.removeAttribute('src');
                 previewImage.alt = '';
+                previewImage.hidden = true;
             }
         }
-
-
-        /* Category */
 
         if (previewCategory) {
             previewCategory.textContent = category;
         }
 
-
-        /* Destination name */
-
         if (previewName) {
             previewName.textContent = name;
         }
 
-
-        /* Description */
-
         if (previewDescription) {
             previewDescription.textContent = description;
         }
-
-
-        /* Destination page link */
 
         if (previewLink) {
             if (slug) {
@@ -200,9 +169,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 previewLink.hidden = true;
             }
         }
-
-
-        /* Gallery */
 
         if (previewGallery) {
             previewGallery.replaceChildren();
@@ -220,12 +186,10 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             galleryImages
-                .filter((galleryImage) => {
-                    return (
-                        typeof galleryImage === 'string' &&
-                        galleryImage.trim() !== ''
-                    );
-                })
+                .filter((galleryImage) => (
+                    typeof galleryImage === 'string' &&
+                    galleryImage.trim() !== ''
+                ))
                 .slice(0, 3)
                 .forEach((galleryImage) => {
                     const imageElement = document.createElement('img');
@@ -243,12 +207,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-
     /* =====================================================
-       6. INITIAL DESTINATION
-       ===================================================== */
+       6. INITIAL DESTINATION PREVIEW
+    ===================================================== */
 
-    if (destinationOptions.length > 0) {
+    if (destinationOptions.length > 0 && !isMobile()) {
         const initialDestination =
             document.querySelector('.destination-option.is-selected') ||
             destinationOptions[0];
@@ -256,10 +219,9 @@ document.addEventListener('DOMContentLoaded', () => {
         selectDestination(initialDestination);
     }
 
-
     /* =====================================================
        7. DESKTOP HOVER AND FOCUS
-       ===================================================== */
+    ===================================================== */
 
     if (discoverItem && discoverTrigger && megaMenu) {
         discoverItem.addEventListener('mouseenter', () => {
@@ -286,13 +248,20 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
+        discoverTrigger.addEventListener('click', (event) => {
+            if (isMobile()) {
+                event.preventDefault();
+                closeMobileNavigation();
+                closeDiscoverMenu();
 
-        /* Discover button click */
+                window.location.assign('/discover');
+                return;
+            }
 
-        discoverTrigger.addEventListener('click', () => {
-            const isOpen = discoverItem.classList.contains('is-open');
+            event.preventDefault();
+            event.stopPropagation();
 
-            if (isOpen) {
+            if (discoverItem.classList.contains('is-open')) {
                 closeDiscoverMenu();
             } else {
                 openDiscoverMenu();
@@ -300,10 +269,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-
     /* =====================================================
-       8. DESTINATION SELECTION
-       ===================================================== */
+       8. DESKTOP DESTINATION SELECTION
+    ===================================================== */
 
     destinationOptions.forEach((option) => {
         option.addEventListener('mouseenter', () => {
@@ -313,18 +281,21 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         option.addEventListener('focus', () => {
-            selectDestination(option);
+            if (!isMobile()) {
+                selectDestination(option);
+            }
         });
 
         option.addEventListener('click', () => {
-            selectDestination(option);
+            if (!isMobile()) {
+                selectDestination(option);
+            }
         });
     });
 
-
     /* =====================================================
-       9. MOBILE NAVIGATION
-       ===================================================== */
+       9. MOBILE NAVIGATION OPEN / CLOSE
+    ===================================================== */
 
     const closeMobileNavigation = () => {
         if (!primaryNavigation || !mobileToggle) {
@@ -337,35 +308,47 @@ document.addEventListener('DOMContentLoaded', () => {
         mobileToggle.setAttribute('aria-label', 'Open navigation menu');
     };
 
+    const openMobileNavigation = () => {
+        if (!primaryNavigation || !mobileToggle) {
+            return;
+        }
+
+        primaryNavigation.classList.add('is-mobile-open');
+
+        mobileToggle.setAttribute('aria-expanded', 'true');
+        mobileToggle.setAttribute('aria-label', 'Close navigation menu');
+    };
 
     if (mobileToggle && primaryNavigation) {
         mobileToggle.addEventListener('click', () => {
-            const isOpen = primaryNavigation.classList.toggle(
-                'is-mobile-open'
-            );
+            const isOpen = primaryNavigation.classList.contains('is-mobile-open');
 
-            mobileToggle.setAttribute(
-                'aria-expanded',
-                isOpen ? 'true' : 'false'
-            );
-
-            mobileToggle.setAttribute(
-                'aria-label',
-                isOpen
-                    ? 'Close navigation menu'
-                    : 'Open navigation menu'
-            );
-
-            if (!isOpen) {
+            if (isOpen) {
+                closeMobileNavigation();
                 closeDiscoverMenu();
+            } else {
+                openMobileNavigation();
             }
         });
     }
 
+    /* =====================================================
+       10. CLOSE MOBILE MENU AFTER LINK NAVIGATION
+    ===================================================== */
+
+    if (primaryNavigation) {
+        primaryNavigation.querySelectorAll('a[href]').forEach((link) => {
+            link.addEventListener('click', () => {
+                if (isMobile()) {
+                    closeMobileNavigation();
+                }
+            });
+        });
+    }
 
     /* =====================================================
-       10. CLOSE AFTER OUTSIDE CLICK
-       ===================================================== */
+       11. OUTSIDE CLICK
+    ===================================================== */
 
     document.addEventListener('click', (event) => {
         const clickedInsideDiscover =
@@ -382,20 +365,19 @@ document.addEventListener('DOMContentLoaded', () => {
             mobileToggle && mobileToggle.contains(event.target);
 
         if (
+            isMobile() &&
             primaryNavigation &&
             primaryNavigation.classList.contains('is-mobile-open') &&
             !clickedInsideNavigation &&
             !clickedToggle
         ) {
             closeMobileNavigation();
-            closeDiscoverMenu();
         }
     });
 
-
     /* =====================================================
-       11. ESCAPE KEY
-       ===================================================== */
+       12. ESCAPE KEY
+    ===================================================== */
 
     document.addEventListener('keydown', (event) => {
         if (event.key !== 'Escape') {
@@ -405,24 +387,36 @@ document.addEventListener('DOMContentLoaded', () => {
         const menuWasOpen =
             discoverItem && discoverItem.classList.contains('is-open');
 
+        const mobileMenuWasOpen =
+            primaryNavigation &&
+            primaryNavigation.classList.contains('is-mobile-open');
+
         closeDiscoverMenu();
         closeMobileNavigation();
 
-        if (menuWasOpen && discoverTrigger) {
+        if (menuWasOpen && discoverTrigger && !isMobile()) {
             discoverTrigger.focus();
+        } else if (mobileMenuWasOpen && mobileToggle) {
+            mobileToggle.focus();
         }
     });
 
-
     /* =====================================================
-       12. RESPONSIVE CHANGES
-       ===================================================== */
+       13. RESPONSIVE CHANGES
+    ===================================================== */
 
     const handleResponsiveChange = () => {
         clearCloseTimer();
-
         closeDiscoverMenu();
         closeMobileNavigation();
+
+        if (!isMobile() && destinationOptions.length > 0) {
+            const selectedDestination =
+                document.querySelector('.destination-option.is-selected') ||
+                destinationOptions[0];
+
+            selectDestination(selectedDestination);
+        }
     };
 
     if (typeof mobileBreakpoint.addEventListener === 'function') {
@@ -431,10 +425,9 @@ document.addEventListener('DOMContentLoaded', () => {
         mobileBreakpoint.addListener(handleResponsiveChange);
     }
 
-
     /* =====================================================
-       13. IMAGE ERROR HANDLING
-       ===================================================== */
+       14. IMAGE ERROR HANDLING
+    ===================================================== */
 
     document.querySelectorAll('.destination-thumbnail img').forEach((image) => {
         image.addEventListener('error', () => {

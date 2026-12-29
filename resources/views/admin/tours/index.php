@@ -212,6 +212,15 @@ $filters = [
         <!-- TOUR STATISTICS -->
 
         <section class="tour-stat-grid">
+            <article class="tour-stat-card">
+                <span>Draft tours & packages</span>
+
+                <strong>
+                    <?= (int) ($serviceCounts['draft'] ?? 0) ?>
+                </strong>
+
+                <small>Unpublished records being prepared</small>
+            </article>
 
             <article class="tour-stat-card">
 
@@ -266,6 +275,16 @@ $filters = [
         <!-- PRICE STATISTICS -->
 
         <section class="tour-stat-grid tour-price-stats">
+
+        <article class="tour-stat-card">
+            <span>Draft prices</span>
+
+            <strong>
+                <?= (int) ($priceCounts['draft'] ?? 0) ?>
+            </strong>
+
+            <small>Prices not yet approved</small>
+        </article>
 
             <article class="tour-stat-card">
 
