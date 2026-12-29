@@ -137,6 +137,30 @@ final class EmailLogRepository
     /**
      * Retrieve recent email logs.
      */
+
+    /**
+ * Retrieve email delivery statistics.
+ */
+        public function getSummary(): array
+        {
+            $statement = $this->pdo->query(
+                "SELECT
+                    COUNT(*) AS total,
+                    SUM(CASE WHEN status = 'sent' THEN 1 ELSE 0 END) AS sent,
+                    SUM(CASE WHEN status = 'failed' THEN 1 ELSE 0 END) AS failed,
+                    SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) AS pending
+                FROM email_logs"
+            );
+
+            $summary = $statement->fetch(PDO::FETCH_ASSOC) ?: [];
+
+            return [
+                'total' => (int) ($summary['total'] ?? 0),
+                'sent' => (int) ($summary['sent'] ?? 0),
+                'failed' => (int) ($summary['failed'] ?? 0),
+                'pending' => (int) ($summary['pending'] ?? 0),
+            ];
+        }
     public function getRecent(int $limit = 50): array
     {
         $limit = max(1, min($limit, 200));

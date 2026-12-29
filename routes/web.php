@@ -16,6 +16,7 @@ use App\Controllers\Admin\DestinationReviewController as AdminDestinationReviewC
 use App\Controllers\Admin\TourController as AdminTourController;
 use App\Controllers\Admin\BookingController as AdminBookingController;
 use App\Controllers\Admin\ServiceController as AdminServiceController;
+use App\Controllers\Admin\EmailMonitorController as AdminEmailMonitorController;
 
 use App\Controllers\CustomerReviewsController;
 use App\Controllers\CustomerBookingsController;
@@ -92,6 +93,7 @@ return static function (Router $router): void {
     $adminUserController = new UserController();
     $adminBookingController = new AdminBookingController();
     $adminServiceController = new AdminServiceController();
+    $adminEmailMonitorController = new AdminEmailMonitorController();
 
     $requireAdmin = new RequireAdmin();
 
@@ -201,8 +203,6 @@ return static function (Router $router): void {
 
     /*
      * ADMIN TOUR AND PACKAGE MANAGEMENT
-     *
-     * Existing tour records and moderation data are preserved.
      */
 
     $router->get('/admin/tours', static function (Request $request) use (
@@ -374,8 +374,6 @@ return static function (Router $router): void {
 
     /*
      * ADMIN BOOKINGS, PAYMENTS AND DEPARTURES
-     *
-     * All booking operations are restricted to administrators.
      */
 
     $router->get('/admin/bookings', static function (Request $request) use (
@@ -482,20 +480,42 @@ return static function (Router $router): void {
         return $adminBookingController->reviewPayment($request);
     });
 
-    $router->post('/admin/bookings/quote', static function (Request $request) use ($adminBookingController, $requireAdmin): Response {
-    $denied = $requireAdmin->check();
+    $router->post('/admin/bookings/quote', static function (Request $request) use (
+        $adminBookingController,
+        $requireAdmin
+    ): Response {
+        $denied = $requireAdmin->check();
 
-    if ($denied !== null) {
-        return $denied;
-    }
+        if ($denied !== null) {
+            return $denied;
+        }
 
-    return $adminBookingController->createQuote($request);
-});
+        return $adminBookingController->createQuote($request);
+    });
 
-        /*
-     * ADMIN SERVICE MANAGEMENT
+
+    /*
+     * ADMIN EMAIL MONITORING
      *
-     * Administrators manage tourism services and their prices.
+     * Email delivery records are available to administrators only.
+     */
+
+    $router->get('/admin/emails', static function (Request $request) use (
+        $adminEmailMonitorController,
+        $requireAdmin
+    ): Response {
+        $denied = $requireAdmin->check();
+
+        if ($denied !== null) {
+            return $denied;
+        }
+
+        return $adminEmailMonitorController->index($request);
+    });
+
+
+    /*
+     * ADMIN SERVICE MANAGEMENT
      */
 
     $router->get('/admin/services', static function (Request $request) use (
@@ -742,324 +762,317 @@ return static function (Router $router): void {
         return Response::html($html, $httpStatus);
     };
 
+
     /*
- * CONTACT FORM SUBMISSION
- */
+     * CONTACT FORM SUBMISSION
+     */
 
-$router->post('/contact', static function (Request $request): Response {
-    $redirect = static function (
-        string $status,
-        array $errors = [],
-        array $values = []
-    ): Response {
-        $_SESSION['contact_form_status'] = $status;
-        $_SESSION['contact_form_errors'] = $errors;
-        $_SESSION['contact_form_values'] = $values;
+    $router->post('/contact', static function (Request $request): Response {
+        $redirect = static function (
+            string $status,
+            array $errors = [],
+            array $values = []
+        ): Response {
+            $_SESSION['contact_form_status'] = $status;
+            $_SESSION['contact_form_errors'] = $errors;
+            $_SESSION['contact_form_values'] = $values;
 
-        return Response::redirect('/contact');
-    };
+            return Response::redirect('/contact');
+        };
 
-    $values = [
-        'name' => trim((string) $request->input('name', '')),
-        'email' => trim((string) $request->input('email', '')),
-        'topic' => trim((string) $request->input('topic', 'itinerary')),
-        'message' => trim((string) $request->input('message', '')),
-        'website' => trim((string) $request->input('website', '')),
-    ];
+        $values = [
+            'name' => trim((string) $request->input('name', '')),
+            'email' => trim((string) $request->input('email', '')),
+            'topic' => trim((string) $request->input('topic', 'itinerary')),
+            'message' => trim((string) $request->input('message', '')),
+            'website' => trim((string) $request->input('website', '')),
+        ];
 
-    $submittedToken = $request->input('csrf_token');
-    $sessionToken = $_SESSION['contact_csrf_token'] ?? null;
+        $submittedToken = $request->input('csrf_token');
+        $sessionToken = $_SESSION['contact_csrf_token'] ?? null;
 
-    if (
-        !is_string($submittedToken) ||
-        !is_string($sessionToken) ||
-        !hash_equals($sessionToken, $submittedToken)
-    ) {
-        return $redirect(
-            'error',
-            ['Your session expired. Please refresh the page and try again.'],
-            $values
+        if (
+            !is_string($submittedToken) ||
+            !is_string($sessionToken) ||
+            !hash_equals($sessionToken, $submittedToken)
+        ) {
+            return $redirect(
+                'error',
+                ['Your session expired. Please refresh the page and try again.'],
+                $values
+            );
+        }
+
+        // Silently reject automated submissions caught by the honeypot.
+        if ($values['website'] !== '') {
+            return Response::redirect('/contact');
+        }
+
+        $allowedTopics = [
+            'itinerary' => 'Travel planning',
+            'booking' => 'Booking enquiry',
+            'general' => 'General question',
+            'press' => 'Press & media',
+        ];
+
+        $errors = [];
+
+        if ($values['name'] === '' || strlen($values['name']) > 120) {
+            $errors[] = 'Please enter your name (maximum 120 characters).';
+        }
+
+        if (
+            $values['email'] === '' ||
+            strlen($values['email']) > 255 ||
+            filter_var($values['email'], FILTER_VALIDATE_EMAIL) === false
+        ) {
+            $errors[] = 'Please enter a valid email address.';
+        }
+
+        if (!isset($allowedTopics[$values['topic']])) {
+            $errors[] = 'Please select a valid enquiry topic.';
+        }
+
+        if (strlen($values['message']) < 15 || strlen($values['message']) > 10000) {
+            $errors[] = 'Your message must be between 15 and 10,000 characters.';
+        }
+
+        if ($errors !== []) {
+            return $redirect('error', $errors, $values);
+        }
+
+        $safeName = str_replace(
+            ["\r", "\n"],
+            '',
+            $values['name']
         );
-    }
 
-    // Silently reject automated submissions caught by the honeypot.
-    if ($values['website'] !== '') {
-        return Response::redirect('/contact');
-    }
+        $topicLabel = $allowedTopics[$values['topic']];
 
-    $allowedTopics = [
-        'itinerary' => 'Travel planning',
-        'booking' => 'Booking enquiry',
-        'general' => 'General question',
-        'press' => 'Press & media',
-    ];
+        $subject = '[ETHIOPIA ÉLITE] ' . $topicLabel . ' — ' . $safeName;
 
-    $errors = [];
+        $plainTextBody = implode("\n", [
+            'ETHIOPIA ÉLITE — NEW CUSTOMER ENQUIRY',
+            '========================================',
+            '',
+            'A new message has been submitted through your website.',
+            '',
+            'CUSTOMER DETAILS',
+            'Name: ' . $safeName,
+            'Email: ' . $values['email'],
+            'Enquiry type: ' . $topicLabel,
+            '',
+            'CUSTOMER MESSAGE',
+            '----------------',
+            $values['message'],
+            '',
+            'You can reply directly to the customer at: ' . $values['email'],
+            '',
+            'ETHIOPIA ÉLITE',
+            'Discover the extraordinary.',
+        ]);
 
-    if ($values['name'] === '' || strlen($values['name']) > 120) {
-        $errors[] = 'Please enter your name (maximum 120 characters).';
-    }
+        $escapeEmail = static fn (string $value): string =>
+            htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 
-    if (
-        $values['email'] === '' ||
-        strlen($values['email']) > 255 ||
-        filter_var($values['email'], FILTER_VALIDATE_EMAIL) === false
-    ) {
-        $errors[] = 'Please enter a valid email address.';
-    }
+        $safeEmail = $escapeEmail($values['email']);
+        $safeCustomerName = $escapeEmail($safeName);
+        $safeTopic = $escapeEmail($topicLabel);
+        $safeMessage = nl2br(
+            $escapeEmail($values['message']),
+            false
+        );
 
-    if (!isset($allowedTopics[$values['topic']])) {
-        $errors[] = 'Please select a valid enquiry topic.';
-    }
+        $htmlBody = <<<HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Customer Enquiry - ETHIOPIA ÉLITE</title>
+</head>
+<body style="margin:0; padding:0; background-color:#f3f1eb; font-family:Arial,Helvetica,sans-serif; color:#252b27;">
 
-    if (strlen($values['message']) < 15 || strlen($values['message']) > 10000) {
-        $errors[] = 'Your message must be between 15 and 10,000 characters.';
-    }
+    <div style="display:none; max-height:0; overflow:hidden; opacity:0; color:transparent;">
+        A new customer enquiry has arrived at ETHIOPIA ÉLITE.
+    </div>
 
-    if ($errors !== []) {
-        return $redirect('error', $errors, $values);
-    }
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3f1eb; padding:35px 12px;">
+        <tr>
+            <td align="center">
 
-    $safeName = str_replace(
-        ["\r", "\n"],
-        '',
-        $values['name']
-    );
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:650px; background-color:#ffffff; border-collapse:collapse;">
 
-    $topicLabel = $allowedTopics[$values['topic']];
+                    <tr>
+                        <td align="center" style="background-color:#142d26; padding:42px 25px 35px;">
 
-    $subject = '[ETHIOPIA ÉLITE] ' . $topicLabel . ' — ' . $safeName;
+                            <div style="font-family:Georgia,'Times New Roman',serif; font-size:30px; font-weight:bold; letter-spacing:3px; color:#e5cc91;">
+                                ETHIOPIA ÉLITE
+                            </div>
 
+                            <div style="margin-top:10px; font-size:10px; letter-spacing:3px; color:#f7f5ef;">
+                                TRAVEL &nbsp;·&nbsp; DISCOVER &nbsp;·&nbsp; EXPERIENCE
+                            </div>
 
-    $plainTextBody = implode("\n", [
-        'ETHIOPIA ÉLITE — NEW CUSTOMER ENQUIRY',
-        '========================================',
-        '',
-        'A new message has been submitted through your website.',
-        '',
-        'CUSTOMER DETAILS',
-        'Name: ' . $safeName,
-        'Email: ' . $values['email'],
-        'Enquiry type: ' . $topicLabel,
-        '',
-        'CUSTOMER MESSAGE',
-        '----------------',
-        $values['message'],
-        '',
-        'You can reply directly to the customer at: ' . $values['email'],
-        '',
-        'ETHIOPIA ÉLITE',
-        'Discover the extraordinary.',
-    ]);
+                            <div style="width:55px; height:2px; margin:25px auto 20px; background-color:#c7a879;"></div>
 
-    $escapeEmail = static fn (string $value): string =>
-        htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+                            <div style="font-family:Georgia,'Times New Roman',serif; font-size:25px; color:#ffffff;">
+                                New Customer Enquiry
+                            </div>
 
-    $safeEmail = $escapeEmail($values['email']);
-    $safeCustomerName = $escapeEmail($safeName);
-    $safeTopic = $escapeEmail($topicLabel);
-    $safeMessage = nl2br(
-        $escapeEmail($values['message']),
-        false
-    );
+                            <div style="margin-top:10px; font-size:13px; line-height:1.7; color:#e5cc91;">
+                                A new message has arrived from your website.
+                            </div>
 
-    $htmlBody = <<<HTML
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>New Customer Enquiry - ETHIOPIA ÉLITE</title>
-    </head>
-    <body style="margin:0; padding:0; background-color:#f3f1eb; font-family:Arial,Helvetica,sans-serif; color:#252b27;">
+                        </td>
+                    </tr>
 
-        <div style="display:none; max-height:0; overflow:hidden; opacity:0; color:transparent;">
-            A new customer enquiry has arrived at ETHIOPIA ÉLITE.
-        </div>
+                    <tr>
+                        <td style="padding:35px 30px 20px;">
 
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3f1eb; padding:35px 12px;">
-            <tr>
-                <td align="center">
+                            <p style="margin:0 0 25px; font-size:15px; line-height:1.8; color:#555e57;">
+                                Hello ETHIOPIA ÉLITE Team,
+                                <br><br>
+                                You have received a new enquiry. Here are the customer's details:
+                            </p>
 
-                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:650px; background-color:#ffffff; border-collapse:collapse;">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f7f5ef; border-left:4px solid #c7a879;">
 
-                        <!-- BRAND HEADER -->
-                        <tr>
-                            <td align="center" style="background-color:#142d26; padding:42px 25px 35px;">
+                                <tr>
+                                    <td style="padding:22px 22px 8px;">
+                                        <div style="font-size:10px; font-weight:bold; letter-spacing:2px; color:#96733e;">
+                                            CUSTOMER DETAILS
+                                        </div>
+                                    </td>
+                                </tr>
 
-                                <div style="font-family:Georgia,'Times New Roman',serif; font-size:30px; font-weight:bold; letter-spacing:3px; color:#e5cc91;">
-                                    ETHIOPIA ÉLITE
-                                </div>
+                                <tr>
+                                    <td style="padding:8px 22px 5px;">
+                                        <div style="font-size:11px; letter-spacing:1px; color:#85877e;">CUSTOMER NAME</div>
+                                        <div style="margin-top:5px; font-size:16px; font-weight:bold; color:#142d26;">
+                                            {$safeCustomerName}
+                                        </div>
+                                    </td>
+                                </tr>
 
-                                <div style="margin-top:10px; font-size:10px; letter-spacing:3px; color:#f7f5ef;">
-                                    TRAVEL &nbsp;·&nbsp; DISCOVER &nbsp;·&nbsp; EXPERIENCE
-                                </div>
-
-                                <div style="width:55px; height:2px; margin:25px auto 20px; background-color:#c7a879;"></div>
-
-                                <div style="font-family:Georgia,'Times New Roman',serif; font-size:25px; color:#ffffff;">
-                                    New Customer Enquiry
-                                </div>
-
-                                <div style="margin-top:10px; font-size:13px; line-height:1.7; color:#e5cc91;">
-                                    A new message has arrived from your website.
-                                </div>
-
-                            </td>
-                        </tr>
-
-                        <!-- MAIN CONTENT -->
-                        <tr>
-                            <td style="padding:35px 30px 20px;">
-
-                                <p style="margin:0 0 25px; font-size:15px; line-height:1.8; color:#555e57;">
-                                    Hello ETHIOPIA ÉLITE Team,
-                                    <br><br>
-                                    You have received a new enquiry. Here are the customer's details:
-                                </p>
-
-                                <!-- CUSTOMER DETAILS -->
-                                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f7f5ef; border-left:4px solid #c7a879;">
-
-                                    <tr>
-                                        <td style="padding:22px 22px 8px;">
-                                            <div style="font-size:10px; font-weight:bold; letter-spacing:2px; color:#96733e;">
-                                                CUSTOMER DETAILS
-                                            </div>
-                                        </td>
-                                    </tr>
-
-                                    <tr>
-                                        <td style="padding:8px 22px 5px;">
-                                            <div style="font-size:11px; letter-spacing:1px; color:#85877e;">CUSTOMER NAME</div>
-                                            <div style="margin-top:5px; font-size:16px; font-weight:bold; color:#142d26;">
-                                                {$safeCustomerName}
-                                            </div>
-                                        </td>
-                                    </tr>
-
-                                    <tr>
-                                        <td style="padding:12px 22px 5px;">
-                                            <div style="font-size:11px; letter-spacing:1px; color:#85877e;">EMAIL ADDRESS</div>
-                                            <div style="margin-top:5px; font-size:14px; color:#142d26;">
-                                                <a href="mailto:{$safeEmail}" style="color:#23483c; text-decoration:none;">
-                                                    {$safeEmail}
-                                                </a>
-                                            </div>
-                                        </td>
-                                    </tr>
-
-                                    <tr>
-                                        <td style="padding:12px 22px 22px;">
-                                            <div style="font-size:11px; letter-spacing:1px; color:#85877e;">ENQUIRY CATEGORY</div>
-                                            <div style="margin-top:5px; font-size:14px; font-weight:bold; color:#142d26;">
-                                                {$safeTopic}
-                                            </div>
-                                        </td>
-                                    </tr>
-
-                                </table>
-
-                                <!-- CUSTOMER MESSAGE -->
-                                <div style="margin-top:30px;">
-
-                                    <div style="padding-bottom:13px; border-bottom:1px solid #e9e5dc; font-size:11px; font-weight:bold; letter-spacing:2px; color:#96733e;">
-                                        CUSTOMER MESSAGE
-                                    </div>
-
-                                    <div style="margin-top:18px; padding:22px; background-color:#ffffff; border:1px solid #e9e5dc; font-size:15px; line-height:1.9; color:#414a43; overflow-wrap:anywhere;">
-                                        {$safeMessage}
-                                    </div>
-
-                                </div>
-
-                                <!-- REPLY BUTTON -->
-                                <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:30px auto;">
-                                    <tr>
-                                        <td align="center" bgcolor="#23483c" style="border-radius:3px;">
-                                            <a href="mailto:{$safeEmail}" style="display:inline-block; padding:15px 30px; font-size:12px; font-weight:bold; letter-spacing:1.5px; color:#ffffff; text-decoration:none;">
-                                                REPLY TO CUSTOMER &nbsp; →
+                                <tr>
+                                    <td style="padding:12px 22px 5px;">
+                                        <div style="font-size:11px; letter-spacing:1px; color:#85877e;">EMAIL ADDRESS</div>
+                                        <div style="margin-top:5px; font-size:14px; color:#142d26;">
+                                            <a href="mailto:{$safeEmail}" style="color:#23483c; text-decoration:none;">
+                                                {$safeEmail}
                                             </a>
-                                        </td>
-                                    </tr>
-                                </table>
+                                        </div>
+                                    </td>
+                                </tr>
 
-                                <p style="margin:0 0 30px; text-align:center; font-size:12px; line-height:1.8; color:#85877e;">
-                                    Please respond to this enquiry using your business email account.
-                                </p>
+                                <tr>
+                                    <td style="padding:12px 22px 22px;">
+                                        <div style="font-size:11px; letter-spacing:1px; color:#85877e;">ENQUIRY CATEGORY</div>
+                                        <div style="margin-top:5px; font-size:14px; font-weight:bold; color:#142d26;">
+                                            {$safeTopic}
+                                        </div>
+                                    </td>
+                                </tr>
 
-                            </td>
-                        </tr>
+                            </table>
 
-                        <!-- FOOTER -->
-                        <tr>
-                            <td align="center" style="background-color:#142d26; padding:30px 20px;">
+                            <div style="margin-top:30px;">
 
-                                <div style="font-family:Georgia,'Times New Roman',serif; font-size:20px; letter-spacing:2px; color:#e5cc91;">
-                                    ETHIOPIA ÉLITE
+                                <div style="padding-bottom:13px; border-bottom:1px solid #e9e5dc; font-size:11px; font-weight:bold; letter-spacing:2px; color:#96733e;">
+                                    CUSTOMER MESSAGE
                                 </div>
 
-                                <div style="margin-top:12px; font-size:12px; line-height:1.8; color:#f7f5ef;">
-                                    Discover the extraordinary.
+                                <div style="margin-top:18px; padding:22px; background-color:#ffffff; border:1px solid #e9e5dc; font-size:15px; line-height:1.9; color:#414a43; overflow-wrap:anywhere;">
+                                    {$safeMessage}
                                 </div>
 
-                                <div style="width:40px; height:1px; margin:18px auto; background-color:#c7a879;"></div>
+                            </div>
 
-                                <div style="font-size:10px; line-height:1.8; letter-spacing:1px; color:#d0d6d0;">
-                                    ETHIOPIA TOURISM & TRAVEL EXPERIENCES
-                                </div>
+                            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:30px auto;">
+                                <tr>
+                                    <td align="center" bgcolor="#23483c" style="border-radius:3px;">
+                                        <a href="mailto:{$safeEmail}" style="display:inline-block; padding:15px 30px; font-size:12px; font-weight:bold; letter-spacing:1.5px; color:#ffffff; text-decoration:none;">
+                                            REPLY TO CUSTOMER &nbsp; →
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
 
-                                <div style="margin-top:12px; font-size:10px; color:#aab8ad;">
-                                    This notification was sent from the ETHIOPIA ÉLITE website contact form.
-                                </div>
+                            <p style="margin:0 0 30px; text-align:center; font-size:12px; line-height:1.8; color:#85877e;">
+                                Please respond to this enquiry using your business email account.
+                            </p>
 
-                            </td>
-                        </tr>
+                        </td>
+                    </tr>
 
-                    </table>
+                    <tr>
+                        <td align="center" style="background-color:#142d26; padding:30px 20px;">
 
-                </td>
-            </tr>
-        </table>
+                            <div style="font-family:Georgia,'Times New Roman',serif; font-size:20px; letter-spacing:2px; color:#e5cc91;">
+                                ETHIOPIA ÉLITE
+                            </div>
 
-    </body>
-    </html>
-    HTML;
+                            <div style="margin-top:12px; font-size:12px; line-height:1.8; color:#f7f5ef;">
+                                Discover the extraordinary.
+                            </div>
 
+                            <div style="width:40px; height:1px; margin:18px auto; background-color:#c7a879;"></div>
 
-    try {
-        $emailService = new \App\Services\EmailService();
+                            <div style="font-size:10px; line-height:1.8; letter-spacing:1px; color:#d0d6d0;">
+                                ETHIOPIA TOURISM & TRAVEL EXPERIENCES
+                            </div>
 
-        $sent = $emailService->send(
-            'wabijabesa127@gmail.com',
-            $subject,
-            $htmlBody,
-            $plainTextBody,
-            'contact'
-        );
+                            <div style="margin-top:12px; font-size:10px; color:#aab8ad;">
+                                This notification was sent from the ETHIOPIA ÉLITE website contact form.
+                            </div>
 
-        if (!$sent) {
+                        </td>
+                    </tr>
+
+                </table>
+
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
+HTML;
+
+        try {
+            $emailService = new \App\Services\EmailService();
+
+            $sent = $emailService->send(
+                'wabijabesa127@gmail.com',
+                $subject,
+                $htmlBody,
+                $plainTextBody,
+                'contact'
+            );
+
+            if (!$sent) {
+                return $redirect(
+                    'fallback',
+                    [],
+                    $values
+                );
+            }
+
+            return $redirect('sent');
+        } catch (\Throwable $exception) {
+            error_log(
+                'Contact form submission failed: ' .
+                $exception->getMessage()
+            );
+
             return $redirect(
                 'fallback',
                 [],
                 $values
             );
         }
-
-        return $redirect('sent');
-    } catch (\Throwable $exception) {
-        error_log(
-            'Contact form submission failed: ' .
-            $exception->getMessage()
-        );
-
-        return $redirect(
-            'fallback',
-            [],
-            $values
-        );
-    }
-});
+    });
 
 
     /*
@@ -1352,19 +1365,8 @@ $router->post('/contact', static function (Request $request): Response {
             } elseif ($path === '/experiences') {
                 $pageStylesheet = '/assets/css/experiences.css';
 
-                // Existing destination-based experiences.
                 $experienceDestinations =
                     $destinationRepository->getAllWithExperiences();
-
-                /*
-                 * TEMPORARY TOUR DATA COMPATIBILITY
-                 *
-                 * Existing tour records are still available through
-                 * the current TourRepository implementation.
-                 *
-                 * Preserve this until the public tour data migration
-                 * and related views have been fully verified.
-                 */
 
                 $tourRepository =
                     new \App\Repositories\TourRepository();
@@ -1532,7 +1534,7 @@ $router->post('/contact', static function (Request $request): Response {
     });
 
     $router->post('/discover/booking', static function (Request $request) use ($tourController): Response {
-    return $tourController->submitDestinationBooking($request);
+        return $tourController->submitDestinationBooking($request);
     });
 
 

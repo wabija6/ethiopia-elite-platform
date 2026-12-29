@@ -163,6 +163,17 @@ $csrfToken = Csrf::token();
             </a>
 
             <a
+                href="/admin/emails?embedded=1"
+                class="nav-item"
+                data-admin-workspace="emails"
+            >
+                <span class="nav-icon">
+                    <img src="/assets/images/icons/mail.svg" alt="">
+                </span>
+                <span class="nav-label">Email Monitoring</span>
+            </a>
+
+            <a
                 href="/discover"
                 class="nav-item"
                 target="_blank"
@@ -401,28 +412,34 @@ $csrfToken = Csrf::token();
                             and payment activity.
                         </p>
 
-                        <span class="card-status">
-                            Management module pending
-                        </span>
+                        <a
+                            href="/admin/bookings?embedded=1"
+                            data-admin-workspace="bookings"
+                        >
+                            Manage Bookings &amp; Payments →
+                        </a>
 
                     </article>
 
-                    <article class="dashboard-card">
+                <article class="dashboard-card">
 
-                        <div class="card-icon">✉</div>
+                    <div class="card-icon">✉</div>
 
-                        <h3>Email Monitoring</h3>
+                    <h3>Email Monitoring</h3>
 
-                        <p>
-                            Review email delivery records
-                            and failed messages.
-                        </p>
+                    <p>
+                        Review email delivery records,
+                        successful messages and failed deliveries.
+                    </p>
 
-                        <span class="card-status">
-                            Management module pending
-                        </span>
+                    <a
+                        href="/admin/emails?embedded=1"
+                        data-admin-workspace="emails"
+                    >
+                        Monitor Emails →
+                    </a>
 
-                    </article>
+                </article>
 
                     <article class="dashboard-card">
 
@@ -600,7 +617,8 @@ document.addEventListener('DOMContentLoaded', function () {
             tours: 'Tours & Packages',
             bookings: 'Bookings & Payments',
             departures: 'Departure Management',
-            services: 'Service Management'
+            services: 'Service Management',
+            emails: 'Email Monitoring'
         };
 
     let currentWorkspace = '';
